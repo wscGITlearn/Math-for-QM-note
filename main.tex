@@ -26778,6 +26778,1142 @@ A\boldsymbol c=E_{n1}\boldsymbol c.
 其中，矩阵 $A$ 的本征值给出简并能级的一阶能量修正 $E_{n1}$，对应的本征向量 $\boldsymbol c$ 确定简并空间中正确的零阶态组合。
 \end{definition}
 
+\subsection{简并微扰的二阶一般理论}
+
+前面讨论了单个简并特征子空间的一阶微扰，将问题转化为有限维自伴矩阵的本征值问题。本节进一步考虑高阶微扰，研究存在简并时如何继续确定能量修正，以及为什么波函数在一般情况下可能无法被唯一确定。
+
+首先，假设未扰动哈密顿量 $H_0$ 具有离散谱
+\begin{equation}
+E_1<E_2<\cdots<E_n\longrightarrow+\infty,
+\end{equation}
+并且每个本征值具有有限重数
+\begin{equation}
+1\leq m_n<\infty.
+\end{equation}
+其中 $m_n=1$ 表示非简并，$m_n>1$ 表示简并。
+
+定义 $E_n$ 对应的特征子空间
+\begin{equation}
+\mathcal V_n=\ker(H_0-E_n I).
+\end{equation}
+取其一组正交归一基
+\begin{equation}
+\lvert n,j\rangle,\qquad j=1,\ldots,m_n,
+\end{equation}
+满足
+\begin{equation}
+\langle n,i\vert n,j\rangle=\delta_{ij},
+\qquad
+\dim\mathcal V_n=m_n.
+\end{equation}
+不同本征值对应的特征空间相互正交，并且这些本征态构成整个希尔伯特空间的一组完备基：
+\begin{equation}
+I=\sum_{k=1}^{\infty}\sum_{l=1}^{m_k}
+\lvert k,l\rangle\langle k,l\rvert.
+\end{equation}
+
+\subsubsection{一阶微扰条件与零阶波函数的确定}
+
+考虑一般微扰哈密顿量
+\begin{equation}
+H=H_0+\lambda H_1+\lambda^2H_2+\cdots,
+\end{equation}
+其中 $\lambda$ 为微扰参数。对于原来 $H_0$ 的一个 $m_n$ 重简并本征值 $E_n$，设微扰后的能量和本征态分别展开为
+\begin{align}
+E&=E_n+\lambda a+\lambda^2b+O(\lambda^3),
+\nonumber\\
+\lvert\psi\rangle
+&=\lvert u\rangle+\lambda\lvert v\rangle
++\lambda^2\lvert w\rangle+O(\lambda^3).
+\label{eq:degenerate-second-order-expansion}
+\end{align}
+其中 $\lvert u\rangle$ 是未扰动简并特征空间中的零阶态，即
+\begin{equation}
+H_0\lvert u\rangle=E_n\lvert u\rangle,
+\qquad
+\lvert u\rangle\in\mathcal V_n.
+\end{equation}
+
+将上述展开代入定态薛定谔方程
+\begin{equation}
+H\lvert\psi\rangle=E\lvert\psi\rangle,
+\end{equation}
+展开并比较各阶 $\lambda$ 的系数，得到
+\begin{align}
+\lambda^0:\quad
+&H_0\lvert u\rangle=E_n\lvert u\rangle,
+\nonumber\\
+\lambda^1:\quad
+&H_0\lvert v\rangle+H_1\lvert u\rangle
+=E_n\lvert v\rangle+a\lvert u\rangle,
+\nonumber\\
+\lambda^2:\quad
+&H_0\lvert w\rangle+H_1\lvert v\rangle
++H_2\lvert u\rangle
+\nonumber\\
+&\qquad=E_n\lvert w\rangle
++a\lvert v\rangle+b\lvert u\rangle.
+\end{align}
+整理后得到
+\begin{align}
+(H_0-E_n)\lvert v\rangle
+&=(a-H_1)\lvert u\rangle,
+\label{eq:degenerate-first-order-equation}\\
+(H_0-E_n)\lvert w\rangle
+&=(a-H_1)\lvert v\rangle
++(b-H_2)\lvert u\rangle.
+\label{eq:degenerate-second-order-equation}
+\end{align}
+
+首先考虑一阶方程。由于 $\lvert u\rangle$ 属于 $\mathcal V_n$，可以在原始简并特征空间的基底下展开：
+\begin{equation}
+\lvert u\rangle
+=\sum_{j=1}^{m_n}c_j\lvert n,j\rangle,
+\qquad
+\sum_{j=1}^{m_n}|c_j|^2=1.
+\end{equation}
+
+在一阶微扰方程两边左乘 $\langle n,i\rvert$，利用
+\begin{equation}
+\langle n,i\rvert(H_0-E_n)=0,
+\end{equation}
+得到
+\begin{align}
+0
+&=\langle n,i\rvert(a-H_1)\lvert u\rangle
+\nonumber\\
+&=a c_i-\sum_{j=1}^{m_n}
+\langle n,i\rvert H_1\lvert n,j\rangle c_j.
+\end{align}
+
+定义矩阵元
+\begin{equation}
+A_{ij}=\langle n,i\rvert H_1\lvert n,j\rangle,
+\qquad i,j=1,\ldots,m_n.
+\end{equation}
+于是得到
+\begin{equation}
+a c_i=\sum_{j=1}^{m_n}A_{ij}c_j.
+\end{equation}
+
+将矩阵和系数向量完整写出：
+\begin{equation}
+A=
+\begin{pmatrix}
+A_{11}&A_{12}&\cdots&A_{1m_n}\\
+A_{21}&A_{22}&\cdots&A_{2m_n}\\
+\vdots&\vdots&\ddots&\vdots\\
+A_{m_n1}&A_{m_n2}&\cdots&A_{m_nm_n}
+\end{pmatrix},
+\qquad
+\boldsymbol c=
+\begin{pmatrix}
+c_1\\c_2\\\vdots\\c_{m_n}
+\end{pmatrix}.
+\end{equation}
+因此，一阶微扰条件可以写成
+\begin{equation}
+\boxed{A\boldsymbol c=a\boldsymbol c.}
+\end{equation}
+
+由于 $H_1$ 为自伴算符，矩阵 $A$ 也是自伴矩阵。因此，$a$ 必须是 $A$ 的实本征值，$\boldsymbol c$ 是对应的本征向量。如果 $a$ 不是 $A$ 的本征值，则不存在非零的 $\boldsymbol c$ 满足一阶微扰方程。
+
+下面进一步求解一阶波函数修正 $\lvert v\rangle$ 在原始简并特征空间之外的分量。
+
+由完备性关系，将 $\lvert v\rangle$ 展开为
+\begin{equation}
+\lvert v\rangle
+=\sum_{k=1}^{\infty}\sum_{l=1}^{m_k}
+\lvert k,l\rangle\langle k,l\vert v\rangle.
+\end{equation}
+将属于原始简并特征空间 $\mathcal V_n$ 的部分单独提出，定义
+\begin{equation}
+d_j=\langle n,j\vert v\rangle,
+\end{equation}
+则
+\begin{equation}
+\lvert v\rangle
+=\sum_{j=1}^{m_n}d_j\lvert n,j\rangle
++\sum_{k\neq n}\sum_{l=1}^{m_k}
+\lvert k,l\rangle\langle k,l\vert v\rangle.
+\end{equation}
+
+对于 $k\neq n$，在一阶微扰方程两边左乘 $\langle k,l\rvert$，有
+\begin{align}
+\langle k,l\rvert(H_0-E_n)\lvert v\rangle
+&=\langle k,l\rvert(a-H_1)\lvert u\rangle,
+\nonumber\\
+(E_k-E_n)\langle k,l\vert v\rangle
+&=-\langle k,l\rvert H_1\lvert u\rangle.
+\end{align}
+因此
+\begin{align}
+\langle k,l\vert v\rangle
+&=\frac{\langle k,l\rvert H_1\lvert u\rangle}
+{E_n-E_k}
+\nonumber\\
+&=\sum_{j=1}^{m_n}
+\frac{\langle k,l\rvert H_1\lvert n,j\rangle}
+{E_n-E_k}c_j.
+\end{align}
+
+最终，一阶波函数修正为
+\begin{align}
+\lvert v\rangle
+&=\sum_{j=1}^{m_n}d_j\lvert n,j\rangle
+\nonumber\\
+&\quad+
+\sum_{k\neq n}\sum_{l=1}^{m_k}
+\sum_{j=1}^{m_n}
+\frac{\langle k,l\rvert H_1\lvert n,j\rangle}
+{E_n-E_k}c_j\lvert k,l\rangle.
+\label{eq:degenerate-first-order-wavefunction}
+\end{align}
+
+可以看到，原始简并特征空间之外的波函数修正已经由一阶方程确定，而仍然属于 $\mathcal V_n$ 的部分由系数 $d_j$ 表示，尚未由一阶方程确定。这部分需要结合二阶微扰条件继续研究。
+
+\subsubsection{二阶微扰条件与二阶能量修正}
+
+现在考虑二阶微扰方程 \eqref{eq:degenerate-second-order-equation}。在等式两边左乘 $\langle n,i\rvert$，得到
+\begin{align}
+0
+&=\langle n,i\rvert(a-H_1)\lvert v\rangle
++\langle n,i\rvert(b-H_2)\lvert u\rangle
+\nonumber\\
+&=a d_i-\langle n,i\rvert H_1\lvert v\rangle
++b c_i-\langle n,i\rvert H_2\lvert u\rangle.
+\label{eq:degenerate-second-order-projection}
+\end{align}
+
+分别展开其中两个矩阵元。首先，由一阶波函数修正的展开式，有
+\begin{align}
+\langle n,i\rvert H_1\lvert v\rangle
+&=\sum_{j=1}^{m_n}
+\langle n,i\rvert H_1\lvert n,j\rangle d_j
+\nonumber\\
+&\quad+
+\sum_{k\neq n}\sum_{l=1}^{m_k}
+\sum_{j=1}^{m_n}
+\frac{
+\langle n,i\rvert H_1\lvert k,l\rangle
+\langle k,l\rvert H_1\lvert n,j\rangle
+}{E_n-E_k}c_j
+\nonumber\\
+&=\sum_{j=1}^{m_n}A_{ij}d_j
+\nonumber\\
+&\quad+
+\sum_{k\neq n}\sum_{l=1}^{m_k}
+\sum_{j=1}^{m_n}
+\frac{
+\langle n,i\rvert H_1\lvert k,l\rangle
+\langle k,l\rvert H_1\lvert n,j\rangle
+}{E_n-E_k}c_j.
+\end{align}
+其次，
+\begin{align}
+\langle n,i\rvert H_2\lvert u\rangle
+&=\sum_{j=1}^{m_n}
+\langle n,i\rvert H_2\lvert n,j\rangle c_j.
+\end{align}
+
+将以上结果代入式 \eqref{eq:degenerate-second-order-projection}，整理得到
+\begin{align}
+0
+&=a d_i-\sum_{j=1}^{m_n}A_{ij}d_j+b c_i
+\nonumber\\
+&\quad-
+\sum_{j=1}^{m_n}
+\left[
+\langle n,i\rvert H_2\lvert n,j\rangle
++\sum_{k\neq n}\sum_{l=1}^{m_k}
+\frac{
+\langle n,i\rvert H_1\lvert k,l\rangle
+\langle k,l\rvert H_1\lvert n,j\rangle
+}{E_n-E_k}
+\right]c_j.
+\end{align}
+
+定义二阶有效矩阵
+\begin{equation}
+B_{ij}
+=
+\langle n,i\rvert H_2\lvert n,j\rangle
++
+\sum_{k\neq n}\sum_{l=1}^{m_k}
+\frac{
+\langle n,i\rvert H_1\lvert k,l\rangle
+\langle k,l\rvert H_1\lvert n,j\rangle
+}{E_n-E_k}.
+\label{eq:degenerate-second-order-matrix}
+\end{equation}
+
+于是二阶微扰条件变为
+\begin{equation}
+a d_i-\sum_{j=1}^{m_n}A_{ij}d_j
++b c_i-\sum_{j=1}^{m_n}B_{ij}c_j=0.
+\end{equation}
+
+将矩阵 $B$ 和系数向量 $\boldsymbol d$ 写出：
+\begin{equation}
+B=
+\begin{pmatrix}
+B_{11}&B_{12}&\cdots&B_{1m_n}\\
+B_{21}&B_{22}&\cdots&B_{2m_n}\\
+\vdots&\vdots&\ddots&\vdots\\
+B_{m_n1}&B_{m_n2}&\cdots&B_{m_nm_n}
+\end{pmatrix},
+\qquad
+\boldsymbol d=
+\begin{pmatrix}
+d_1\\d_2\\\vdots\\d_{m_n}
+\end{pmatrix}.
+\end{equation}
+因此得到二阶微扰的矩阵方程
+\begin{equation}
+\boxed{
+(A-aI)\boldsymbol d+(B-bI)\boldsymbol c=0.
+}
+\label{eq:degenerate-second-order-matrix-equation}
+\end{equation}
+
+由于 $H_1$、$H_2$ 均为自伴算符，且 $E_n-E_k$ 为实数，矩阵 $B$ 也是自伴矩阵。
+
+下面根据一阶矩阵 $A$ 的本征值是否简并，分别讨论二阶能量修正 $b$ 的确定。
+
+\medskip
+\noindent\textbf{情形一：$a$ 是 $A$ 的单重本征值。}
+
+设 $\boldsymbol\zeta$ 是 $A$ 对应于本征值 $a$ 的归一化本征向量，则
+\begin{equation}
+A\boldsymbol\zeta=a\boldsymbol\zeta,
+\qquad
+\boldsymbol\zeta^\dagger\boldsymbol\zeta=1.
+\end{equation}
+由于 $a$ 是单重本征值，零阶波函数的系数向量只能取为
+\begin{equation}
+\boldsymbol c=\boldsymbol\zeta
+\end{equation}
+（忽略整体相位）。
+
+将二阶矩阵方程 \eqref{eq:degenerate-second-order-matrix-equation} 左乘 $\boldsymbol\zeta^\dagger$，得到
+\begin{align}
+0
+&=\boldsymbol\zeta^\dagger(A-aI)\boldsymbol d
++\boldsymbol\zeta^\dagger(B-bI)\boldsymbol\zeta
+\nonumber\\
+&=\boldsymbol\zeta^\dagger(B-bI)\boldsymbol\zeta.
+\end{align}
+其中利用了
+\begin{equation}
+\boldsymbol\zeta^\dagger(A-aI)=0.
+\end{equation}
+因此
+\begin{align}
+b
+&=\boldsymbol\zeta^\dagger B\boldsymbol\zeta
+\nonumber\\
+&=\sum_{i=1}^{m_n}\sum_{j=1}^{m_n}
+\zeta_i^*B_{ij}\zeta_j.
+\end{align}
+
+即当 $a$ 为单重本征值时，二阶能量修正可以直接由矩阵 $B$ 在$A$对应本征态上的期望值确定。
+
+\medskip
+\noindent\textbf{情形二：$a$ 是 $A$ 的重本征值。}
+
+如果 $a$ 仍然是重本征值，设其重数为 $r_a$，则对应的特征子空间为
+\begin{equation}
+\mathcal K_a=\ker(A-aI),
+\qquad
+\dim\mathcal K_a=r_a.
+\end{equation}
+取该特征子空间的一组正交归一基
+\begin{equation}
+\boldsymbol\zeta_1,\ldots,\boldsymbol\zeta_{r_a},
+\end{equation}
+构造矩阵
+\begin{equation}
+U_a=
+\begin{pmatrix}
+|&|&&|\\
+\boldsymbol\zeta_1&
+\boldsymbol\zeta_2&\cdots&
+\boldsymbol\zeta_{r_a}\\
+|&|&&|
+\end{pmatrix}.
+\end{equation}
+其中 $U_a$ 是一个 $m_n\times r_a$ 矩阵，满足
+\begin{equation}
+AU_a=aU_a,
+\qquad
+U_a^\dagger U_a=I_{r_a}.
+\end{equation}
+
+此时，由于$A\boldsymbol c=a\boldsymbol c$，零阶波函数系数向量仍然不唯一，而可以在 $\mathcal K_a$ 中展开：
+\begin{equation}
+\boldsymbol c=U_a\boldsymbol x,
+\qquad
+\boldsymbol x\in\mathbb C^{r_a}.
+\end{equation}
+
+将其代入二阶矩阵方程
+\begin{equation}
+(A-aI)\boldsymbol d+(B-bI)U_a\boldsymbol x=0,
+\end{equation}
+再左乘 $U_a^\dagger$，得到
+\begin{align}
+0
+&=U_a^\dagger(A-aI)\boldsymbol d
++U_a^\dagger(B-bI)U_a\boldsymbol x
+\nonumber\\
+&=U_a^\dagger(B-bI)U_a\boldsymbol x.
+\end{align}
+其中利用了 $U_a^\dagger(A-aI)=0$。
+
+定义二阶矩阵在一阶简并特征子空间内的限制：
+\begin{equation}
+B_a=U_a^\dagger B U_a.
+\end{equation}
+于是得到
+\begin{equation}
+\boxed{
+B_a\boldsymbol x=b\boldsymbol x.
+}
+\end{equation}
+
+将 $B_a$ 完整写出，其矩阵表示为
+\begin{equation}
+B_a=
+\begin{pmatrix}
+\boldsymbol\zeta_1^\dagger B\boldsymbol\zeta_1&
+\boldsymbol\zeta_1^\dagger B\boldsymbol\zeta_2&
+\cdots&
+\boldsymbol\zeta_1^\dagger B\boldsymbol\zeta_{r_a}\\
+\boldsymbol\zeta_2^\dagger B\boldsymbol\zeta_1&
+\boldsymbol\zeta_2^\dagger B\boldsymbol\zeta_2&
+\cdots&
+\boldsymbol\zeta_2^\dagger B\boldsymbol\zeta_{r_a}\\
+\vdots&\vdots&\ddots&\vdots\\
+\boldsymbol\zeta_{r_a}^\dagger B\boldsymbol\zeta_1&
+\boldsymbol\zeta_{r_a}^\dagger B\boldsymbol\zeta_2&
+\cdots&
+\boldsymbol\zeta_{r_a}^\dagger B\boldsymbol\zeta_{r_a}
+\end{pmatrix}.
+\end{equation}
+
+因此，二阶能量修正 $b$ 由矩阵 $B_a$ 的本征值确定，而对应的本征向量 $\boldsymbol x$ 进一步确定零阶态的线性组合。
+
+\begin{spectralbox}{简并微扰的二阶一般理论}
+对于 $E_n$ 对应的 $m_n$ 重简并特征空间，零阶波函数可以展开为
+\begin{equation}
+\lvert u\rangle=\sum_{j=1}^{m_n}c_j\lvert n,j\rangle,
+\end{equation}
+因此，确定零阶波函数等价于确定系数向量 $\boldsymbol c$。首先将微扰算符 $H_1$ 投影到原始简并特征空间，求解
+\begin{equation}
+A\boldsymbol c=a\boldsymbol c,
+\qquad
+\boldsymbol c\in\ker(A-aI).
+\end{equation}
+这意味着零阶波函数的展开系数不再任意，而必须属于矩阵 $A$ 对应于本征值 $a$ 的特征子空间。
+
+如果 $a$ 仍然是重本征值，设 $U_a$ 的列向量构成该特征子空间的一组正交归一基，则可以进一步将系数向量写为 $\boldsymbol c=U_a\boldsymbol x$。此时，将二阶有效矩阵 $B$ 限制到该子空间，求解
+\begin{equation}
+B_a\boldsymbol x=b\boldsymbol x,
+\qquad
+B_a=U_a^\dagger B U_a,
+\qquad
+\boldsymbol x\in\ker(B_a-bI).
+\end{equation}
+因此，零阶波函数的允许选择范围进一步缩小为 $U_a\ker(B_a-bI)$ 对应的线性组合。若二阶修正仍然存在简并，则继续向更高阶推进，直至确定相应的零阶波函数，或者无法进一步解除简并。
+
+由此，简并微扰的高阶处理可以逐阶转化为有限维自伴矩阵的本征值问题，同时通过相应特征子空间的逐阶缩小，筛选零阶波函数的允许线性组合。
+\end{spectralbox}
+
+\subsubsection{波函数的不确定性}
+
+\medskip
+\noindent\textbf{由波函数修正方程确定特征向量及其剩余自由度}
+
+对于一阶波函数修正方程，其解可以写为
+\begin{align}
+\lvert v\rangle
+&=\sum_{j=1}^{m_n}d_j\lvert n,j\rangle
+\nonumber\\
+&\quad+
+\sum_{k\neq n}\sum_{l=1}^{m_k}
+\sum_{j=1}^{m_n}
+\frac{{}_0\langle k,l\rvert H_1\lvert n,j\rangle_0}
+{E_n-E_k}
+c_j\lvert k,l\rangle_0.
+\end{align}
+其中，原始简并特征空间内的系数 $d_j$ 尚未确定，而简并特征空间外的波函数修正已经由一阶方程确定。为了进一步确定这些系数，需要将一阶方程的解代入二阶微扰方程，并投影到原始简并特征空间 $\mathcal V_n$，得到
+\begin{equation}
+(A-aI)\boldsymbol d+(B-bI)\boldsymbol c=0,
+\label{eq:degenerate-second-order-coefficients}
+\end{equation}
+其中 $\boldsymbol c=(c_j)$ 为零阶波函数的展开系数，$\boldsymbol d=(d_j)$ 为一阶波函数修正中位于原始简并空间内的展开系数，$A$ 和 $B$ 分别为一阶、二阶有效矩阵。
+
+由于 $A$ 是有限维自伴矩阵，可以选取一组正交归一的本征向量 $\boldsymbol\xi_{\alpha,i}$，使得
+\begin{equation}
+A\boldsymbol\xi_{\alpha,i}
+=a_\alpha\boldsymbol\xi_{\alpha,i},
+\qquad
+\alpha=1,\ldots,s,\quad
+i=1,\ldots,r_\alpha.
+\end{equation}
+将这些本征向量按列排列为矩阵
+\begin{equation}
+P=
+\big(
+\boldsymbol\xi_{1,1},\ldots,\boldsymbol\xi_{1,r_1},
+\boldsymbol\xi_{2,1},\ldots,
+\boldsymbol\xi_{s,r_s}
+\big),
+\end{equation}
+则 $P^\dagger P=I$，并且
+\begin{equation}
+P^\dagger AP
+=
+\begin{pmatrix}
+a_1I_{r_1}&0&\cdots&0\\
+0&a_2I_{r_2}&\cdots&0\\
+\vdots&\vdots&\ddots&\vdots\\
+0&0&\cdots&a_sI_{r_s}
+\end{pmatrix}
+\equiv\Lambda.
+\end{equation}
+相应地，定义
+\begin{equation}
+\boldsymbol d'=P^\dagger\boldsymbol d,\qquad
+\boldsymbol c'=P^\dagger\boldsymbol c,\qquad
+B'=P^\dagger BP.
+\end{equation}
+将式 \eqref{eq:degenerate-second-order-coefficients} 左乘幺正矩阵
+$P^\dagger$，并利用
+\begin{equation}
+P^\dagger P=I,\qquad
+\boldsymbol d=P\boldsymbol d',\qquad
+\boldsymbol c=P\boldsymbol c',
+\end{equation}
+得到
+\begin{align}
+0
+&=P^\dagger(A-aI)P\boldsymbol d'
++P^\dagger(B-bI)P\boldsymbol c'
+\nonumber\\
+&=(P^\dagger AP-aI)\boldsymbol d'
++(P^\dagger BP-bI)\boldsymbol c'
+\nonumber\\
+&=(\Lambda-aI)\boldsymbol d'
++(B'-bI)\boldsymbol c'.
+\end{align}
+
+对于一阶能量修正 $a=a_1$ 对应的分支，有
+\begin{equation}
+\Lambda-a_1I=
+\begin{pmatrix}
+0I_{r_1}&0&\cdots&0\\
+0&(a_2-a_1)I_{r_2}&\cdots&0\\
+\vdots&\vdots&\ddots&\vdots\\
+0&0&\cdots&(a_s-a_1)I_{r_s}
+\end{pmatrix}.
+\end{equation}
+设一阶能量修正 $a=a_1$ ，由于零阶系数 $\boldsymbol c$ 属于 $A$ 的 $a_1$ 特征子空间，因此
+\begin{equation}
+\boldsymbol c'=
+\begin{pmatrix}
+\boldsymbol c'_1\\
+0\\
+\vdots\\
+0
+\end{pmatrix}.
+\end{equation}
+
+将上述结果代入二阶方程，展开各分块矩阵的乘法：
+\begin{align}
+&\begin{pmatrix}
+0I_{r_1}&0&\cdots&0\\
+0&(a_2-a_1)I_{r_2}&\cdots&0\\
+\vdots&\vdots&\ddots&\vdots\\
+0&0&\cdots&(a_s-a_1)I_{r_s}
+\end{pmatrix}
+\begin{pmatrix}
+\boldsymbol d'_1\\
+\boldsymbol d'_2\\
+\vdots\\
+\boldsymbol d'_s
+\end{pmatrix}
+\nonumber\\
+&+
+\begin{pmatrix}
+B'_{11}-bI_{r_1}&B'_{12}&\cdots&B'_{1s}\\
+B'_{21}&B'_{22}-bI_{r_2}&\cdots&B'_{2s}\\
+\vdots&\vdots&\ddots&\vdots\\
+B'_{s1}&B'_{s2}&\cdots&B'_{ss}-bI_{r_s}
+\end{pmatrix}
+\begin{pmatrix}
+\boldsymbol c'_1\\
+0\\
+\vdots\\
+0
+\end{pmatrix}
+\nonumber\\
+&=
+\begin{pmatrix}
+0\\
+(a_2-a_1)\boldsymbol d'_2\\
+\vdots\\
+(a_s-a_1)\boldsymbol d'_s
+\end{pmatrix}
++
+\begin{pmatrix}
+(B'_{11}-bI_{r_1})\boldsymbol c'_1\\
+B'_{21}\boldsymbol c'_1\\
+\vdots\\
+B'_{s1}\boldsymbol c'_1
+\end{pmatrix}
+=0.
+\label{eq:degenerate-block-second-order}
+\end{align}
+
+因此，逐行比较得到
+\begin{align}
+(B'_{11}-bI_{r_1})\boldsymbol c'_1&=0,
+\nonumber\\
+(a_\gamma-a_1)\boldsymbol d'_\gamma
++B'_{\gamma 1}\boldsymbol c'_1&=0,
+\qquad \gamma=2,\ldots,s.
+\end{align}
+即二阶有效矩阵在 $a_1$ 对应特征子空间上的限制，决定了二阶能量修正 $b$ 及零阶波函数在该子空间内的展开方向。对于其余分块，有
+\begin{align}
+\boldsymbol d'_\gamma
+&=\frac{B'_{\gamma 1}\boldsymbol c'_1}
+{a_1-a_\gamma}.
+\end{align}
+但是，第一分块中的 $\boldsymbol d'_1$ 并未出现在上述方程中，因为 $A-a_1I$ 在对应特征子空间内恒为零，而二阶项 $(B'-bI)\boldsymbol c'$ 只作用于零阶系数 $\boldsymbol c'$。因此，$\boldsymbol d'_1$ 仍然不能由这一阶方程确定。
+
+这说明，二阶微扰方程虽然能够进一步确定零阶波函数的特征向量，并确定一阶波函数修正在其他一阶特征子空间内的分量，但一阶波函数修正中位于当前 $a_1$ 特征子空间内的分量仍然存在不确定性，需要更高阶方程才能进一步确定。
+
+\medskip
+\noindent\textbf{波函数不完全确定时能量修正的确定}
+
+虽然上述推导表明波函数修正中仍有部分系数无法确定，但这并不妨碍能量修正的逐阶确定。事实上，能量修正直接由相应阶数的有效矩阵本征值给出。设 $A$ 的不同本征值为
+\begin{equation}
+a_\alpha,\qquad \alpha=1,\ldots,s,
+\end{equation}
+其对应特征子空间的维数为 $r_\alpha$。将二阶有效矩阵 $B$ 限制在 $A$ 对应于 $a_\alpha$ 的特征子空间内，得到矩阵 $B_{a_\alpha}$。设其本征值为
+\begin{equation}
+b_{\alpha\beta},
+\qquad \beta=1,\ldots,t_\alpha.
+\end{equation}
+则能量可以写为
+\begin{align}
+E_{n,\alpha,\beta}(\lambda)
+&=E_n+\lambda a_\alpha
++\lambda^2b_{\alpha\beta}
++O(\lambda^3),
+\nonumber\\
+\alpha&=1,\ldots,s,
+\qquad
+\beta=1,\ldots,t_\alpha.
+\end{align}
+因此，即使一阶波函数修正中仍存在无法确定的分量，二阶能量修正仍然可以通过求解 $B_{a_\alpha}$ 的本征值问题得到。若二阶有效矩阵仍然存在重根，则相应能量在这一阶仍然相同，需要继续计算更高阶有效矩阵的本征值，才能判断后续是否发生能级分裂。
+
+由此可见，简并微扰中波函数的确定与能量的确定并不完全同步：**波函数的唯一确定要求逐阶解除相应的特征空间简并，而能量修正只需要确定相应阶数有效矩阵的本征值。即使波函数不能完全确定，能谱仍然可以逐阶确定。**
+
+\subsection{一个二重简并的矩阵微扰例子}
+
+考虑四维 Hilbert 空间中的哈密顿量
+\begin{equation}
+H(\lambda)=H_0+\lambda H_1,
+\end{equation}
+其中
+\begin{align}
+H_0&=
+\begin{pmatrix}
+0&0&0&0\\
+0&0&0&0\\
+0&0&2&0\\
+0&0&0&2
+\end{pmatrix},
+&
+H_1&=
+\begin{pmatrix}
+1&0&2&1\\
+0&1&1&2\\
+2&1&-1&0\\
+1&2&0&-1
+\end{pmatrix}.
+\end{align}
+引入矩阵
+\begin{equation}
+C=
+\begin{pmatrix}
+2&1\\
+1&2
+\end{pmatrix},
+\end{equation}
+则上述哈密顿量也可以写成分块形式
+\begin{equation}
+H_0=
+\begin{pmatrix}
+0I_2&0\\
+0&2I_2
+\end{pmatrix},
+\qquad
+H_1=
+\begin{pmatrix}
+I_2&C\\
+C&-I_2
+\end{pmatrix}.
+\end{equation}
+
+显然，未扰动哈密顿量 $H_0$ 有两个不同的本征值
+\begin{equation}
+E_1=0,\qquad E_2=2,
+\end{equation}
+且均为二重简并，即
+\begin{equation}
+m_1=m_2=2.
+\end{equation}
+可以看到对应的正交归一基就是标准正交基
+\begin{align}
+\mathcal V_1&=\operatorname{span}
+\{\lvert e_1\rangle,\lvert e_2\rangle\},
+\\
+\mathcal V_2&=\operatorname{span}
+\{\lvert e_3\rangle,\lvert e_4\rangle\}.
+\end{align}
+
+**一阶微扰：**
+
+首先，对于 $E_1=0$ 对应的简并特征空间，计算一阶有效矩阵
+\begin{align}
+A_1
+&=
+\begin{pmatrix}
+\langle e_1|H_1|e_1\rangle&
+\langle e_1|H_1|e_2\rangle\\
+\langle e_2|H_1|e_1\rangle&
+\langle e_2|H_1|e_2\rangle
+\end{pmatrix}
+\nonumber\\
+&=
+\begin{pmatrix}
+1&0\\
+0&1
+\end{pmatrix}
+=I_2.
+\end{align}
+因此，$A_1$ 的本征值为
+\begin{equation}
+a_1=1,\qquad r_1=2.
+\end{equation}
+由于一阶修正仍然是二重简并，零阶波函数不能唯一确定，只能表示为
+\begin{equation}
+\lvert u\rangle
+=c_1\lvert e_1\rangle+c_2\lvert e_2\rangle.
+\end{equation}
+
+类似地，对于 $E_2=2$ 对应的简并特征空间，
+\begin{align}
+A_2
+&=
+\begin{pmatrix}
+\langle e_3|H_1|e_3\rangle&
+\langle e_3|H_1|e_4\rangle\\
+\langle e_4|H_1|e_3\rangle&
+\langle e_4|H_1|e_4\rangle
+\end{pmatrix}
+\nonumber\\
+&=
+\begin{pmatrix}
+-1&0\\
+0&-1
+\end{pmatrix}
+=-I_2.
+\end{align}
+因此，
+\begin{equation}
+a_2=-1,\qquad r_2=2.
+\end{equation}
+
+可见，一阶微扰并没有解除两个能级原来的二重简并。能量的一阶修正分别为 $1$ 和 $-1$，对应
+\begin{equation}
+E_1(\lambda)=\lambda+O(\lambda^2),
+\qquad
+E_2(\lambda)=2-\lambda+O(\lambda^2).
+\end{equation}
+
+**二阶微扰：**
+
+由于一阶有效矩阵仍然存在二重简并，需要继续计算二阶有效矩阵 $B$。
+
+对于 $E_1=0$，只有另一个未扰动特征空间 $\mathcal V_2$ 参与求和，因此
+\begin{align}
+B_1
+&=
+\left(
+\sum_{l=1}^{2}
+\frac{
+\langle e_i|H_1|e_{2+l}\rangle
+\langle e_{2+l}|H_1|e_j\rangle
+}{E_1-E_2}
+\right)_{i,j=1,2}
+\nonumber\\
+&=
+-\frac{1}{2}
+\begin{pmatrix}
+2&1\\
+1&2
+\end{pmatrix}
+\begin{pmatrix}
+2&1\\
+1&2
+\end{pmatrix}
+\nonumber\\
+&=
+-\frac{1}{2}
+\begin{pmatrix}
+2\times2+1\times1&
+2\times1+1\times2\\
+1\times2+2\times1&
+1\times1+2\times2
+\end{pmatrix}
+\nonumber\\
+&=
+-\frac{1}{2}
+\begin{pmatrix}
+5&4\\
+4&5
+\end{pmatrix}
+=
+\begin{pmatrix}
+-\frac52&-2\\
+-2&-\frac52
+\end{pmatrix}.
+\end{align}
+
+求解 $B_1$ 的本征值方程
+\begin{align}
+\det(B_1-bI_2)
+&=
+\begin{vmatrix}
+-\frac52-b&-2\\
+-2&-\frac52-b
+\end{vmatrix}
+\nonumber\\
+&=
+\left(-\frac52-b\right)^2-4
+\nonumber\\
+&=
+\left(b+\frac12\right)
+\left(b+\frac92\right)
+=0.
+\end{align}
+因此，二阶能量修正为
+\begin{equation}
+b_{1,1}=-\frac12,\qquad
+b_{1,2}=-\frac92.
+\end{equation}
+
+相应的归一化本征向量分别为
+\begin{align}
+\boldsymbol c_{1,1}
+&=\frac{1}{\sqrt2}
+\begin{pmatrix}
+1\\-1
+\end{pmatrix},
+&
+\boldsymbol c_{1,2}
+&=\frac{1}{\sqrt2}
+\begin{pmatrix}
+1\\1
+\end{pmatrix}.
+\end{align}
+因此，原来任意的零阶态线性组合被进一步确定为
+\begin{align}
+\lvert u_{1,1}\rangle
+&=\frac{1}{\sqrt2}
+\left(\lvert e_1\rangle-\lvert e_2\rangle\right),
+\\
+\lvert u_{1,2}\rangle
+&=\frac{1}{\sqrt2}
+\left(\lvert e_1\rangle+\lvert e_2\rangle\right).
+\end{align}
+
+同理，对于 $E_2=2$ 对应的简并特征空间，
+\begin{align}
+B_2
+&=
+\frac{1}{2}
+\begin{pmatrix}
+2&1\\
+1&2
+\end{pmatrix}
+\begin{pmatrix}
+2&1\\
+1&2
+\end{pmatrix}
+\nonumber\\
+&=
+\frac12
+\begin{pmatrix}
+5&4\\
+4&5
+\end{pmatrix}
+=
+\begin{pmatrix}
+\frac52&2\\
+2&\frac52
+\end{pmatrix}.
+\end{align}
+其本征值为
+\begin{equation}
+b_{2,1}=\frac12,\qquad
+b_{2,2}=\frac92.
+\end{equation}
+相应的归一化本征向量为
+\begin{align}
+\boldsymbol c_{2,1}
+&=\frac{1}{\sqrt2}
+\begin{pmatrix}
+1\\-1
+\end{pmatrix},
+&
+\boldsymbol c_{2,2}
+&=\frac{1}{\sqrt2}
+\begin{pmatrix}
+1\\1
+\end{pmatrix}.
+\end{align}
+
+综上，四个能量本征值的二阶微扰展开为
+\begin{align}
+E_{1,1}(\lambda)
+&=\lambda-\frac12\lambda^2+O(\lambda^3),
+\nonumber\\
+E_{1,2}(\lambda)
+&=\lambda-\frac92\lambda^2+O(\lambda^3),
+\nonumber\\
+E_{2,1}(\lambda)
+&=2-\lambda+\frac12\lambda^2+O(\lambda^3),
+\nonumber\\
+E_{2,2}(\lambda)
+&=2-\lambda+\frac92\lambda^2+O(\lambda^3).
+\end{align}
+
+**精确对角化与微扰结果的比较：**
+
+为了检验上述微扰结果，直接对完整哈密顿量进行精确对角化。由前面的矩阵可得
+\begin{equation}
+H(\lambda)=
+\begin{pmatrix}
+\lambda&0&2\lambda&\lambda\\
+0&\lambda&\lambda&2\lambda\\
+2\lambda&\lambda&2-\lambda&0\\
+\lambda&2\lambda&0&2-\lambda
+\end{pmatrix}.
+\end{equation}
+
+注意到矩阵 $C$ 的两个本征值分别为
+\begin{equation}
+c_1=1,\qquad c_2=3,
+\end{equation}
+对应的归一化本征向量为
+\begin{equation}
+\boldsymbol v_1=\frac{1}{\sqrt2}
+\begin{pmatrix}
+1\\-1
+\end{pmatrix},
+\qquad
+\boldsymbol v_2=\frac{1}{\sqrt2}
+\begin{pmatrix}
+1\\1
+\end{pmatrix}.
+\end{equation}
+利用这一组本征向量对上下两个二维子空间同时进行基变换，并重新排列基矢，可以将原来的四维矩阵分解为两个相互独立的二维矩阵：
+\begin{align}
+H^{(1)}(\lambda)
+&=
+\begin{pmatrix}
+\lambda&\lambda\\
+\lambda&2-\lambda
+\end{pmatrix},
+\\
+H^{(2)}(\lambda)
+&=
+\begin{pmatrix}
+\lambda&3\lambda\\
+3\lambda&2-\lambda
+\end{pmatrix}.
+\end{align}
+
+对于一般的矩阵
+\begin{equation}
+H^{(c)}(\lambda)=
+\begin{pmatrix}
+\lambda&c\lambda\\
+c\lambda&2-\lambda
+\end{pmatrix},
+\end{equation}
+其本征值方程为
+\begin{align}
+\det(H^{(c)}-EI_2)
+&=
+\begin{vmatrix}
+\lambda-E&c\lambda\\
+c\lambda&2-\lambda-E
+\end{vmatrix}
+\nonumber\\
+&=(\lambda-E)(2-\lambda-E)-c^2\lambda^2
+\nonumber\\
+&=0.
+\end{align}
+整理得
+\begin{align}
+E^2-2E+2\lambda-\lambda^2-c^2\lambda^2&=0,
+\nonumber\\
+(E-1)^2&=1-2\lambda+(1+c^2)\lambda^2.
+\end{align}
+因此，精确本征值为
+\begin{equation}
+E_{\pm}^{(c)}(\lambda)
+=
+1\pm\sqrt{1-2\lambda+(1+c^2)\lambda^2}.
+\end{equation}
+
+分别代入 $c=1$ 和 $c=3$，得到
+\begin{align}
+E_{1,\pm}(\lambda)
+&=
+1\pm\sqrt{1-2\lambda+2\lambda^2},
+\\
+E_{2,\pm}(\lambda)
+&=
+1\pm\sqrt{1-2\lambda+10\lambda^2}.
+\end{align}
+
+对根号中的表达式进行 Taylor 展开：
+\begin{align}
+\sqrt{1-2\lambda+2\lambda^2}
+&=1-\lambda+\frac12\lambda^2
++O(\lambda^3),
+\\
+\sqrt{1-2\lambda+10\lambda^2}
+&=1-\lambda+\frac92\lambda^2
++O(\lambda^3).
+\end{align}
+于是
+\begin{align}
+E_{1,-}(\lambda)
+&=\lambda-\frac12\lambda^2+O(\lambda^3),
+\nonumber\\
+E_{1,+}(\lambda)
+&=2-\lambda+\frac12\lambda^2+O(\lambda^3),
+\nonumber\\
+E_{2,-}(\lambda)
+&=\lambda-\frac92\lambda^2+O(\lambda^3),
+\nonumber\\
+E_{2,+}(\lambda)
+&=2-\lambda+\frac92\lambda^2+O(\lambda^3).
+\end{align}
+这与前面通过简并微扰论得到的四个能量展开完全一致。
+
+\subsection{微扰论与 Jordan 标准型的数学类比}
+
+为了进一步理解简并微扰中逐阶求解特征向量的过程，可以将其与线性代数中的 Jordan 标准型理论进行类比。Jordan 标准型通过引入广义特征向量，将不能由普通特征向量构成完整基底的矩阵化为 Jordan 块。
+
+\medskip
+\noindent\textbf{Jordan 链与广义特征向量}
+
+设 $A$ 是有限维线性空间上的线性算符，$a$ 是其一个本征值，记
+\begin{equation}
+N=A-aI.
+\end{equation}
+普通本征向量 $V_0$ 满足
+\begin{equation}
+(A-aI)V_0=NV_0=0.
+\end{equation}
+如果还存在向量 $V_1$，使得
+\begin{equation}
+(A-aI)V_1=V_0,
+\end{equation}
+则有
+\begin{equation}
+(A-aI)^2V_1=0.
+\end{equation}
+此时 $V_1$ 称为广义特征向量。进一步，如果可以继续找到 $V_2,\ldots,V_{k-1}$，使得
+\begin{equation}
+(A-aI)V_j=V_{j-1},
+\qquad j=1,\ldots,k-1,
+\end{equation}
+则称
+\begin{equation}
+V_0,V_1,\ldots,V_{k-1}
+\end{equation}
+构成一条 Jordan 链。按照上述向量排列为基底，算符 $A$ 在该子空间上的矩阵表示为
+\begin{equation}
+J_k(a)=
+\begin{pmatrix}
+a&1&0&\cdots&0\\
+0&a&1&\cdots&0\\
+0&0&a&\ddots&\vdots\\
+\vdots&\vdots&\ddots&\ddots&1\\
+0&0&\cdots&0&a
+\end{pmatrix}.
+\end{equation}
+
+需要注意，上述构造首先从普通特征向量 $V_0$ 出发，再逐步寻找它的原像。对于 $\dim\ker(A-aI)=1$ 的情形，只有一条 Jordan 链需要构造；但当
+\begin{equation}
+\dim\ker(A-aI)>1
+\end{equation}
+时，可能存在多条具有相同特征值 $a$ 的 Jordan 链，不能仅从任意一个普通特征向量出发就确定完整的 Jordan 标准型。
+
+例如，对于一条长度至少为 $2$ 的 Jordan 链，其首向量 $V_0$ 不仅满足
+\begin{equation}
+V_0\in\ker(A-aI),
+\end{equation}
+还必须能够表示为某个广义特征向量的像，因此需要满足
+\begin{equation}
+V_0\in\ker(A-aI)\cap\operatorname{Im}(A-aI).
+\end{equation}
+这说明，多个 Jordan 链的构造还需要考虑核空间与像空间之间的关系。
+
+\medskip
+\noindent\textbf{与微扰论逐阶求解过程的类比}
+
+回到微扰论，考虑
+\begin{align}
+H(\lambda)&=H_0+\lambda H_1+\lambda^2H_2+\cdots,\\
+E(\lambda)&=E_n+\lambda a+\lambda^2b+\cdots,\\
+\lvert\psi(\lambda)\rangle
+&=\lvert u\rangle+\lambda\lvert v\rangle
++\lambda^2\lvert w\rangle+\cdots.
+\end{align}
+将上述展开代入定态薛定谔方程，逐阶比较得到
+\begin{align}
+(H_0-E_n)\lvert u\rangle&=0,\\
+(H_0-E_n)\lvert v\rangle
+&=(a-H_1)\lvert u\rangle,\\
+(H_0-E_n)\lvert w\rangle
+&=(a-H_1)\lvert v\rangle
++(b-H_2)\lvert u\rangle.
+\end{align}
+
+可以看到，微扰论也是一个逐阶求解线性方程的过程：零阶方程确定未扰动特征向量，后续方程则依次确定更高阶修正，并通过方程的可解条件对前面阶数的未知量施加限制。
+
+特别地，由于 $H_0$ 是自伴算符，$H_0-E_nI$ 的核空间与其像空间正交。将一阶方程左乘简并特征空间的投影算符 $P_n$，得到
+\begin{align}
+0
+&=P_n(a-H_1)\lvert u\rangle,\\
+P_nH_1P_n\lvert u\rangle
+&=a\lvert u\rangle.
+\end{align}
+这正是前面得到的一阶有效矩阵本征值方程。也就是说，逐阶方程不仅需要求出新的波函数修正，还需要满足相应的可解条件，从而逐步限制低阶波函数的选择范围。
+
+因此，微扰论与 Jordan 标准型的共同之处在于：都通过一系列相互关联的线性方程，研究特征向量及其后续修正之间的关系。不过，两者并不完全相同。Jordan 链对应一般线性算符的广义特征向量，而微扰论中的哈密顿量及其有效矩阵均为自伴算符，可以对角化，不存在非平凡 Jordan 块。这里借助 Jordan 链，主要是为了理解逐阶方程、核空间、像空间以及特征向量选择之间的数学联系。
+
 % ==========================================================
 % 数学补遗
 % ==========================================================
