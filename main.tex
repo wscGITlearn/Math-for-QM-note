@@ -25876,6 +25876,138 @@ r'\mathrm e^{-\lambda r'}\dd r'
 \end{equation}
 这说明势函数的作用强度 $|\alpha|$ 越小、衰减参数 $\lambda$ 越大（作用范围 $1/\lambda$ 越短），越容易满足迭代收敛条件。
 
+\section{补充：散射矩阵与 Born 近似}
+
+\subsection{背景：从入射波包到出射波包}
+
+考虑短程实势 $V$，令 $H_0=\vec p^{\,2}/(2\mu)$、$H=H_0+V$。设一个波包沿给定方向入射，经过散射区后向不同方向散开。在足够早和足够晚的时刻，波包都已远离散射区，可以分别用自由演化描述。若以同一时刻为自由演化的时间原点，则存在入射态 $|\phi_{\rm in}\rangle$ 和出射态 $|\phi_{\rm out}\rangle$，使实际散射态 $|\Psi(t)\rangle$ 满足
+\begin{align}
+\lim_{t\to-\infty}
+\left\|\,|\Psi(t)\rangle-e^{-\ii H_0t/\hbar}|\phi_{\rm in}\rangle\,\right\|
+&=0, \nonumber\\
+\lim_{t\to+\infty}
+\left\|\,|\Psi(t)\rangle-e^{-\ii H_0t/\hbar}|\phi_{\rm out}\rangle\,\right\|
+&=0.
+\end{align}
+这样便可以直接比较散射前后的两个自由态。对于前面讨论的纯库仑势，远场中还保留对数相位，须相应修改渐近参照态。以下均取短程势。
+
+\begin{definition}[散射算子与散射矩阵]
+将入射渐近态映为出射渐近态的线性算子称为散射算子，记为 $S$。在给定的自由态基底中，其矩阵元组成散射矩阵：
+\begin{align}
+|\phi_{\rm out}\rangle
+&=S|\phi_{\rm in}\rangle, \nonumber\\
+S_{\beta\alpha}
+&=\langle\beta|S|\alpha\rangle.
+\label{eq:smat-in-out}
+\end{align}
+其中 $\alpha$ 标记入射通道，$\beta$ 标记出射通道。对于归一化波包，$\langle\phi_\beta|S|\phi_\alpha\rangle$ 就是由入射波包 $\phi_\alpha$ 散射到出射波包 $\phi_\beta$ 的概率振幅。
+\end{definition}
+
+当 $V=0$ 时，同一波包始终按 $H_0$ 自由传播，因而 $|\phi_{\rm out}\rangle=|\phi_{\rm in}\rangle$，即 $S=I$。有相互作用时，$S-I$ 描述相对于自由传播的变化。若计入所有开放通道，且散射渐近态完备，则总概率守恒给出 $S^\dagger S=SS^\dagger=I$。对时间无关的势，散射还保持能量，因此可以逐个能量讨论 $S$。
+
+\subsection{一般理论：动量基底中的 Born 近似与角动量基底中的相移}
+
+先在动量基底中考察 $S$。在相互作用表象中，势算子为 $V_I(t)=e^{\ii H_0t/\hbar}Ve^{-\ii H_0t/\hbar}$。从 $t=-\infty$ 演化到 $t=+\infty$，将演化算子展开到 $V$ 的一阶，有
+\begin{equation}
+S=I-\frac{\ii}{\hbar}\int_{-\infty}^{+\infty}V_I(t)\,\dd t+O(V^2).
+\end{equation}
+设 $|\vec k\rangle$ 是自由能量本征态，$E_k=\hbar^2k^2/(2\mu)$，并采用 $\langle\vec r|\vec k\rangle=(2\pi)^{-3/2}e^{\ii\vec k\cdot\vec r}$ 的归一化。取矩阵元可得
+\begin{align}
+\langle\vec k'|S-I|\vec k\rangle
+&=-\frac{\ii}{\hbar}\langle\vec k'|V|\vec k\rangle
+\int_{-\infty}^{+\infty}e^{\ii(E_{k'}-E_k)t/\hbar}\,\dd t
++O(V^2) \nonumber\\
+&=-2\pi\ii\,\delta(E_{k'}-E_k)
+\langle\vec k'|V|\vec k\rangle+O(V^2).
+\label{eq:smat-first-born}
+\end{align}
+这里的 $\delta(E_{k'}-E_k)$ 表明弹性散射可以改变动量方向，但保持 $k'=k$。将这一能量守恒因子提出，精确的在壳跃迁矩阵元 $T$ 定义为
+\begin{equation}
+\langle\vec k'|S|\vec k\rangle
+=\delta^{(3)}(\vec k'-\vec k)
+-2\pi\ii\,\delta(E_{k'}-E_k)
+\langle\vec k'|T(E_k+\ii0)|\vec k\rangle .
+\label{eq:smat-t-on-shell}
+\end{equation}
+比较式 \eqref{eq:smat-first-born} 与式 \eqref{eq:smat-t-on-shell}，一阶 Born 近似就是取 $T\simeq V$。在上述归一化下，散射振幅为 $f(\vec k',\vec k)=-(4\pi^2\mu/\hbar^2)\langle\vec k'|T(E_k+\ii0)|\vec k\rangle$，故
+\begin{align}
+f^{(1)}(\vec k',\vec k)
+&=-\frac{4\pi^2\mu}{\hbar^2}\langle\vec k'|V|\vec k\rangle \nonumber\\
+&=-\frac{\mu}{2\pi\hbar^2}
+\int e^{-\ii(\vec k'-\vec k)\cdot\vec r}\,V(\vec r)\,\dd^3r.
+\label{eq:smat-born-fourier}
+\end{align}
+这就回到了前面由出射格林函数得到的一阶 Born 公式。
+
+再考虑中心势 $V(r)$。由于散射算子保持旋转对称性，在固定能量的角动量基底中，$S$ 对 $\ell,m$ 对角，且其本征值与 $m$ 无关，记为 $S_\ell(k)$。为求出这个本征值，直接比较前面得到的入射与出射径向波。记 $\chi_\ell=kr-\pi\ell/2$，单位入射振幅约定下有
+\begin{align}
+R_\ell(r)
+&=\frac{e^{\ii\delta_\ell}}{kr}
+\sin(\chi_\ell+\delta_\ell)+o(r^{-1}) \nonumber\\
+&=\frac{1}{2\ii kr}
+\left[e^{2\ii\delta_\ell}e^{\ii\chi_\ell}
+-e^{-\ii\chi_\ell}\right]+o(r^{-1}).
+\end{align}
+与自由解 $\sin\chi_\ell/(kr)$ 相比，径向入射项的系数相同，径向出射项的系数乘上了 $e^{2\ii\delta_\ell}$。因此
+\begin{equation}
+S_\ell(k)=e^{2\ii\delta_\ell(k)}.
+\label{eq:smat-eigenphase}
+\end{equation}
+对于单通道弹性散射，$\delta_\ell$ 为实数，每个分波都满足 $|S_\ell|=1$。从总波中减去自由入射平面波时，第 $\ell$ 个分波的出射系数由 $S_\ell$ 变为 $S_\ell-1$，故前面的振幅公式可以写成
+\begin{align}
+f(\theta)
+&=\frac{1}{2\ii k}\sum_{\ell=0}^{\infty}
+(2\ell+1)(S_\ell-1)P_\ell(\cos\theta) \nonumber\\
+&=\frac{1}{k}\sum_{\ell=0}^{\infty}
+(2\ell+1)e^{\ii\delta_\ell}\sin\delta_\ell\,P_\ell(\cos\theta).
+\label{eq:smat-amplitude-partial}
+\end{align}
+
+\subsection{例：有限深球形势阱的低能散射}
+
+取半径为 $a$、深度为 $V_0>0$ 的球形势阱，阱内 $V(r)=-V_0$，阱外 $V(r)=0$。记 $\kappa=\sqrt{2\mu V_0}/\hbar$、$q=\sqrt{k^2+\kappa^2}$。在 $ka\ll1$ 且势阱参数远离阈值共振时，取主导的 $\ell=0$ 分波。令 $u_0=rR_0$，阱内原点正则解正比于 $\sin(qr)$，阱外解正比于 $\sin(kr+\delta_0)$。在 $r=a$ 处匹配对数导数，得到
+\begin{align}
+q\cot(qa)&=k\cot(ka+\delta_0), \nonumber\\
+\tan(ka+\delta_0)&=\frac{k}{q}\tan(qa).
+\end{align}
+由 $S_0=e^{2\ii\delta_0}$ 和恒等式 $e^{2\ii x}=(1+\ii\tan x)/(1-\ii\tan x)$，可以直接从匹配条件求出
+\begin{align}
+S_0(k)
+&=e^{-2\ii ka}\,e^{2\ii(ka+\delta_0)} \nonumber\\
+&=e^{-2\ii ka}
+\frac{q\cos(qa)+\ii k\sin(qa)}
+     {q\cos(qa)-\ii k\sin(qa)}.
+\label{eq:smat-well-exact}
+\end{align}
+分式的分母恰好是分子的复共轭，故 $|S_0(k)|=1$。这一结果对任意 $k>0$ 都成立，低能近似只在用 $S_0$ 代表整个散射振幅时用到。
+
+令 $k\to0$，则 $q=\kappa+O(k^2)$。对式 \eqref{eq:smat-well-exact} 展开，得到
+\begin{align}
+S_0(k)
+&=\left[1-2\ii ka+O(k^2)\right]
+\left[1+\frac{2\ii k}{\kappa}\tan(\kappa a)+O(k^2)\right] \nonumber\\
+&=1+2\ii k\left[\frac{\tan(\kappa a)}{\kappa}-a\right]+O(k^2), \nonumber\\
+\lim_{k\to0}f(\theta)
+&=\lim_{k\to0}\frac{S_0(k)-1}{2\ii k}
+=\frac{\tan(\kappa a)}{\kappa}-a.
+\label{eq:smat-well-zero-energy}
+\end{align}
+这个低能振幅与角度无关，因为 $P_0(\cos\theta)=1$。若势阱还满足弱势条件 $\kappa a\ll1$，利用 $\tan x=x+x^3/3+O(x^5)$，精确结果进一步给出
+\begin{align}
+\lim_{k\to0}f(\theta)
+&=\frac{\kappa^2a^3}{3}+O(\kappa^4a^5) \nonumber\\
+&=\frac{2\mu V_0a^3}{3\hbar^2}+O(\kappa^4a^5).
+\end{align}
+另一方面，令 $k\to0$ 时，式 \eqref{eq:smat-born-fourier} 中的指数因子在整个势阱内趋于 $1$，故
+\begin{align}
+\lim_{k\to0}f^{(1)}(\theta)
+&=-\frac{\mu}{2\pi\hbar^2}\int_{r<a}(-V_0)\,\dd^3r \nonumber\\
+&=\frac{\mu V_0}{2\pi\hbar^2}\frac{4\pi a^3}{3}
+=\frac{2\mu V_0a^3}{3\hbar^2}.
+\end{align}
+两个结果在 $V_0$ 的一阶上相同。这里 $ka\ll1$ 控制参与散射的分波数，$\kappa a\ll1$ 控制按势强度作展开的精度。即使入射能量很低，深势阱仍应保留式 \eqref{eq:smat-well-zero-energy} 中对阱深的完整依赖。
+
+
 \chapter{微扰论}
 
 微扰论研究的是：当一个可以精确求解的哈密顿量受到较小扰动时，如何利用未扰动系统的本征值和本征态，近似求出扰动后系统的本征值和本征态。
@@ -27913,6 +28045,3459 @@ P_nH_1P_n\lvert u\rangle
 这正是前面得到的一阶有效矩阵本征值方程。也就是说，逐阶方程不仅需要求出新的波函数修正，还需要满足相应的可解条件，从而逐步限制低阶波函数的选择范围。
 
 因此，微扰论与 Jordan 标准型的共同之处在于：都通过一系列相互关联的线性方程，研究特征向量及其后续修正之间的关系。不过，两者并不完全相同。Jordan 链对应一般线性算符的广义特征向量，而微扰论中的哈密顿量及其有效矩阵均为自伴算符，可以对角化，不存在非平凡 Jordan 块。这里借助 Jordan 链，主要是为了理解逐阶方程、核空间、像空间以及特征向量选择之间的数学联系。
+
+\section{电磁场中带电粒子的微扰论}
+
+本节研究带电粒子在外加电磁场作用下的量子力学问题。与前面讨论的孤立氢原子不同，这里考虑一个已经具有确定内部结构的量子系统，例如氢原子，其原有 Hamilton 算符及本征态已知。当外部施加电场或磁场时，粒子除了受到系统内部相互作用，还会受到外部电磁场的作用，因此原有 Hamilton 算符需要增加相应的电磁相互作用项。对于较弱的外场，可以将外场作用视为对原有系统的微扰，利用微扰论研究原有能级的移动与分裂，以及量子态的修正；对于随时间变化的外场，还可以进一步研究不同量子态之间的跃迁过程。因此，本节的基本物理图像是：**以已知的孤立量子系统为出发点，通过施加外部电磁场改变系统的物理条件，并研究其能谱和量子态如何响应外部作用。**
+
+\subsection{电磁场中带电粒子的哈密顿量与规范变换}
+
+\medskip
+\noindent\textbf{带电粒子在电磁场中的运动}
+
+考虑一个质量为 $m$、电荷为 $q$ 的带电粒子，在外部电场 $\boldsymbol E(\boldsymbol r,t)$ 和磁场 $\boldsymbol B(\boldsymbol r,t)$ 的作用下，其受到的电磁力分别为
+\begin{equation}
+\boldsymbol F_E=q\boldsymbol E,
+\qquad
+\boldsymbol F_B=q\boldsymbol v\times\boldsymbol B.
+\end{equation}
+根据牛顿第二定律，带电粒子的经典运动方程为
+\begin{equation}
+m\frac{\dd^2\boldsymbol r}{\dd t^2}
+=q\left(\boldsymbol E
++\frac{\dd\boldsymbol r}{\dd t}\times\boldsymbol B\right).
+\label{eq:em-lorentz-force}
+\end{equation}
+
+其中，磁场作用力始终与粒子的运动速度垂直，因此磁场不直接对粒子做功。粒子动能的变化率为
+\begin{align}
+\frac{\dd}{\dd t}\left(\frac12m\boldsymbol v^2\right)
+&=m\boldsymbol v\cdot\frac{\dd\boldsymbol v}{\dd t}
+\nonumber\\
+&=q\boldsymbol v\cdot
+\left(\boldsymbol E+\boldsymbol v\times\boldsymbol B\right)
+\nonumber\\
+&=q\boldsymbol v\cdot\boldsymbol E.
+\end{align}
+
+为了将上述经典运动方程转化为哈密顿力学及量子力学中的方程，需要首先引入描述电磁场的标量势和矢量势。
+
+\medskip
+\noindent\textbf{由麦克斯韦方程引入电磁势}
+
+电磁场满足麦克斯韦方程组
+\begin{equation}
+\begin{aligned}
+\nabla\cdot\boldsymbol E
+&=\frac{\rho}{\varepsilon_0},\\
+\nabla\cdot\boldsymbol B&=0,\\
+\nabla\times\boldsymbol E
+&=-\frac{\partial\boldsymbol B}{\partial t},\\
+\nabla\times\boldsymbol B
+&=\mu_0\boldsymbol J
++\mu_0\varepsilon_0\frac{\partial\boldsymbol E}{\partial t}.
+\end{aligned}
+\label{eq:em-maxwell-equations}
+\end{equation}
+其中 $\rho$ 为电荷密度，$\boldsymbol J$ 为电流密度。首先考虑其中两个不显含电荷及电流密度的方程，即麦克斯韦方程组中的齐次方程。
+
+由磁场的 Gauss 定律
+\begin{equation}
+\nabla\cdot\boldsymbol B=0,
+\end{equation}
+以及矢量分析中的恒等式
+\begin{equation}
+\nabla\cdot(\nabla\times\boldsymbol A)=0,
+\end{equation}
+可知在适当的空间区域内，可以引入一个矢量场 $\boldsymbol A(\boldsymbol r,t)$，使得
+\begin{equation}
+\boldsymbol B=\nabla\times\boldsymbol A.
+\end{equation}
+其中 $\boldsymbol A$ 称为磁场的矢量势。
+
+将其代入 Faraday 电磁感应定律，得到
+\begin{align}
+\nabla\times\boldsymbol E
+&=-\frac{\partial\boldsymbol B}{\partial t}
+\nonumber\\
+&=-\frac{\partial}{\partial t}
+(\nabla\times\boldsymbol A)
+\nonumber\\
+&=-\nabla\times
+\frac{\partial\boldsymbol A}{\partial t}.
+\end{align}
+因此
+\begin{equation}
+\nabla\times
+\left(
+\boldsymbol E+\frac{\partial\boldsymbol A}{\partial t}
+\right)=0.
+\end{equation}
+由于无旋矢量场局部可以表示为某个标量函数的梯度，因此可以引入标量函数 $\phi(\boldsymbol r,t)$，使得
+\begin{equation}
+\boldsymbol E+\frac{\partial\boldsymbol A}{\partial t}
+=-\nabla\phi.
+\end{equation}
+
+\begin{definition}[电磁场的标量势与矢量势]
+电磁场可以通过标量势 $\phi(\boldsymbol r,t)$ 和矢量势 $\boldsymbol A(\boldsymbol r,t)$ 表示为
+\begin{align}
+\boldsymbol E
+&=-\nabla\phi-\frac{\partial\boldsymbol A}{\partial t},
+\nonumber\\
+\boldsymbol B&=\nabla\times\boldsymbol A.
+\label{eq:em-scalar-vector-potentials}
+\end{align}
+由此，原来由电场和磁场描述的电磁作用，可以转化为由标量势和矢量势描述的电磁作用。
+\end{definition}
+
+将上述关系代入麦克斯韦方程组中的另外两个方程，可以得到标量势与矢量势所满足的方程。对于电场的 Gauss 定律，有
+\begin{align}
+\frac{\rho}{\varepsilon_0}
+&=\nabla\cdot\boldsymbol E
+\nonumber\\
+&=-\nabla^2\phi
+-\frac{\partial}{\partial t}
+(\nabla\cdot\boldsymbol A).
+\end{align}
+即
+\begin{equation}
+\nabla^2\phi+
+\frac{\partial}{\partial t}
+(\nabla\cdot\boldsymbol A)
+=-\frac{\rho}{\varepsilon_0}.
+\label{eq:em-scalar-potential-equation}
+\end{equation}
+
+对于 Amp\`ere--Maxwell 定律，利用
+$\nabla\times(\nabla\times\boldsymbol A)
+=\nabla(\nabla\cdot\boldsymbol A)-\nabla^2\boldsymbol A$，得到
+\begin{align}
+\nabla\times\boldsymbol B
+&=\nabla\times(\nabla\times\boldsymbol A)
+\nonumber\\
+&=\nabla(\nabla\cdot\boldsymbol A)
+-\nabla^2\boldsymbol A
+\nonumber\\
+&=\mu_0\boldsymbol J
+-\mu_0\varepsilon_0
+\frac{\partial}{\partial t}\nabla\phi
+-\mu_0\varepsilon_0
+\frac{\partial^2\boldsymbol A}{\partial t^2}.
+\end{align}
+利用 $c^2=1/(\mu_0\varepsilon_0)$，整理得到
+\begin{equation}
+\nabla^2\boldsymbol A
+-\frac{1}{c^2}
+\frac{\partial^2\boldsymbol A}{\partial t^2}
+-\nabla\left(
+\nabla\cdot\boldsymbol A
++\frac{1}{c^2}\frac{\partial\phi}{\partial t}
+\right)
+=-\mu_0\boldsymbol J.
+\label{eq:em-vector-potential-equation}
+\end{equation}
+
+\medskip
+\noindent\textbf{电磁势的规范变换}
+
+需要注意，由电磁场反过来确定标量势和矢量势时，其结果并不唯一。由于任意标量函数 $\chi(\boldsymbol r,t)$ 的梯度满足
+\begin{equation}
+\nabla\times\nabla\chi=0,
+\end{equation}
+因此在矢量势 $\boldsymbol A$ 上加上一个梯度项，并不会改变磁场 $\boldsymbol B$。为了同时保证电场 $\boldsymbol E$ 不变，还需要对标量势 $\phi$ 作相应变换。
+
+\begin{definition}[电磁场的规范变换]
+设 $\chi(\boldsymbol r,t)$ 为充分光滑的实标量函数，定义电磁势的规范变换为
+\begin{align}
+\boldsymbol A'
+&=\boldsymbol A+\nabla\chi,
+\nonumber\\
+\phi'
+&=\phi-\frac{\partial\chi}{\partial t}.
+\label{eq:em-gauge-transformation}
+\end{align}
+规范变换后的电磁势 $(\phi',\boldsymbol A')$ 与原来的电磁势 $(\phi,\boldsymbol A)$ 描述相同的电磁场。
+\end{definition}
+
+\begin{proofblock}[电磁场在规范变换下的不变性]
+对于磁场，有
+\begin{align}
+\boldsymbol B'
+&=\nabla\times\boldsymbol A'
+\nonumber\\
+&=\nabla\times
+(\boldsymbol A+\nabla\chi)
+\nonumber\\
+&=\nabla\times\boldsymbol A
++\nabla\times\nabla\chi
+\nonumber\\
+&=\boldsymbol B.
+\end{align}
+对于电场，有
+\begin{align}
+\boldsymbol E'
+&=-\nabla\phi'
+-\frac{\partial\boldsymbol A'}{\partial t}
+\nonumber\\
+&=-\nabla\left(
+\phi-\frac{\partial\chi}{\partial t}
+\right)
+-\frac{\partial}{\partial t}
+(\boldsymbol A+\nabla\chi)
+\nonumber\\
+&=-\nabla\phi
+-\frac{\partial\boldsymbol A}{\partial t}
++\nabla\frac{\partial\chi}{\partial t}
+-\frac{\partial}{\partial t}\nabla\chi
+\nonumber\\
+&=-\nabla\phi-\frac{\partial\boldsymbol A}{\partial t}
+\nonumber\\
+&=\boldsymbol E.
+\end{align}
+因此，规范变换不改变实际的电场和磁场。
+\end{proofblock}
+
+由于电磁势具有上述自由度，可以通过适当选择规范函数 $\chi$，使电磁势满足某些附加条件，从而简化电磁场方程。常用的规范条件包括：
+
+\begin{itemize}
+\item Coulomb 规范：
+\begin{equation}
+\nabla\cdot\boldsymbol A=0.
+\end{equation}
+
+\item Lorenz 规范：
+\begin{equation}
+\nabla\cdot\boldsymbol A+
+\frac{1}{c^2}\frac{\partial\phi}{\partial t}=0.
+\end{equation}
+\end{itemize}
+
+例如，为使规范变换后的矢量势满足 Coulomb 规范，只需要求
+\begin{align}
+0
+&=\nabla\cdot\boldsymbol A'
+\nonumber\\
+&=\nabla\cdot(\boldsymbol A+\nabla\chi)
+\nonumber\\
+&=\nabla\cdot\boldsymbol A+\nabla^2\chi.
+\end{align}
+因此，规范函数 $\chi$ 满足 Poisson 方程
+\begin{equation}
+\nabla^2\chi=-\nabla\cdot\boldsymbol A.
+\end{equation}
+
+类似地，为使变换后的电磁势满足 Lorenz 规范，有
+\begin{align}
+0
+&=\nabla\cdot\boldsymbol A'
++\frac{1}{c^2}\frac{\partial\phi'}{\partial t}
+\nonumber\\
+&=\nabla\cdot\boldsymbol A+\nabla^2\chi
++\frac{1}{c^2}\frac{\partial\phi}{\partial t}
+-\frac{1}{c^2}\frac{\partial^2\chi}{\partial t^2}.
+\end{align}
+因此
+\begin{equation}
+\left(
+\nabla^2-\frac{1}{c^2}\frac{\partial^2}{\partial t^2}
+\right)\chi
+=-\left(
+\nabla\cdot\boldsymbol A
++\frac{1}{c^2}\frac{\partial\phi}{\partial t}
+\right).
+\end{equation}
+
+在适当的边界条件下选择满足上述方程的规范函数，就可以将电磁势变换到相应的规范。
+
+特别地，在 Lorenz 规范下，式 \eqref{eq:em-scalar-potential-equation} 和式 \eqref{eq:em-vector-potential-equation} 分别化为
+\begin{align}
+\left(
+\nabla^2-\frac{1}{c^2}\frac{\partial^2}{\partial t^2}
+\right)\phi
+&=-\frac{\rho}{\varepsilon_0},
+\nonumber\\
+\left(
+\nabla^2-\frac{1}{c^2}\frac{\partial^2}{\partial t^2}
+\right)\boldsymbol A
+&=-\mu_0\boldsymbol J.
+\end{align}
+即标量势和矢量势分别满足非齐次波动方程。
+
+\medskip
+\noindent\textbf{经典带电粒子的 Lagrange 量}
+
+将电磁势的表达式 \eqref{eq:em-scalar-vector-potentials} 代入 Lorentz 力方程 \eqref{eq:em-lorentz-force}，得到
+\begin{align}
+m\frac{\dd\boldsymbol v}{\dd t}
+&=q(\boldsymbol E+\boldsymbol v\times\boldsymbol B)
+\nonumber\\
+&=-q\nabla\phi
+-q\frac{\partial\boldsymbol A}{\partial t}
++q\boldsymbol v\times(\nabla\times\boldsymbol A).
+\label{eq:em-lorentz-force-potentials}
+\end{align}
+
+由于磁场作用力与粒子的速度有关，因此不能仅通过普通的标量势能描述电磁相互作用，而需要引入一个依赖于位置、速度和时间的广义势。考虑带电粒子的 Lagrange 量
+\begin{equation}
+L(\boldsymbol r,\boldsymbol v,t)
+=\frac12m\boldsymbol v^2
+-q\phi(\boldsymbol r,t)
++q\boldsymbol v\cdot\boldsymbol A(\boldsymbol r,t).
+\label{eq:em-particle-lagrangian}
+\end{equation}
+
+下面验证该 Lagrange 量确实可以给出带电粒子的经典运动方程。
+
+\begin{proofblock}[由 Euler--Lagrange 方程推导 Lorentz 力]
+将位置、速度和矢量势分别写为
+$\boldsymbol r=(x_1,x_2,x_3)$、
+$\boldsymbol v=(v_1,v_2,v_3)$ 和
+$\boldsymbol A=(A_1,A_2,A_3)$，则
+\begin{equation}
+L=\frac12m\sum_{j=1}^{3}v_j^2
+-q\phi+q\sum_{j=1}^{3}v_jA_j.
+\end{equation}
+对速度分量 $v_i$ 求偏导，得到
+\begin{equation}
+\frac{\partial L}{\partial v_i}=mv_i+qA_i.
+\end{equation}
+注意到 $A_i$ 同时依赖于粒子的位置和时间，因此沿粒子运动轨迹对时间求全导数，有
+\begin{align}
+\frac{\dd}{\dd t}
+\frac{\partial L}{\partial v_i}
+&=m\frac{\dd v_i}{\dd t}
++q\frac{\dd A_i}{\dd t}
+\nonumber\\
+&=m\frac{\dd v_i}{\dd t}
++q\frac{\partial A_i}{\partial t}
++q\sum_{j=1}^{3}
+v_j\frac{\partial A_i}{\partial x_j}.
+\end{align}
+另一方面，
+\begin{equation}
+\frac{\partial L}{\partial x_i}
+=-q\frac{\partial\phi}{\partial x_i}
++q\sum_{j=1}^{3}
+v_j\frac{\partial A_j}{\partial x_i}.
+\end{equation}
+将上述两个结果代入 Euler--Lagrange 方程
+\begin{equation}
+\frac{\dd}{\dd t}
+\frac{\partial L}{\partial v_i}
+-\frac{\partial L}{\partial x_i}=0,
+\end{equation}
+得到
+\begin{align}
+0
+&=m\frac{\dd v_i}{\dd t}
++q\frac{\partial A_i}{\partial t}
++q\sum_{j=1}^{3}
+v_j\frac{\partial A_i}{\partial x_j}
+\nonumber\\
+&\quad
++q\frac{\partial\phi}{\partial x_i}
+-q\sum_{j=1}^{3}
+v_j\frac{\partial A_j}{\partial x_i},
+\nonumber\\
+m\frac{\dd v_i}{\dd t}
+&=-q\frac{\partial\phi}{\partial x_i}
+-q\frac{\partial A_i}{\partial t}
+\nonumber\\
+&\quad+
+q\sum_{j=1}^{3}v_j
+\left(
+\frac{\partial A_j}{\partial x_i}
+-\frac{\partial A_i}{\partial x_j}
+\right).
+\end{align}
+利用 Levi-Civita 符号，有
+\begin{align}
+[\boldsymbol v\times(\nabla\times\boldsymbol A)]_i
+&=\sum_{j,k,l,s}
+\epsilon_{ijk}\epsilon_{kls}
+v_j\frac{\partial A_s}{\partial x_l}
+\nonumber\\
+&=\sum_{j,l,s}
+(\delta_{il}\delta_{js}
+-\delta_{is}\delta_{jl})
+v_j\frac{\partial A_s}{\partial x_l}
+\nonumber\\
+&=\sum_{j=1}^{3}v_j
+\left(
+\frac{\partial A_j}{\partial x_i}
+-\frac{\partial A_i}{\partial x_j}
+\right).
+\end{align}
+因此，将分量形式重新写成矢量形式，得到
+\begin{align}
+m\frac{\dd\boldsymbol v}{\dd t}
+&=-q\nabla\phi
+-q\frac{\partial\boldsymbol A}{\partial t}
++q\boldsymbol v\times(\nabla\times\boldsymbol A)
+\nonumber\\
+&=q(\boldsymbol E+\boldsymbol v\times\boldsymbol B).
+\end{align}
+这与 Lorentz 力方程完全一致。
+\end{proofblock}
+
+\medskip
+\noindent\textbf{经典带电粒子的 Hamilton 量}
+
+由 Lagrange 量 \eqref{eq:em-particle-lagrangian} 定义与广义坐标 $\boldsymbol r$ 对应的正则动量
+\begin{align}
+\boldsymbol p
+&=\frac{\partial L}{\partial\boldsymbol v}
+\nonumber\\
+&=\frac{\partial}{\partial\boldsymbol v}
+\left(
+\frac12m\boldsymbol v^2
+-q\phi+q\boldsymbol v\cdot\boldsymbol A
+\right)
+\nonumber\\
+&=m\boldsymbol v+q\boldsymbol A.
+\label{eq:em-canonical-momentum}
+\end{align}
+
+\begin{definition}[正则动量与力学动量]
+在电磁场中，带电粒子的正则动量与力学动量分别为
+\begin{align}
+\boldsymbol p&=m\boldsymbol v+q\boldsymbol A,
+\nonumber\\
+\boldsymbol\pi&=m\boldsymbol v
+=\boldsymbol p-q\boldsymbol A.
+\label{eq:em-kinetic-momentum}
+\end{align}
+正则动量是与广义坐标 $\boldsymbol r$ 共轭的动力学变量，而力学动量直接描述粒子的机械运动状态。两者在存在电磁矢量势时一般并不相等。
+\end{definition}
+
+由量纲分析可知，矢量势 $\boldsymbol A$ 的量纲为
+\begin{equation}
+[\boldsymbol A]
+=\frac{\mathrm{kg}\cdot\mathrm m}
+{\mathrm C\cdot\mathrm s},
+\qquad
+[q\boldsymbol A]
+=\frac{\mathrm{kg}\cdot\mathrm m}{\mathrm s}.
+\end{equation}
+因此，$q\boldsymbol A$ 具有动量的量纲，可以与力学动量 $m\boldsymbol v$ 相加。类似地，$q\phi$ 具有能量的量纲。
+
+对 Lagrange 量进行 Legendre 变换，得到 Hamilton 量
+\begin{align}
+H
+&=\boldsymbol p\cdot\boldsymbol v-L
+\nonumber\\
+&=(m\boldsymbol v+q\boldsymbol A)
+\cdot\boldsymbol v
+-\left(
+\frac12m\boldsymbol v^2-q\phi
++q\boldsymbol v\cdot\boldsymbol A
+\right)
+\nonumber\\
+&=\frac12m\boldsymbol v^2+q\phi
+\nonumber\\
+&=\frac{1}{2m}
+(\boldsymbol p-q\boldsymbol A)^2+q\phi.
+\end{align}
+
+\begin{spectralbox}{经典电磁场中带电粒子的 Hamilton 量}
+质量为 $m$、电荷为 $q$ 的非相对论带电粒子，在外部电磁场中的 Hamilton 量为
+\begin{equation}
+H(\boldsymbol r,\boldsymbol p,t)
+=\frac{1}{2m}
+\left[
+\boldsymbol p-q\boldsymbol A(\boldsymbol r,t)
+\right]^2
++q\phi(\boldsymbol r,t).
+\label{eq:em-classical-hamiltonian}
+\end{equation}
+相对于自由粒子的 Hamilton 量 $H_0=\boldsymbol p^2/(2m)$，电磁相互作用可以通过如下替换引入：
+\begin{align}
+\boldsymbol p&\longrightarrow
+\boldsymbol p-q\boldsymbol A,
+\nonumber\\
+H_0&\longrightarrow H_0(\boldsymbol p-q\boldsymbol A)
++q\phi.
+\end{align}
+这种引入电磁相互作用的方式称为最小耦合。
+\end{spectralbox}
+
+\medskip
+\noindent\textbf{经典力学中的规范变换}
+
+前面已经说明，规范变换不改变电磁场本身。现在进一步考察规范变换对带电粒子 Lagrange 量和 Hamilton 量的影响。
+
+将规范变换
+$\boldsymbol A'=\boldsymbol A+\nabla\chi$ 和
+$\phi'=\phi-\partial\chi/\partial t$
+代入 Lagrange 量，得到
+\begin{align}
+L'
+&=\frac12m\boldsymbol v^2
+-q\phi'+q\boldsymbol v\cdot\boldsymbol A'
+\nonumber\\
+&=\frac12m\boldsymbol v^2
+-q\left(\phi-\frac{\partial\chi}{\partial t}\right)
++q\boldsymbol v\cdot
+(\boldsymbol A+\nabla\chi)
+\nonumber\\
+&=L+q\left(
+\frac{\partial\chi}{\partial t}
++\boldsymbol v\cdot\nabla\chi
+\right)
+\nonumber\\
+&=L+q\frac{\dd\chi}{\dd t}.
+\label{eq:em-lagrangian-gauge-transformation}
+\end{align}
+
+因此，规范变换前后的 Lagrange 量只相差一个关于时间的全导数项。对于相应的作用量，有
+\begin{align}
+S'
+&=\int_{t_1}^{t_2}L'\,\dd t
+\nonumber\\
+&=\int_{t_1}^{t_2}
+\left(L+q\frac{\dd\chi}{\dd t}\right)\dd t
+\nonumber\\
+&=S+q\left[
+\chi(\boldsymbol r(t_2),t_2)
+-\chi(\boldsymbol r(t_1),t_1)
+\right].
+\end{align}
+在变分原理中，粒子的初始位置、终止位置及相应时刻均保持固定，因此
+\begin{align}
+\delta S'
+&=\delta S+
+q\delta\left[
+\chi(\boldsymbol r(t_2),t_2)
+-\chi(\boldsymbol r(t_1),t_1)
+\right]
+\nonumber\\
+&=\delta S.
+\end{align}
+由此可见，规范变换不改变作用量的驻值条件，因此也不改变由 Euler--Lagrange 方程确定的经典运动轨迹。
+
+然而，规范变换会改变正则动量。由正则动量的定义，有
+\begin{align}
+\boldsymbol p'
+&=\frac{\partial L'}{\partial\boldsymbol v}
+\nonumber\\
+&=m\boldsymbol v+q\boldsymbol A'
+\nonumber\\
+&=m\boldsymbol v+q\boldsymbol A+q\nabla\chi
+\nonumber\\
+&=\boldsymbol p+q\nabla\chi.
+\label{eq:em-canonical-momentum-gauge}
+\end{align}
+相应地，力学动量变为
+\begin{align}
+\boldsymbol\pi'
+&=\boldsymbol p'-q\boldsymbol A'
+\nonumber\\
+&=\boldsymbol p+q\nabla\chi
+-q(\boldsymbol A+\nabla\chi)
+\nonumber\\
+&=\boldsymbol p-q\boldsymbol A
+\nonumber\\
+&=\boldsymbol\pi.
+\end{align}
+因此，正则动量依赖于规范的选择，而力学动量在规范变换下保持不变。
+
+进一步考察 Hamilton 量的变化：
+\begin{align}
+H'(\boldsymbol r,\boldsymbol p',t)
+&=\frac{1}{2m}
+(\boldsymbol p'-q\boldsymbol A')^2+q\phi'
+\nonumber\\
+&=\frac{1}{2m}
+\left[
+\boldsymbol p+q\nabla\chi
+-q(\boldsymbol A+\nabla\chi)
+\right]^2
+\nonumber\\
+&\quad+
+q\left(
+\phi-\frac{\partial\chi}{\partial t}
+\right)
+\nonumber\\
+&=\frac{1}{2m}
+(\boldsymbol p-q\boldsymbol A)^2
++q\phi-q\frac{\partial\chi}{\partial t}
+\nonumber\\
+&=H(\boldsymbol r,\boldsymbol p,t)
+-q\frac{\partial\chi}{\partial t}.
+\label{eq:em-classical-hamiltonian-gauge}
+\end{align}
+
+因此，对于依赖于时间的规范变换，Hamilton 量本身一般并不保持不变，但相应的正则动量也同时发生变换，粒子的力学动量和实际运动轨迹保持不变。
+
+\medskip
+\noindent\textbf{电磁场中带电粒子的量子 Hamilton 算符}
+
+由经典 Hamilton 力学过渡到量子力学，对正则坐标和正则动量进行量子化：
+\begin{equation}
+\boldsymbol r\longrightarrow\hat{\boldsymbol r},
+\qquad
+\boldsymbol p\longrightarrow\hat{\boldsymbol p}
+=-\ii\hbar\nabla.
+\end{equation}
+其中正则坐标与正则动量满足正则对易关系
+\begin{equation}
+[\hat x_i,\hat p_j]=\ii\hbar\delta_{ij}.
+\end{equation}
+
+因此，由经典 Hamilton 量 \eqref{eq:em-classical-hamiltonian} 得到量子力学中的 Hamilton 算符
+\begin{align}
+\hat H
+&=\frac{1}{2m}
+(\hat{\boldsymbol p}-q\boldsymbol A)^2+q\phi
+\nonumber\\
+&=\frac{1}{2m}
+(-\ii\hbar\nabla-q\boldsymbol A)^2+q\phi.
+\label{eq:em-quantum-hamiltonian}
+\end{align}
+
+需要注意，在量子力学中，由于正则动量算符包含空间微分，而矢量势 $\boldsymbol A(\boldsymbol r,t)$ 是位置的函数，两者一般不可对易。因此，不能直接按照普通代数中的完全平方公式展开 Hamilton 算符。对于任意波函数 $\psi$，有
+\begin{align}
+[\hat p_i,A_j]\psi
+&=\hat p_i(A_j\psi)-A_j\hat p_i\psi
+\nonumber\\
+&=-\ii\hbar\frac{\partial}{\partial x_i}
+(A_j\psi)
++\ii\hbar A_j\frac{\partial\psi}{\partial x_i}
+\nonumber\\
+&=-\ii\hbar
+\frac{\partial A_j}{\partial x_i}\psi.
+\end{align}
+因此
+\begin{equation}
+[\hat p_i,A_j]
+=-\ii\hbar\frac{\partial A_j}{\partial x_i}.
+\end{equation}
+
+将 Hamilton 算符中的平方项展开，得到
+\begin{align}
+\hat H
+&=\frac{1}{2m}
+\left[
+\hat{\boldsymbol p}^{\,2}
+-q\hat{\boldsymbol p}\cdot\boldsymbol A
+-q\boldsymbol A\cdot\hat{\boldsymbol p}
++q^2\boldsymbol A^2
+\right]+q\phi.
+\label{eq:em-quantum-hamiltonian-expanded}
+\end{align}
+
+其中两个交叉项分别作用于波函数：
+\begin{align}
+(\hat{\boldsymbol p}\cdot\boldsymbol A)\psi
+&=-\ii\hbar
+\sum_{j=1}^{3}\frac{\partial}{\partial x_j}
+(A_j\psi)
+\nonumber\\
+&=-\ii\hbar(\nabla\cdot\boldsymbol A)\psi
+-\ii\hbar\boldsymbol A\cdot\nabla\psi,
+\nonumber\\
+(\boldsymbol A\cdot\hat{\boldsymbol p})\psi
+&=-\ii\hbar\boldsymbol A\cdot\nabla\psi.
+\end{align}
+因此，电磁场中带电粒子的 Hamilton 算符在位置表象下的完整展开为
+\begin{align}
+\hat H
+&=-\frac{\hbar^2}{2m}\nabla^2
++\frac{\ii q\hbar}{2m}
+(\nabla\cdot\boldsymbol A)
+\nonumber\\
+&\quad+
+\frac{\ii q\hbar}{m}\boldsymbol A\cdot\nabla
++\frac{q^2}{2m}\boldsymbol A^2+q\phi.
+\end{align}
+
+\medskip
+\noindent\textbf{量子力学中的规范变换}
+
+在量子力学中，电磁势的规范变换不仅改变 Hamilton 算符的具体形式，还要求波函数作相应的变换。为了确定波函数的变换方式，首先考虑力学动量算符
+\begin{equation}
+\hat{\boldsymbol\pi}
+=\hat{\boldsymbol p}-q\boldsymbol A
+=-\ii\hbar\nabla-q\boldsymbol A.
+\end{equation}
+
+由于经典力学动量在规范变换下保持不变，因此要求量子力学中的力学动量算符也具有相应的规范协变性。设规范变换后的波函数为
+\begin{equation}
+\psi'(\boldsymbol r,t)
+=\mathrm e^{\ii f(\boldsymbol r,t)}
+\psi(\boldsymbol r,t),
+\end{equation}
+其中 $f$ 为待定的实函数。将变换后的力学动量算符作用于 $\psi'$，得到
+\begin{align}
+\hat{\boldsymbol\pi}'\psi'
+&=(-\ii\hbar\nabla-q\boldsymbol A')
+\mathrm e^{\ii f}\psi
+\nonumber\\
+&=\mathrm e^{\ii f}
+\left[
+-\ii\hbar\nabla\psi
++\hbar(\nabla f)\psi
+-q(\boldsymbol A+\nabla\chi)\psi
+\right]
+\nonumber\\
+&=\mathrm e^{\ii f}
+\left[
+\hat{\boldsymbol\pi}\psi
++(\hbar\nabla f-q\nabla\chi)\psi
+\right].
+\end{align}
+为了使力学动量算符满足
+\begin{equation}
+\hat{\boldsymbol\pi}'\psi'
+=\mathrm e^{\ii f}\hat{\boldsymbol\pi}\psi,
+\end{equation}
+需要满足
+\begin{align}
+\hbar\nabla f-q\nabla\chi&=0,
+\nonumber\\
+\nabla\left(f-\frac{q}{\hbar}\chi\right)&=0,
+\nonumber\\
+f(\boldsymbol r,t)
+&=\frac{q}{\hbar}\chi(\boldsymbol r,t)+f_0(t).
+\end{align}
+其中 $f_0(t)$ 为空间无关的相位。选取 $f_0$ 为常数并吸收到波函数的整体相位中，得到规范变换下波函数的变换形式
+\begin{equation}
+\psi'(\boldsymbol r,t)
+=\mathrm e^{\frac{\ii q}{\hbar}\chi(\boldsymbol r,t)}
+\psi(\boldsymbol r,t).
+\label{eq:em-wavefunction-gauge-transformation}
+\end{equation}
+由此引入幺正算符
+\begin{equation}
+U_\chi=
+\mathrm e^{\frac{\ii q}{\hbar}\chi(\boldsymbol r,t)},
+\qquad
+U_\chi^\dagger U_\chi=I.
+\end{equation}
+波函数的规范变换可以写为
+\begin{equation}
+\lvert\psi'\rangle=U_\chi\lvert\psi\rangle.
+\end{equation}
+由于 $U_\chi$ 是幺正算符，因此规范变换不改变波函数的概率密度：
+\begin{align}
+|\psi'(\boldsymbol r,t)|^2
+&=\left|
+\mathrm e^{\frac{\ii q}{\hbar}\chi(\boldsymbol r,t)}
+\psi(\boldsymbol r,t)
+\right|^2
+\nonumber\\
+&=|\psi(\boldsymbol r,t)|^2.
+\end{align}
+
+下面考察含时 Schr\"odinger 方程在规范变换下的形式。原来的波函数满足
+\begin{equation}
+\ii\hbar\frac{\partial}{\partial t}
+\lvert\psi\rangle
+=\hat H\lvert\psi\rangle.
+\end{equation}
+对变换后的波函数 $\lvert\psi'\rangle=U_\chi\lvert\psi\rangle$ 求时间导数，得到
+\begin{align}
+\ii\hbar\frac{\partial}{\partial t}
+\lvert\psi'\rangle
+&=\ii\hbar\frac{\partial}{\partial t}
+(U_\chi\lvert\psi\rangle)
+\nonumber\\
+&=\ii\hbar
+\frac{\partial U_\chi}{\partial t}
+\lvert\psi\rangle
++U_\chi\ii\hbar
+\frac{\partial}{\partial t}\lvert\psi\rangle
+\nonumber\\
+&=\ii\hbar
+\frac{\partial U_\chi}{\partial t}
+\lvert\psi\rangle
++U_\chi\hat H\lvert\psi\rangle
+\nonumber\\
+&=\left(
+\ii\hbar\frac{\partial U_\chi}{\partial t}
+U_\chi^\dagger
++U_\chi\hat H U_\chi^\dagger
+\right)\lvert\psi'\rangle.
+\end{align}
+因此，规范变换后的 Hamilton 算符应当满足
+\begin{equation}
+\hat H'
+=U_\chi\hat H U_\chi^\dagger
++\ii\hbar
+\frac{\partial U_\chi}{\partial t}
+U_\chi^\dagger.
+\label{eq:em-quantum-hamiltonian-gauge-general}
+\end{equation}
+
+为了得到 $\hat H'$ 的具体形式，分别计算上述两项。首先，对于任意波函数 $\psi$，有
+\begin{align}
+U_\chi\hat{\boldsymbol p}U_\chi^\dagger\psi
+&=\mathrm e^{\frac{\ii q}{\hbar}\chi}
+(-\ii\hbar\nabla)
+\left(
+\mathrm e^{-\frac{\ii q}{\hbar}\chi}\psi
+\right)
+\nonumber\\
+&=\mathrm e^{\frac{\ii q}{\hbar}\chi}
+\mathrm e^{-\frac{\ii q}{\hbar}\chi}
+\left(
+-\ii\hbar\nabla\psi-q\nabla\chi\,\psi
+\right)
+\nonumber\\
+&=(\hat{\boldsymbol p}-q\nabla\chi)\psi.
+\end{align}
+因此
+\begin{equation}
+U_\chi\hat{\boldsymbol p}U_\chi^\dagger
+=\hat{\boldsymbol p}-q\nabla\chi.
+\end{equation}
+由于 $\boldsymbol A$ 和 $\phi$ 都是位置与时间的函数，与乘法算符 $U_\chi$ 对易，因此
+\begin{align}
+U_\chi\hat H U_\chi^\dagger
+&=\frac{1}{2m}
+\left[
+U_\chi(\hat{\boldsymbol p}-q\boldsymbol A)
+U_\chi^\dagger
+\right]^2+q\phi
+\nonumber\\
+&=\frac{1}{2m}
+\left[
+\hat{\boldsymbol p}-q\nabla\chi
+-q\boldsymbol A
+\right]^2+q\phi
+\nonumber\\
+&=\frac{1}{2m}
+\left[
+\hat{\boldsymbol p}-q(\boldsymbol A+\nabla\chi)
+\right]^2+q\phi.
+\end{align}
+
+另一方面，
+\begin{align}
+\ii\hbar
+\frac{\partial U_\chi}{\partial t}
+U_\chi^\dagger
+&=\ii\hbar
+\frac{\partial}{\partial t}
+\left(
+\mathrm e^{\frac{\ii q}{\hbar}\chi}
+\right)
+\mathrm e^{-\frac{\ii q}{\hbar}\chi}
+\nonumber\\
+&=\ii\hbar\frac{\ii q}{\hbar}
+\frac{\partial\chi}{\partial t}
+\nonumber\\
+&=-q\frac{\partial\chi}{\partial t}.
+\end{align}
+
+将上述两个结果代入式
+\eqref{eq:em-quantum-hamiltonian-gauge-general}，得到
+\begin{align}
+\hat H'
+&=\frac{1}{2m}
+\left[
+\hat{\boldsymbol p}
+-q(\boldsymbol A+\nabla\chi)
+\right]^2
++q\phi-q\frac{\partial\chi}{\partial t}
+\nonumber\\
+&=\frac{1}{2m}
+(\hat{\boldsymbol p}-q\boldsymbol A')^2
++q\phi'
+\nonumber\\
+&=\frac{1}{2m}
+(-\ii\hbar\nabla-q\boldsymbol A')^2
++q\phi'.
+\end{align}
+
+\begin{spectralbox}{电磁场中量子 Hamilton 算符的规范协变性}
+对于电磁场中带电粒子的 Hamilton 算符
+\begin{equation}
+\hat H=\frac{1}{2m}
+(-\ii\hbar\nabla-q\boldsymbol A)^2+q\phi,
+\end{equation}
+电磁势的规范变换要求波函数同时作相应的局域相位变换：
+\begin{equation}
+\begin{aligned}
+\boldsymbol A'&=\boldsymbol A+\nabla\chi,\\
+\phi'&=\phi-\frac{\partial\chi}{\partial t},\\
+\psi'&=\mathrm e^{\frac{\ii q}{\hbar}\chi}\psi.
+\end{aligned}
+\end{equation}
+记 $U_\chi=\mathrm e^{\frac{\ii q}{\hbar}\chi}$，则规范变换后的 Hamilton 算符为
+\begin{align}
+\hat H'
+&=U_\chi\hat H U_\chi^\dagger
++\ii\hbar
+\frac{\partial U_\chi}{\partial t}
+U_\chi^\dagger
+\nonumber\\
+&=\frac{1}{2m}
+(-\ii\hbar\nabla-q\boldsymbol A')^2+q\phi'.
+\label{eq:em-quantum-gauge-covariance}
+\end{align}
+因此，规范变换虽然改变了电磁势、波函数及 Hamilton 算符的具体形式，但含时 Schr\"odinger 方程的形式保持不变：
+\begin{equation}
+\ii\hbar\frac{\partial\psi}{\partial t}
+=\hat H\psi
+\quad\Longrightarrow\quad
+\ii\hbar\frac{\partial\psi'}{\partial t}
+=\hat H'\psi'.
+\end{equation}
+\end{spectralbox}
+
+\subsection{电磁场中带电粒子的微扰展开}
+
+前面已经得到，非相对论带电粒子在外部电磁场中的 Hamilton 算符为
+\begin{equation}
+H=\frac{1}{2m}
+(\boldsymbol p-q\boldsymbol A)^2+q\phi+V(\boldsymbol r),
+\end{equation}
+其中 $V(\boldsymbol r)$ 为未扰动系统原有的势能，$\phi$ 和 $\boldsymbol A$ 分别为外部电磁场的标量势和矢量势。以下暂不考虑粒子的自旋及相对论效应，并假设外部电磁场不显含时间，从而可以采用定态微扰论。
+
+\medskip
+\noindent\textbf{电磁场 Hamilton 算符的微扰展开}
+
+为了明确区分各阶微扰，引入无量纲小参数 $\lambda$，将外部电磁势写为
+\begin{equation}
+\phi=\lambda\phi_1,
+\qquad
+\boldsymbol A=\lambda\boldsymbol A_1.
+\end{equation}
+代入 Hamilton 算符，得到
+\begin{align}
+H(\lambda)
+&=\frac{1}{2m}
+(\boldsymbol p-\lambda q\boldsymbol A_1)^2
++\lambda q\phi_1+V(\boldsymbol r)
+\nonumber\\
+&=\frac{\boldsymbol p^2}{2m}+V(\boldsymbol r)
++\lambda q\phi_1
+\nonumber\\
+&\quad-\lambda\frac{q}{2m}
+(\boldsymbol p\cdot\boldsymbol A_1
++\boldsymbol A_1\cdot\boldsymbol p)
++\lambda^2\frac{q^2}{2m}\boldsymbol A_1^2
+\nonumber\\
+&=H_0+\lambda H_1+\lambda^2H_2.
+\end{align}
+
+\begin{spectralbox}{电磁场中的各阶微扰 Hamilton 算符}
+对于外部电磁势随微扰参数 $\lambda$ 线性变化的情形，Hamilton 算符可以分解为
+\begin{align}
+H_0&=\frac{\boldsymbol p^2}{2m}+V(\boldsymbol r),
+\nonumber\\
+H_1&=q\phi_1-\frac{q}{2m}
+(\boldsymbol p\cdot\boldsymbol A_1
++\boldsymbol A_1\cdot\boldsymbol p),
+\nonumber\\
+H_2&=\frac{q^2}{2m}\boldsymbol A_1^2.
+\label{eq:em-perturbation-hamiltonians}
+\end{align}
+其中 $H_1$ 包含电磁势的一次项，$H_2$ 包含矢量势的二次项。
+\end{spectralbox}
+
+需要注意，Hamilton 算符中最高只含 $\lambda^2$ 项，并不意味着能量和波函数的微扰展开也只包含二阶项。能量和波函数的各阶修正仍需通过本征方程逐阶确定。
+
+对于一阶微扰中的两个交叉项，由正则动量算符 $\boldsymbol p=-\ii\hbar\nabla$，有
+\begin{align}
+(\boldsymbol p\cdot\boldsymbol A_1)\psi
+&=-\ii\hbar\sum_{j=1}^{3}
+\frac{\partial}{\partial x_j}(A_{1j}\psi)
+\nonumber\\
+&=-\ii\hbar(\nabla\cdot\boldsymbol A_1)\psi
+-\ii\hbar\boldsymbol A_1\cdot\nabla\psi
+\nonumber\\
+&=-\ii\hbar(\nabla\cdot\boldsymbol A_1)\psi
++(\boldsymbol A_1\cdot\boldsymbol p)\psi.
+\end{align}
+因此，算符之间满足
+\begin{equation}
+\boldsymbol p\cdot\boldsymbol A_1
+=\boldsymbol A_1\cdot\boldsymbol p
+-\ii\hbar\nabla\cdot\boldsymbol A_1.
+\end{equation}
+若采用 Coulomb 规范 $\nabla\cdot\boldsymbol A_1=0$，则
+\begin{equation}
+\boldsymbol p\cdot\boldsymbol A_1
+=\boldsymbol A_1\cdot\boldsymbol p.
+\end{equation}
+于是，在 Coulomb 规范下，各阶微扰算符可以简化为
+\begin{align}
+H_1&=q\phi_1-\frac{q}{m}
+\boldsymbol A_1\cdot\boldsymbol p,
+\nonumber\\
+H_2&=\frac{q^2}{2m}\boldsymbol A_1^2.
+\label{eq:em-perturbation-coulomb-gauge}
+\end{align}
+
+\medskip
+\noindent\textbf{均匀静电场和静磁场中的微扰算符}
+
+考虑均匀静电场 $\boldsymbol E=\lambda\boldsymbol E_0$ 和均匀静磁场 $\boldsymbol B=\lambda\boldsymbol B_0$。首先，由静电场与标量势之间的关系
+\begin{equation}
+\boldsymbol E_0=-\nabla\phi_1,
+\end{equation}
+可以选取标量势
+\begin{equation}
+\phi_1=-\boldsymbol E_0\cdot\boldsymbol r.
+\end{equation}
+
+对于均匀磁场，可以选取矢量势
+\begin{equation}
+\boldsymbol A_1=\frac12\boldsymbol B_0\times\boldsymbol r.
+\label{eq:em-symmetric-vector-potential}
+\end{equation}
+这种规范选择称为对称规范（symmetric gauge）。
+
+\begin{proofblock}[对称规范的验证]
+由于 $\boldsymbol B_0$ 为空间常矢量，利用矢量分析恒等式，有
+\begin{align}
+\nabla\times\boldsymbol A_1
+&=\frac12\nabla\times
+(\boldsymbol B_0\times\boldsymbol r)
+\nonumber\\
+&=\frac12\left[
+\boldsymbol B_0(\nabla\cdot\boldsymbol r)
+-\boldsymbol r(\nabla\cdot\boldsymbol B_0)
+\right.
+\nonumber\\
+&\qquad\left.
++(\boldsymbol r\cdot\nabla)\boldsymbol B_0
+-(\boldsymbol B_0\cdot\nabla)\boldsymbol r
+\right]
+\nonumber\\
+&=\frac12(3\boldsymbol B_0-\boldsymbol B_0)
+\nonumber\\
+&=\boldsymbol B_0.
+\end{align}
+同时，
+\begin{align}
+\nabla\cdot\boldsymbol A_1
+&=\frac12\nabla\cdot
+(\boldsymbol B_0\times\boldsymbol r)
+\nonumber\\
+&=\frac12\left[
+\boldsymbol r\cdot(\nabla\times\boldsymbol B_0)
+-\boldsymbol B_0\cdot(\nabla\times\boldsymbol r)
+\right]
+\nonumber\\
+&=0.
+\end{align}
+因此，该矢量势既能产生均匀磁场 $\boldsymbol B_0$，又满足 Coulomb 规范条件。
+\end{proofblock}
+
+将上述标量势和矢量势代入一阶微扰算符
+\eqref{eq:em-perturbation-coulomb-gauge}，得到
+\begin{align}
+H_1
+&=q\phi_1-\frac{q}{m}
+\boldsymbol A_1\cdot\boldsymbol p
+\nonumber\\
+&=-q\boldsymbol E_0\cdot\boldsymbol r
+-\frac{q}{2m}
+(\boldsymbol B_0\times\boldsymbol r)
+\cdot\boldsymbol p
+\nonumber\\
+&=-q\boldsymbol E_0\cdot\boldsymbol r
+-\frac{q}{2m}
+\boldsymbol B_0\cdot
+(\boldsymbol r\times\boldsymbol p)
+\nonumber\\
+&=-q\boldsymbol E_0\cdot\boldsymbol r
+-\frac{q}{2m}\boldsymbol B_0\cdot\boldsymbol L,
+\end{align}
+其中 $\boldsymbol L=\boldsymbol r\times\boldsymbol p$ 为轨道角动量算符。
+
+对于二阶微扰算符，有
+\begin{align}
+H_2
+&=\frac{q^2}{2m}\boldsymbol A_1^2
+\nonumber\\
+&=\frac{q^2}{8m}
+(\boldsymbol B_0\times\boldsymbol r)^2
+\nonumber\\
+&=\frac{q^2}{8m}
+\left[
+\boldsymbol B_0^2\boldsymbol r^2
+-(\boldsymbol B_0\cdot\boldsymbol r)^2
+\right].
+\end{align}
+
+\begin{spectralbox}{均匀静电磁场中的微扰 Hamilton 算符}
+对于处于均匀静电场和静磁场中的非相对论带电粒子，在对称规范下有
+\begin{align}
+H(\lambda)
+&=H_0-\lambda q\boldsymbol E_0\cdot\boldsymbol r
+-\lambda\frac{q}{2m}
+\boldsymbol B_0\cdot\boldsymbol L
+\nonumber\\
+&\quad+\lambda^2\frac{q^2}{8m}
+(\boldsymbol B_0\times\boldsymbol r)^2.
+\label{eq:em-uniform-field-hamiltonian}
+\end{align}
+其中
+\begin{align}
+H_1&=-q\boldsymbol E_0\cdot\boldsymbol r
+-\frac{q}{2m}\boldsymbol B_0\cdot\boldsymbol L,
+\nonumber\\
+H_2&=\frac{q^2}{8m}
+(\boldsymbol B_0\times\boldsymbol r)^2.
+\end{align}
+\end{spectralbox}
+
+从经典电磁学出发，可以定义电偶极矩和轨道磁矩分别为
+\begin{equation}
+\boldsymbol d=q\boldsymbol r,
+\qquad
+\boldsymbol\mu_L=\frac{q}{2m}\boldsymbol L.
+\end{equation}
+于是，一阶微扰算符可以写为
+\begin{equation}
+H_1=-\boldsymbol d\cdot\boldsymbol E_0
+-\boldsymbol\mu_L\cdot\boldsymbol B_0.
+\end{equation}
+这说明一阶微扰分别对应电偶极矩与外电场的耦合，以及轨道磁矩与外磁场的耦合。二阶微扰项则来源于最小耦合中的矢量势平方项。
+
+\subsection{均匀电场下氢原子的简并微扰}
+
+考虑氢原子处于沿 $z$ 轴方向的均匀静电场中。忽略电子自旋，设电子电荷为 $-e$，则系统的 Hamilton 算符为
+\begin{equation}
+H_{\mathrm{phys}}
+=-\frac{\hbar^2}{2m}\Delta_{\boldsymbol R}
+-\frac{e^2}{4\pi\varepsilon_0R}
++e\mathcal E R_z.
+\end{equation}
+
+首先进行无量纲化。引入 Bohr 半径和 Hartree 能量
+\begin{equation}
+a_0=\frac{4\pi\varepsilon_0\hbar^2}{me^2},
+\qquad
+E_{\mathrm H}
+=\frac{\hbar^2}{ma_0^2}
+=\frac{e^2}{4\pi\varepsilon_0a_0}.
+\end{equation}
+令 $\boldsymbol r=\boldsymbol R/a_0$，并定义无量纲电场强度
+\begin{equation}
+\lambda=\frac{e\mathcal E a_0}{E_{\mathrm H}}.
+\end{equation}
+将 Hamilton 算符除以 $E_{\mathrm H}$，并在以下推导中仍以 $H$ 表示无量纲 Hamilton 算符，有
+\begin{align}
+H(\lambda)
+&=-\frac12\Delta_{\boldsymbol r}
+-\frac1r+\lambda z
+\nonumber\\
+&=H_0+\lambda H_1,
+\end{align}
+其中
+\begin{equation}
+H_0=-\frac12\Delta-\frac1r,
+\qquad
+H_1=z.
+\label{eq:stark-dimensionless-hamiltonian}
+\end{equation}
+未扰动氢原子的能量本征值为
+\begin{equation}
+E_n=-\frac{1}{2n^2},
+\qquad n=1,2,\ldots.
+\end{equation}
+
+\medskip
+\noindent\textbf{投影算子与有效矩阵}
+
+对于固定的 $E_n$，定义其对应的特征子空间
+\begin{align}
+W_n
+&=\ker(H_0-E_nI)
+\nonumber\\
+&=\operatorname{span}
+\left\{
+\lvert n,l,m\rangle:
+l=0,\ldots,n-1,\;
+m=-l,\ldots,l
+\right\}.
+\end{align}
+由于每个角动量量子数 $l$ 对应 $2l+1$ 个磁量子数，故
+\begin{align}
+\dim W_n
+&=\sum_{l=0}^{n-1}(2l+1)
+\nonumber\\
+&=n^2.
+\end{align}
+定义投影到 $W_n$ 上的正交投影算子
+\begin{equation}
+P_n=
+\sum_{l=0}^{n-1}\sum_{m=-l}^{l}
+\lvert n,l,m\rangle
+\langle n,l,m\rvert.
+\end{equation}
+
+根据简并微扰论的一般理论，一阶有效算子为
+\begin{equation}
+A_n=P_nH_1P_n,
+\qquad
+A_n:W_n\longrightarrow W_n.
+\end{equation}
+由于 $H_1$ 和 $P_n$ 均为自伴算子，因此
+\begin{equation}
+A_n^*=A_n,
+\end{equation}
+故 $A_n$ 的特征值 $a_\alpha$ 均为实数。
+
+对于 $A_n$ 的特征值 $a_\alpha$，记其对应的特征子空间为
+\begin{equation}
+W_{n,a_\alpha}=\ker(A_n-a_\alpha I),
+\qquad
+r_\alpha=\dim W_{n,a_\alpha}.
+\end{equation}
+在该子空间中选取一组标准正交基
+$\{\lvert u_{\alpha\mu}\rangle\}_{\mu=1}^{r_\alpha}$，其中每个基矢均可由原始简并空间中的基矢展开为
+\begin{equation}
+\lvert u_{\alpha\mu}\rangle
+=\sum_{i=1}^{n^2}c_i^{(\alpha\mu)}
+\lvert n,i\rangle.
+\end{equation}
+于是，投影到 $W_{n,a_\alpha}$ 上的正交投影算子为
+\begin{align}
+P_{n,a_\alpha}
+&=\sum_{\mu=1}^{r_\alpha}
+\lvert u_{\alpha\mu}\rangle
+\langle u_{\alpha\mu}\rvert
+\nonumber\\
+&=\sum_{\mu=1}^{r_\alpha}
+\sum_{i,j=1}^{n^2}
+c_i^{(\alpha\mu)}
+c_j^{(\alpha\mu)*}
+\lvert n,i\rangle\langle n,j\rvert.
+\end{align}
+显然，该投影算子满足
+\begin{equation}
+P_{n,a_\alpha}^2=P_{n,a_\alpha},
+\qquad
+P_{n,a_\alpha}^*=P_{n,a_\alpha},
+\qquad
+P_{n,a_\alpha}P_n=P_{n,a_\alpha}.
+\end{equation}
+
+由于 $E_n$ 是 $H_0$ 的简并本征值，算子 $E_nI-H_0$ 在 $W_n$ 上为零，因而不能直接求其逆。为此，引入约化预解算子 $R_n$，即将 $E_nI-H_0$ 的逆限制在简并特征空间的正交补 $W_n^\perp$ 上，并在 $W_n$ 上定义为零：
+\begin{equation}
+R_n\big|_{W_n}=0,
+\qquad
+R_n\big|_{W_n^\perp}
+=(E_nI-H_0)^{-1}\big|_{W_n^\perp}.
+\end{equation}
+因此有以下推导
+\begin{align}
+\mathcal H&=W_n\oplus W_n^\perp,\qquad
+|\psi\rangle=|u\rangle+|v\rangle,
+\quad |u\rangle\in W_n,\quad |v\rangle\in W_n^\perp,
+\nonumber\\
+(E_nI-H_0)R_n|\psi\rangle
+&=(E_nI-H_0)R_n(|u\rangle+|v\rangle)
+=0+|v\rangle
+=(I-P_n)|\psi\rangle,
+\nonumber\\
+R_n(E_nI-H_0)|\psi\rangle
+&=R_n(E_nI-H_0)(|u\rangle+|v\rangle)
+=0+|v\rangle
+=(I-P_n)|\psi\rangle.
+\nonumber\\
+\therefore\quad
+(E_nI-H_0)R_n
+&=R_n(E_nI-H_0)=I-P_n.
+\end{align}
+利用谱分解，$R_n$ 可以写成
+\begin{equation}
+R_n=
+\sum_{k\neq n}\frac{P_k}{E_n-E_k}
++
+\int_{\sigma_{\mathrm c}(H_0)}
+\frac{1}{E_n-E}\,\dd P(E).
+\end{equation}
+这里 $P_k$ 是其他离散能级对应的正交投影，$P(E)$ 是连续谱的谱投影。由此，$R_n$ 将所有中间态限制在原始简并空间 $W_n$ 之外，并保留相应的能量分母。
+
+对于本问题 $H=H_0+\lambda H_1$，不存在 $\lambda^2H_2$ 项，因此二阶有效算子为
+\begin{equation}
+B_{n,a_\alpha}
+=P_{n,a_\alpha}H_1R_nH_1P_{n,a_\alpha}.
+\end{equation}
+
+下面验证这一表达式与此前二阶微扰矩阵的定义一致。在基
+$\{\lvert u_{\alpha\mu}\rangle\}$ 下，其矩阵元为
+\begin{align}
+(B_{n,a_\alpha})_{\mu\nu}
+&=\langle u_{\alpha\mu}\rvert
+H_1R_nH_1
+\lvert u_{\alpha\nu}\rangle
+\nonumber\\
+&=
+\sum_{k\neq n}\sum_{\gamma=1}^{m_k}
+\frac{
+\langle u_{\alpha\mu}\rvert H_1
+\lvert k,\gamma\rangle
+\langle k,\gamma\rvert H_1
+\lvert u_{\alpha\nu}\rangle
+}{E_n-E_k}
+\nonumber\\
+&\quad+
+\int_{\sigma_{\mathrm c}(H_0)}
+\frac{
+\langle u_{\alpha\mu}\rvert
+H_1\,\dd P(E)\,H_1
+\lvert u_{\alpha\nu}\rangle
+}{E_n-E}.
+\end{align}
+进一步代入 $\lvert u_{\alpha\mu}\rangle$ 在原始简并基底下的展开式，得到
+\begin{align}
+(B_{n,a_\alpha})_{\mu\nu}
+&=
+\sum_{i,j=1}^{n^2}
+c_i^{(\alpha\mu)*}
+B_{ij}
+c_j^{(\alpha\nu)},
+\end{align}
+其中
+\begin{align}
+B_{ij}
+&=
+\sum_{k\neq n}\sum_{\gamma=1}^{m_k}
+\frac{
+\langle n,i\rvert H_1\lvert k,\gamma\rangle
+\langle k,\gamma\rvert H_1\lvert n,j\rangle
+}{E_n-E_k}
+\nonumber\\
+&\quad+
+\int_{\sigma_{\mathrm c}(H_0)}
+\frac{
+\langle n,i\rvert H_1\,\dd P(E)\,H_1
+\lvert n,j\rangle
+}{E_n-E}.
+\end{align}
+因此，$P_{n,a_\alpha}H_1R_nH_1P_{n,a_\alpha}$ 就是将二阶矩阵 $B$ 投影并限制到一阶修正 $a_\alpha$ 对应的特征子空间中的二阶有效算子。
+
+由此，二阶能量修正由上述有限维自伴矩阵的本征值确定：
+\begin{equation}
+B_{n,a_\alpha}\boldsymbol x
+=b_{\alpha,\beta}\boldsymbol x.
+\end{equation}
+
+
+\medskip
+\noindent\textbf{固定磁量子数后的矩阵分块}
+
+氢原子的未扰动本征态记为 $\lvert n,l,m\rangle$，其中
+\begin{equation}
+l=0,\ldots,n-1,
+\qquad
+m=-l,\ldots,l.
+\end{equation}
+由于微扰算符为 $H_1=z=r\cos\theta$，其矩阵元在球谐函数基底下满足磁量子数选择定则 $m'=m$。因此，可以按照固定的磁量子数 $m$ 将原来的特征子空间分解为若干互相正交的子空间。
+
+对于固定的 $m$，定义
+\begin{equation}
+s=|m|,
+\qquad
+N=n-s,
+\qquad
+M=N-1=n-s-1.
+\label{eq:stark-nsm-def}
+\end{equation}
+此时允许的角动量量子数为
+\begin{equation}
+l=s,s+1,\ldots,n-1,
+\end{equation}
+对应的子空间为
+\begin{equation}
+W_{n,m}
+=
+\operatorname{span}
+\left\{
+\lvert n,l,m\rangle:
+l=s,\ldots,n-1
+\right\}.
+\end{equation}
+其维数为
+\begin{equation}
+\dim W_{n,m}=n-s=N.
+\end{equation}
+
+磁量子数的取值范围为
+\begin{equation}
+m=-(n-1),\ldots,-1,0,1,\ldots,n-1.
+\end{equation}
+于是
+\begin{equation}
+W_n=
+\bigoplus_{m=-(n-1)}^{n-1}W_{n,m},
+\qquad
+A_n=
+\bigoplus_{m=-(n-1)}^{n-1}A_{nm},
+\end{equation}
+其中 $A_{nm}$ 表示 $A_n$ 在 $W_{n,m}$ 上的限制，其矩阵维数为 $N$。
+
+在基
+\begin{equation}
+\left\{
+\lvert n,s,m\rangle,
+\lvert n,s+1,m\rangle,
+\ldots,
+\lvert n,n-1,m\rangle
+\right\}
+\end{equation}
+下，矩阵元为
+\begin{equation}
+(A_{nm})_{ll'}
+=
+\langle n,l,m\rvert H_1\lvert n,l',m\rangle.
+\end{equation}
+
+\medskip
+\noindent\textbf{球谐函数正交性与选择定则}
+
+将氢原子的本征波函数分离变量，写为
+\begin{equation}
+\langle\boldsymbol r\vert n,l,m\rangle
+=
+R_{nl}(r)Y_l^m(\theta,\varphi).
+\end{equation}
+由于 $z=r\cos\theta$，矩阵元可以分解为
+\begin{align}
+&\langle n,l',m'\rvert z\lvert n,l,m\rangle
+\nonumber\\
+&=
+\int_0^\infty
+R_{nl'}(r)R_{nl}(r)r^3\,\dd r
+\nonumber\\
+&\quad\times
+\int_{S^2}
+Y_{l'}^{m'*}(\theta,\varphi)
+\cos\theta
+Y_l^m(\theta,\varphi)\,\dd\Omega.
+\end{align}
+
+利用球谐函数的递推关系
+\begin{align}
+\cos\theta\,Y_l^m
+&=
+\sqrt{\frac{(l+1)^2-m^2}
+{(2l+1)(2l+3)}}Y_{l+1}^m
+\nonumber\\
+&\quad+
+\sqrt{\frac{l^2-m^2}
+{(2l-1)(2l+1)}}Y_{l-1}^m,
+\end{align}
+以及正交归一关系
+\begin{equation}
+\int_{S^2}
+Y_{l'}^{m'*}Y_l^m\,\dd\Omega
+=
+\delta_{l'l}\delta_{m'm},
+\end{equation}
+得到
+\begin{align}
+&\int_{S^2}
+Y_{l'}^{m'*}\cos\theta Y_l^m\,\dd\Omega
+\nonumber\\
+&=
+\delta_{m'm}
+\left[
+\sqrt{\frac{(l+1)^2-m^2}
+{(2l+1)(2l+3)}}\delta_{l',l+1}
+\right.
+\nonumber\\
+&\qquad\left.
++
+\sqrt{\frac{l^2-m^2}
+{(2l-1)(2l+1)}}\delta_{l',l-1}
+\right].
+\label{eq:stark-angular-selection}
+\end{align}
+
+因此，微扰算符 $H_1=z$ 的矩阵元非零必须满足
+\begin{equation}
+m'=m,
+\qquad
+l'=l\pm1.
+\label{eq:stark-selection-rule}
+\end{equation}
+特别地，在固定 $m$ 的子空间中，矩阵 $A_{nm}$ 的主对角元全部为零，只有相邻角动量量子数之间的矩阵元可能非零。因此 $A_{nm}$ 是一个实对称三对角矩阵。
+
+\medskip
+\noindent\textbf{径向积分与矩阵元}
+
+氢原子的径向波函数在原子单位制下为
+\begin{equation}
+R_{nl}(r)
+=
+\frac{2}{n^2}
+\sqrt{\frac{(n-l-1)!}{(n+l)!}}
+\mathrm e^{-r/n}
+\left(\frac{2r}{n}\right)^l
+L_{n-l-1}^{2l+1}\left(\frac{2r}{n}\right).
+\end{equation}
+利用径向波函数的积分关系
+\begin{equation}
+\int_0^\infty
+R_{nl}(r)R_{n,l-1}(r)r^3\,\dd r
+=
+-\frac32n\sqrt{n^2-l^2},
+\end{equation}
+以及球谐函数的角向积分
+\begin{equation}
+\int_{S^2}
+Y_l^{m*}\cos\theta Y_{l-1}^m\,\dd\Omega
+=
+\sqrt{\frac{l^2-m^2}{(2l-1)(2l+1)}},
+\end{equation}
+得到
+\begin{align}
+\langle n,l,m\rvert H_1\lvert n,l-1,m\rangle
+&=
+-\frac32n\sqrt{n^2-l^2}
+\sqrt{\frac{l^2-m^2}{(2l-1)(2l+1)}}
+\nonumber\\
+&=
+-\frac32n
+\sqrt{\frac{(n^2-l^2)(l^2-m^2)}
+{4l^2-1}}.
+\label{eq:stark-matrix-element}
+\end{align}
+由于 $s=|m|$，有 $m^2=s^2$。定义
+\begin{equation}
+t_l=
+\sqrt{\frac{(n^2-l^2)(l^2-s^2)}
+{4l^2-1}},
+\qquad
+l=s+1,\ldots,n-1.
+\label{eq:stark-tl}
+\end{equation}
+于是
+\begin{equation}
+(A_{nm})_{l,l-1}
+=
+(A_{nm})_{l-1,l}
+=
+-\frac32nt_l.
+\end{equation}
+
+因此，在固定 $m$ 的基底下，一阶有效矩阵可以写为
+\begin{align}
+A_{nm}
+&=-\frac32nJ_{ns},
+\end{align}
+其中 $J_{ns}$ 是一个 $N\times N$ 的实对称三对角矩阵：
+\begin{equation}
+J_{ns}
+=
+\begin{pmatrix}
+0&t_{s+1}&0&\cdots&0\\
+t_{s+1}&0&t_{s+2}&\cdots&0\\
+0&t_{s+2}&0&\ddots&\vdots\\
+\vdots&\vdots&\ddots&\ddots&t_{n-1}\\
+0&0&\cdots&t_{n-1}&0
+\end{pmatrix}.
+\label{eq:stark-J-matrix}
+\end{equation}
+当 $N=1$ 时，$J_{ns}=(0)$。
+
+\medskip
+\noindent\textbf{矩阵相似变换与特征多项式}
+
+为了研究 $J_{ns}$ 的特征值，引入对角矩阵
+\begin{equation}
+\overline Z=
+\begin{pmatrix}
+1&0&\cdots&0\\
+0&-1&\ddots&\vdots\\
+\vdots&\ddots&\ddots&0\\
+0&\cdots&0&(-1)^{N-1}
+\end{pmatrix}.
+\end{equation}
+显然
+\begin{equation}
+\overline Z^{-1}=\overline Z.
+\end{equation}
+由于 $J_{ns}$ 只有相邻两条对角线上的元素非零，而 $\overline Z$ 的相邻对角元符号相反，因此
+\begin{equation}
+\overline ZJ_{ns}\overline Z^{-1}
+=-J_{ns}.
+\label{eq:stark-J-similarity}
+\end{equation}
+
+定义 $J_{ns}$ 的特征多项式
+\begin{equation}
+\chi_{ns}(x)=\det(xI_N-J_{ns}).
+\end{equation}
+由相似变换不改变特征多项式，得到
+\begin{align}
+\chi_{ns}(x)
+&=\det\left(xI_N-\overline ZJ_{ns}\overline Z^{-1}\right)
+\nonumber\\
+&=\det(xI_N+J_{ns}).
+\end{align}
+另一方面，
+\begin{align}
+\chi_{ns}(-x)
+&=\det(-xI_N-J_{ns})
+\nonumber\\
+&=(-1)^N\det(xI_N+J_{ns})
+\nonumber\\
+&=(-1)^N\chi_{ns}(x).
+\end{align}
+因此，特征多项式具有如下形式：
+\begin{equation}
+\chi_{ns}(x)=
+\begin{cases}
+f(x^2),&N\text{ 为偶数},\\
+xf(x^2),&N\text{ 为奇数},
+\end{cases}
+\end{equation}
+其中 $f$ 为相应的多项式。
+
+由于 $J_{ns}$ 为实对称矩阵，其特征值均为实数。上述关系表明，若 $\mu$ 是 $J_{ns}$ 的非零特征值，则 $-\mu$ 也是其特征值；当 $N$ 为奇数时，零必然是其特征值。
+
+\medskip
+\noindent\textbf{引入 $p_l,q_l$ 与矩阵 $K_{ns}$}
+
+为了进一步研究矩阵 $J_{ns}$，将 $t_l^2$ 分解为两个因子的乘积。定义
+\begin{equation}
+p_l=
+\frac{(n-l-1)(l+s+1)}{2l+1},
+\qquad
+q_l=
+\frac{(n+l)(l-s)}{2l+1},
+\qquad
+l=s,\ldots,n-1.
+\label{eq:stark-pq}
+\end{equation}
+首先，直接计算可得
+\begin{align}
+p_{l-1}q_l
+&=
+\frac{(n-l)(l+s)}{2l-1}
+\frac{(n+l)(l-s)}{2l+1}
+\nonumber\\
+&=
+\frac{(n^2-l^2)(l^2-s^2)}
+{(2l-1)(2l+1)}
+\nonumber\\
+&=
+\frac{(n^2-l^2)(l^2-s^2)}
+{4l^2-1}
+\nonumber\\
+&=t_l^2.
+\label{eq:stark-pq-t}
+\end{align}
+其次，$p_l$ 与 $q_l$ 之和满足
+\begin{align}
+p_l+q_l
+&=
+\frac{(n-l-1)(l+s+1)+(n+l)(l-s)}
+{2l+1}
+\nonumber\\
+&=
+\frac{(2l+1)(n-s-1)}{2l+1}
+\nonumber\\
+&=n-s-1
+\nonumber\\
+&=M.
+\label{eq:stark-pq-sum}
+\end{align}
+此外，在两个端点有
+\begin{equation}
+q_s=0,
+\qquad
+p_{n-1}=0.
+\label{eq:stark-pq-boundary}
+\end{equation}
+而在内部指标范围内，$p_l$ 和 $q_l$ 均为正数。
+
+现在定义对角矩阵 $D$：
+\begin{equation}
+D=
+\begin{pmatrix}
+d_s&0&\cdots&0\\
+0&d_{s+1}&\ddots&\vdots\\
+\vdots&\ddots&\ddots&0\\
+0&\cdots&0&d_{n-1}
+\end{pmatrix},
+\end{equation}
+其中递推定义
+\begin{equation}
+d_s=1,
+\qquad
+d_{l+1}=
+\sqrt{\frac{p_l}{q_{l+1}}}\,d_l,
+\qquad
+l=s,\ldots,n-2.
+\label{eq:stark-D-recursion}
+\end{equation}
+通过相似变换定义新矩阵
+\begin{equation}
+K_{ns}=D^{-1}J_{ns}D.
+\label{eq:stark-K-definition}
+\end{equation}
+
+下面计算 $K_{ns}$ 的非零矩阵元。对于相邻指标 $l$ 和 $l+1$，有
+\begin{align}
+(K_{ns})_{l,l+1}
+&=\frac{d_{l+1}}{d_l}t_{l+1}
+\nonumber\\
+&=\sqrt{\frac{p_l}{q_{l+1}}}\,t_{l+1}
+\nonumber\\
+&=\sqrt{\frac{p_l}{q_{l+1}}
+p_lq_{l+1}}
+\nonumber\\
+&=p_l.
+\end{align}
+同理，
+\begin{align}
+(K_{ns})_{l+1,l}
+&=\frac{d_l}{d_{l+1}}t_{l+1}
+\nonumber\\
+&=\sqrt{\frac{q_{l+1}}{p_l}}\,t_{l+1}
+\nonumber\\
+&=\sqrt{\frac{q_{l+1}}{p_l}
+p_lq_{l+1}}
+\nonumber\\
+&=q_{l+1}.
+\end{align}
+因此，$K_{ns}$ 具有如下三对角矩阵形式：
+\begin{equation}
+K_{ns}=
+\begin{pmatrix}
+0&p_s&0&\cdots&0\\
+q_{s+1}&0&p_{s+1}&\ddots&\vdots\\
+0&q_{s+2}&0&\ddots&0\\
+\vdots&\ddots&\ddots&\ddots&p_{n-2}\\
+0&\cdots&0&q_{n-1}&0
+\end{pmatrix}.
+\label{eq:stark-K-matrix}
+\end{equation}
+
+由 $p_l+q_l=M$，可以直接得到矩阵 $K_{ns}$ 每一行的元素之和均为 $M$。具体而言：
+
+\begin{align}
+\text{第一行：}\qquad
+&p_s=M,\qquad q_s=0,
+\nonumber\\
+\text{中间各行：}\qquad
+&p_l+q_l=M,
+\qquad s<l<n-1,
+\nonumber\\
+\text{最后一行：}\qquad
+&q_{n-1}=M,\qquad p_{n-1}=0.
+\end{align}
+
+因此，若 $\boldsymbol 1_N$ 表示所有分量均为 $1$ 的 $N$ 维列向量，则
+\begin{equation}
+K_{ns}\boldsymbol 1_N
+=M\boldsymbol 1_N.
+\label{eq:stark-K-row-sum}
+\end{equation}
+即 $\boldsymbol 1_N$ 是 $K_{ns}$ 对应于特征值 $M=n-s-1$ 的特征向量。又因为 $K_{ns}$ 与 $J_{ns}$ 相似，二者具有相同的特征多项式和特征值。
+
+\medskip
+\noindent\textbf{矩阵 $K_{n,s}$ 的特征值与特征向量}
+
+令 $s=|m|$，记 $N=n-s$。沿用前面定义的矩阵 $K_{n,s}$，其作用可以写为
+\begin{equation}
+(K_{n,s}f)_l=q_lf_{l-1}+p_lf_{l+1},
+\qquad l=s,\ldots,n-1,
+\end{equation}
+其中
+\begin{equation}
+q_l=\frac{(n+l)(l-s)}{2l+1},
+\qquad
+p_l=\frac{(n-l-1)(l+s+1)}{2l+1}.
+\end{equation}
+由此直接得到
+\begin{align}
+p_l+q_l
+&=\frac{(n-l-1)(l+s+1)+(n+l)(l-s)}
+{2l+1}
+\nonumber\\
+&=n-s-1.
+\end{align}
+记
+\begin{equation}
+M=n-s-1.
+\end{equation}
+
+首先引入两个向量
+\begin{equation}
+U^+=
+\begin{pmatrix}
+1\\1\\\vdots\\1
+\end{pmatrix},
+\qquad
+U^-=
+\begin{pmatrix}
+1\\-1\\\vdots\\(-1)^{N-1}
+\end{pmatrix}.
+\end{equation}
+根据 $K_{n,s}$ 的作用方式，有
+\begin{align}
+(K_{n,s}U^+)_l
+&=q_l+p_l
+=M,\\
+(K_{n,s}U^-)_l
+&=-q_l(-1)^{l-s}-p_l(-1)^{l-s}
+\nonumber\\
+&=-M(-1)^{l-s}.
+\end{align}
+因此
+\begin{equation}
+K_{n,s}U^+=MU^+,
+\qquad
+K_{n,s}U^-=-MU^-.
+\end{equation}
+即 $U^+$ 和 $U^-$ 分别是特征值 $M$ 和 $-M$ 对应的特征向量。
+
+\medskip
+\noindent\textbf{引入映射 $T$ 及其满射性质}
+
+为了继续确定 $K_{n,s}$ 的其他特征值，引入线性映射
+\begin{equation}
+T:\mathbb C^N\longrightarrow\mathbb C^{N-2},
+\end{equation}
+对于 $f=(f_s,\ldots,f_{n-1})^{\mathsf T}$，定义
+\begin{equation}
+(Tf)_l=\frac{f_{l-1}-f_{l+1}}{2l+1},
+\qquad l=s+1,\ldots,n-2.
+\end{equation}
+
+首先考察 $T$ 的核。由 $Tf=0$ 得
+\begin{equation}
+f_{l-1}=f_{l+1}.
+\end{equation}
+因此，向量中相隔两个位置的分量相等，即奇数位置的分量彼此相等，偶数位置的分量也彼此相等。于是
+\begin{equation}
+\ker T=\operatorname{span}\{U^+,U^-\}.
+\end{equation}
+故
+\begin{align}
+\dim\ker T&=2,\\
+\operatorname{rank}T
+&=N-\dim\ker T
+=N-2.
+\end{align}
+由于
+\begin{equation}
+\dim\mathbb C^{N-2}=N-2,
+\end{equation}
+所以 $T$ 是满射。
+
+\medskip
+\noindent\textbf{$T$ 与 $K_{n,s}$ 的联合作用}
+
+下面验证两个矩阵之间的关系
+\begin{equation}
+T K_{n,s}=K_{n-1,s+1}T.
+\end{equation}
+
+对于任意 $f\in\mathbb C^N$，首先有
+\begin{align}
+(TK_{n,s}f)_l
+&=\frac{(K_{n,s}f)_{l-1}-(K_{n,s}f)_{l+1}}
+{2l+1}
+\nonumber\\
+&=\frac{1}{2l+1}
+\left[
+q_{l-1}f_{l-2}
++p_{l-1}f_l
+-q_{l+1}f_l
+-p_{l+1}f_{l+2}
+\right].
+\end{align}
+
+利用前面得到的关系
+\begin{equation}
+p_l+q_l=M,
+\end{equation}
+可以将中间两项重新组合，得到
+\begin{align}
+(TK_{n,s}f)_l
+&=\frac{q_{l-1}}{2l+1}
+(f_{l-2}-f_l)
+\nonumber\\
+&\quad+
+\frac{p_{l+1}}{2l+1}
+(f_l-f_{l+2})
+\nonumber\\
+&=\frac{(2l-1)q_{l-1}}{2l+1}
+(Tf)_{l-1}
+\nonumber\\
+&\quad+
+\frac{(2l+3)p_{l+1}}{2l+1}
+(Tf)_{l+1}.
+\end{align}
+
+另一方面，根据 $q_l,p_l$ 的定义，对参数 $(n-1,s+1)$ 有
+\begin{align}
+q_l^{(n-1,s+1)}
+&=\frac{(2l-1)q_{l-1}^{(n,s)}}{2l+1},\\
+p_l^{(n-1,s+1)}
+&=\frac{(2l+3)p_{l+1}^{(n,s)}}{2l+1}.
+\end{align}
+代入上述系数关系，得到
+\begin{align}
+(TK_{n,s}f)_l
+&=
+q_l^{(n-1,s+1)}(Tf)_{l-1}
++
+p_l^{(n-1,s+1)}(Tf)_{l+1}
+\nonumber\\
+&=
+K_{n-1,s+1}(Tf)_l.
+\end{align}
+因此，对任意 $f$ 均有
+\begin{equation}
+\boxed{
+TK_{n,s}=K_{n-1,s+1}T.
+}
+\end{equation}
+
+设
+\begin{equation}
+\mathbb C^N=\ker T\oplus X,
+\qquad
+\ker T=\operatorname{span}\{U^+,U^-\}.
+\end{equation}
+
+由于
+\begin{equation}
+TK_{n,s}=K_{n-1,s+1}T,
+\end{equation}
+将任意向量写为 $f=v+w$，其中
+$v\in X$，$w=w_+U^++w_-U^-\in\ker T$。
+又因为
+$K_{n,s}U^+=MU^+$，
+$K_{n,s}U^-=-MU^-$，
+将 $K_{n,s}v$ 分解为
+$v'+c_+U^++c_-U^-$，其中 $v'\in X$，则
+\begin{align}
+TK_{n,s}(v+w)
+&=K_{n-1,s+1}T(v+w)
+\nonumber\\
+T\left(v'+c_+U^++c_-U^-
++Mw_+U^+-Mw_-U^-\right)
+&=K_{n-1,s+1}Tv
+\nonumber\\
+Tv'&=K_{n-1,s+1}Tv.
+\end{align}
+由于 $T$ 在补空间 $X$ 上的限制是线性同构，因此$K_{n-1,s+1}$ 正是 $K_{n,s}$ 在除去$\ker T$ 后剩余空间上的矩阵表示。因此，在基底
+$\{U^+,U^-,v_1,\ldots,v_{N-2}\}$ 下，
+$K_{n,s}$ 的矩阵表示为
+\begin{equation}
+K_{n,s}\sim
+\begin{pmatrix}
+M&0&c_{11}&\cdots&c_{1,N-2}\\
+0&-M&c_{21}&\cdots&c_{2,N-2}\\
+0&0&&&\\
+\vdots&\vdots&&K_{n-1,s+1}&\\
+0&0&&&
+\end{pmatrix}.
+\end{equation}
+
+因此，利用分块上三角矩阵的行列式性质，并注意
+$J_{n,s}$ 与 $K_{n,s}$ 相似，得到
+\begin{align}
+\chi_{n,s}(x)
+&=\det(xI-J_{n,s})
+\nonumber\\
+&=\det(xI-K_{n,s})
+\nonumber\\
+&=(x-M)(x+M)
+\det(xI-K_{n-1,s+1})
+\nonumber\\
+&=\left[x^2-(n-s-1)^2\right]
+\chi_{n-1,s+1}(x).
+\end{align}
+
+对于 $N=1$，矩阵为一维零矩阵，因此
+\begin{equation}
+\chi_1(x)=x.
+\end{equation}
+对于 $N=2$，有
+\begin{equation}
+K_2=
+\begin{pmatrix}
+0&1\\
+1&0
+\end{pmatrix},
+\qquad
+\chi_2(x)=x^2-1.
+\end{equation}
+
+对于偶数维数 $N=2q$，反复应用递推关系：
+\begin{align}
+\chi_{2q}(x)
+&=[x^2-(2q-1)^2]\chi_{2q-2}(x)
+\nonumber\\
+&=[x^2-(2q-1)^2]
+[x^2-(2q-3)^2]\chi_{2q-4}(x)
+\nonumber\\
+&=\cdots
+\nonumber\\
+&=\prod_{j=1}^{q}
+[x^2-(2j-1)^2].
+\end{align}
+
+对于奇数维数 $N=2q+1$，同理：
+\begin{align}
+\chi_{2q+1}(x)
+&=[x^2-(2q)^2]\chi_{2q-1}(x)
+\nonumber\\
+&=[x^2-(2q)^2]
+[x^2-(2q-2)^2]\chi_{2q-3}(x)
+\nonumber\\
+&=\cdots
+\nonumber\\
+&=x\prod_{j=1}^{q}[x^2-(2j)^2].
+\end{align}
+
+统一得到
+\begin{equation}
+\boxed{
+\chi_{n,s}(x)
+=\prod_{j=0}^{N-1}
+\left[x-\bigl(-(N-1)+2j\bigr)\right].
+}
+\end{equation}
+因此，$K_{n,s}$ 的全部特征值为
+\begin{equation}
+\boxed{
+k=-(N-1),-(N-3),\ldots,N-3,N-1,
+}
+\end{equation}
+即相邻特征值之间的间隔为 $2$，并且这些特征值均为单重根。
+
+对于特征向量，$U^+$ 和 $U^-$ 给出了两个端点特征值对应的向量。其余特征向量可以通过 $T$ 递归构造：设 $g$ 是 $K_{n-1,s+1}$ 对应于特征值 $k$ 的特征向量，利用 $T$ 的满射性选取 $f_0$ 使得 $Tf_0=g$。由于
+\begin{equation}
+T(K_{n,s}-kI)f_0=0,
+\end{equation}
+必有
+\begin{equation}
+(K_{n,s}-kI)f_0
+=\alpha U^++\beta U^-.
+\end{equation}
+对于 $|k|<M$，取
+\begin{equation}
+f=f_0-\frac{\alpha}{M-k}U^+
++\frac{\beta}{M+k}U^-,
+\end{equation}
+即可得到
+\begin{equation}
+K_{n,s}f=kf.
+\end{equation}
+由此可以逐阶构造全部特征向量，再通过相似变换得到 $J_{n,s}$ 的特征向量。
+
+\medskip
+\noindent\textbf{一阶有效矩阵 $A_{n,m}$ 的特征值}
+
+由前面得到的矩阵关系
+\begin{equation}
+A_{n,m}=\frac{3}{2}nJ_{n,s},
+\qquad s=|m|,
+\end{equation}
+可知 $A_{n,m}$ 的特征值为
+\begin{equation}
+\boxed{
+a_k=\frac{3}{2}nk,
+\qquad
+k=-(n-|m|-1),\ldots,n-|m|-1,
+}
+\end{equation}
+其中 $k$ 每次增加 $2$。因此，对于固定的磁量子数 $m$，一阶修正后的特征值共有 $n-|m|$ 个。
+
+将不同 $m$ 对应的子空间合并，$k$ 可以取
+\begin{equation}
+k=-(n-1),-(n-2),\ldots,n-2,n-1.
+\end{equation}
+对于给定的 $k$，允许的磁量子数为
+\begin{equation}
+m=-M_k,-M_k+2,\ldots,M_k-2,M_k,
+\qquad
+M_k=n-1-|k|.
+\end{equation}
+因此，特征值 $a_k$ 的重数为
+\begin{equation}
+\boxed{
+r_k=M_k+1=n-|k|.
+}
+\end{equation}
+
+不同主量子数 $n$ 对应的一阶特征值及其重数如下：
+
+\begin{center}
+\begin{tabular}{c|c|c}
+$n$ & $k$ & $a_k$ 对应的重数\\
+\hline
+$1$ & $0$ & $1$\\
+$2$ & $-1,0,1$ & $1,2,1$\\
+$3$ & $-2,-1,0,1,2$ & $1,2,3,2,1$\\
+$4$ & $-3,-2,-1,0,1,2,3$ & $1,2,3,4,3,2,1$\\
+$5$ & $-4,-3,-2,-1,0,1,2,3,4$
+& $1,2,3,4,5,4,3,2,1$
+\end{tabular}
+\end{center}
+
+并且所有重数之和满足
+\begin{align}
+\sum_{k=-(n-1)}^{n-1}r_k
+&=n+2\sum_{k=1}^{n-1}(n-k)
+\nonumber\\
+&=n+2\frac{n(n-1)}{2}
+\nonumber\\
+&=n^2.
+\end{align}
+这与原始简并特征空间 $\dim W_n=n^2$ 一致。
+
+
+\medskip
+\noindent\textbf{引入辅助波函数与二阶能量修正}
+
+设 $A_n$ 的归一化本征态为
+\begin{equation}
+\lvert\psi_{nkm}\rangle
+=\lvert n_1,n_2,m\rangle,
+\end{equation}
+其中
+\begin{equation}
+n=n_1+n_2+|m|+1,
+\qquad
+k=n_1-n_2,
+\qquad
+a_k=\frac32 nk.
+\end{equation}
+相应的一阶有效算子满足
+\begin{equation}
+P_nH_1P_n\lvert\psi_{nkm}\rangle
+=a_k\lvert\psi_{nkm}\rangle.
+\end{equation}
+
+由于本问题 $H_1=z$，二阶有效算子给出的能量修正为
+\begin{align}
+b_{nkm}
+&=\langle\psi_{nkm}\rvert
+H_1R_nH_1
+\lvert\psi_{nkm}\rangle
+\nonumber\\
+&=\langle\psi_{nkm}\rvert
+zR_nz
+\lvert\psi_{nkm}\rangle.
+\end{align}
+
+定义辅助波函数
+\begin{equation}
+\lvert\widetilde\psi_{nkm}\rangle
+=R_nz\lvert\psi_{nkm}\rangle,
+\end{equation}
+则二阶能量修正可以写为
+\begin{equation}
+\boxed{
+b_{nkm}
+=\langle\psi_{nkm}\rvert
+z\lvert\widetilde\psi_{nkm}\rangle.
+}
+\end{equation}
+
+下面利用约化预解算子的性质，将辅助波函数的求解转化为非齐次方程。由
+\begin{equation}
+(E_nI-H_0)R_n=I-P_n
+\end{equation}
+得到
+\begin{align}
+(E_nI-H_0)\lvert\widetilde\psi_{nkm}\rangle
+&=(I-P_n)z\lvert\psi_{nkm}\rangle
+\nonumber\\
+&=z\lvert\psi_{nkm}\rangle
+-P_nzP_n\lvert\psi_{nkm}\rangle
+\nonumber\\
+&=(z-a_k)\lvert\psi_{nkm}\rangle.
+\end{align}
+因此
+\begin{equation}
+\boxed{
+(E_nI-H_0)\lvert\widetilde\psi_{nkm}\rangle
+=(z-a_k)\lvert\psi_{nkm}\rangle,
+\qquad
+P_n\lvert\widetilde\psi_{nkm}\rangle=0.
+}
+\end{equation}
+
+\medskip
+\noindent\textbf{非齐次方程的特解与投影修正}
+
+为了求解上述方程，先构造一个满足非齐次方程的特解
+$\lvert\chi_{nkm}\rangle$：
+\begin{equation}
+(E_nI-H_0)\lvert\chi_{nkm}\rangle
+=(z-a_k)\lvert\psi_{nkm}\rangle.
+\end{equation}
+由于齐次方程
+\begin{equation}
+(E_nI-H_0)\lvert u\rangle=0
+\end{equation}
+的解空间恰好是原始简并特征空间 $W_n$，因此非齐次方程的任意两个特解之差都属于 $W_n$。结合约化预解算子的定义，得到
+\begin{equation}
+\lvert\widetilde\psi_{nkm}\rangle
+=\lvert\chi_{nkm}\rangle
+-P_n\lvert\chi_{nkm}\rangle.
+\end{equation}
+
+代入二阶能量修正的内积表达式：
+\begin{align}
+b_{nkm}
+&=\langle\psi_{nkm}\rvert
+z\lvert\chi_{nkm}\rangle
+-\langle\psi_{nkm}\rvert
+zP_n\lvert\chi_{nkm}\rangle
+\nonumber\\
+&=\langle\psi_{nkm}\rvert
+z\lvert\chi_{nkm}\rangle
+-\langle\psi_{nkm}\rvert
+P_nzP_n\lvert\chi_{nkm}\rangle
+\nonumber\\
+&=\langle\psi_{nkm}\rvert
+z\lvert\chi_{nkm}\rangle
+-a_k\langle\psi_{nkm}\vert\chi_{nkm}\rangle.
+\end{align}
+
+因此，后续只需要求出非齐次方程的一个特解，并计算两个内积：
+\begin{equation}
+\boxed{
+b_{nkm}
+=
+\langle\psi_{nkm}\rvert z\lvert\chi_{nkm}\rangle
+-a_k\langle\psi_{nkm}\vert\chi_{nkm}\rangle.
+}
+\label{eq:stark-second-order-particular}
+\end{equation}
+这里第二项正是将特解在原始简并空间内的分量扣除所产生的修正，不能直接省略。
+
+\medskip
+\noindent\textbf{抛物坐标下的非齐次方程}
+
+采用原子单位制，氢原子的未扰动 Hamilton 算符为
+\begin{equation}
+H_0=-\frac12\nabla^2-\frac1r,
+\qquad
+E_n=-\frac{1}{2n^2}.
+\end{equation}
+引入抛物坐标
+\begin{equation}
+\xi=r+z,\qquad
+\eta=r-z,\qquad
+z=\frac{\xi-\eta}{2},
+\qquad
+r=\frac{\xi+\eta}{2}.
+\end{equation}
+其体积元为
+\begin{equation}
+\dd V=\frac{\xi+\eta}{4}
+\dd\xi\,\dd\eta\,\dd\phi.
+\end{equation}
+
+定义无量纲变量
+\begin{equation}
+x=\frac{\xi}{n},
+\qquad
+y=\frac{\eta}{n},
+\qquad
+\mu=|m|.
+\end{equation}
+在抛物坐标下，Hamilton 算符可以写为
+\begin{align}
+H_0
+&=-\frac{2}{\xi+\eta}
+\left[
+\frac{\partial}{\partial\xi}
+\left(\xi\frac{\partial}{\partial\xi}\right)
++
+\frac{\partial}{\partial\eta}
+\left(\eta\frac{\partial}{\partial\eta}\right)
++1
+\right]
+-\frac{1}{2\xi\eta}
+\frac{\partial^2}{\partial\phi^2}.
+\end{align}
+
+定义一维微分算子
+\begin{equation}
+\mathcal D_n(x)
+=
+\frac{\dd}{\dd x}
+\left(x\frac{\dd}{\dd x}\right)
+-\frac{\mu^2}{4x}
+-\frac{x}{4}
++\frac n2.
+\end{equation}
+于是，对于具有磁量子数 $m$ 的函数，有
+\begin{equation}
+\boxed{
+(E_n-H_0)
+=
+\frac{2}{n(\xi+\eta)}
+\left[\mathcal D_n(x)+\mathcal D_n(y)\right].
+}
+\label{eq:stark-parabolic-operator}
+\end{equation}
+
+未扰动的抛物坐标本征函数写为
+\begin{align}
+\psi_{n_1n_2m}(\xi,\eta,\phi)
+&=\mathcal N
+u_{n_1,\mu}(x)
+u_{n_2,\mu}(y)e^{im\phi},
+\\
+\mathcal N
+&=\frac{1}{n^2}
+\sqrt{\frac{n_1!n_2!}
+{\pi(n_1+\mu)!(n_2+\mu)!}},
+\end{align}
+其中
+\begin{equation}
+u_{q,\mu}(x)
+=x^{\mu/2}e^{-x/2}L_q^\mu(x).
+\end{equation}
+
+利用关联 Laguerre 多项式的微分方程，有
+\begin{equation}
+\mathcal D_n(x)u_{q,\mu}(x)
+=
+\left[
+\frac n2-q-\frac{\mu+1}{2}
+\right]u_{q,\mu}(x).
+\end{equation}
+特别地，由 $n=n_1+n_2+\mu+1$，得到
+\begin{align}
+\mathcal D_n(x)u_{n_1,\mu}(x)
+&=-\frac{k}{2}u_{n_1,\mu}(x),
+\nonumber\\
+\mathcal D_n(y)u_{n_2,\mu}(y)
+&=\frac{k}{2}u_{n_2,\mu}(y).
+\end{align}
+
+因此，非齐次方程
+\begin{equation}
+(E_n-H_0)\chi_{nkm}
+=(z-a_k)\psi_{nkm}
+\end{equation}
+可以等价地写为
+\begin{align}
+&\left[\mathcal D_n(x)+\mathcal D_n(y)\right]
+\chi_{nkm}
+\nonumber\\
+&\qquad=
+\frac{n^3}{4}(x+y)(x-y-3k)
+\psi_{nkm}.
+\label{eq:stark-parabolic-inhomogeneous}
+\end{align}
+
+\medskip
+\noindent\textbf{构造非齐次方程的特解}
+
+为了构造特解，利用关联 Laguerre 函数的递推关系
+\begin{equation}
+xu_{q,\mu}(x)
+=(2q+\mu+1)u_{q,\mu}(x)
+-(q+1)u_{q+1,\mu}(x)
+-(q+\mu)u_{q-1,\mu}(x).
+\label{eq:stark-laguerre-recurrence}
+\end{equation}
+
+记 $i=n_1$，$j=n_2$，并定义两个有限线性组合
+\begin{align}
+\Phi_{i|j,\mu}(x)
+&=\frac{(i+\mu)(i+\mu-1)}{2}
+u_{i-2,\mu}(x)
+\nonumber\\
+&\quad-(i+\mu)(i+3j+2\mu)
+u_{i-1,\mu}(x)
+\nonumber\\
+&\quad+(i+1)(i+3j+2\mu+4)
+u_{i+1,\mu}(x)
+\nonumber\\
+&\quad-\frac{(i+1)(i+2)}{2}
+u_{i+2,\mu}(x),
+\\[2mm]
+\Phi_{j|i,\mu}(y)
+&=\frac{(j+\mu)(j+\mu-1)}{2}
+u_{j-2,\mu}(y)
+\nonumber\\
+&\quad-(j+\mu)(j+3i+2\mu)
+u_{j-1,\mu}(y)
+\nonumber\\
+&\quad+(j+1)(j+3i+2\mu+4)
+u_{j+1,\mu}(y)
+\nonumber\\
+&\quad-\frac{(j+1)(j+2)}{2}
+u_{j+2,\mu}(y).
+\end{align}
+约定负指标的 $u_{q,\mu}$ 为零。
+
+令
+\begin{equation}
+C=-6ij-3(i+j)(\mu+1)-(\mu+1)(\mu+2).
+\end{equation}
+将上述递推关系代入，可以验证
+\begin{align}
+\left[\mathcal D_n(x)+\frac{k}{2}\right]
+\Phi_{i|j,\mu}(x)
+&=(x^2-3kx+C)u_{i,\mu}(x),
+\nonumber\\
+\left[\mathcal D_n(y)-\frac{k}{2}\right]
+\Phi_{j|i,\mu}(y)
+&=(y^2+3ky+C)u_{j,\mu}(y).
+\end{align}
+
+因此
+\begin{align}
+&\left[\mathcal D_n(x)+\mathcal D_n(y)\right]
+\left[
+\Phi_{i|j,\mu}(x)u_{j,\mu}(y)
+-u_{i,\mu}(x)\Phi_{j|i,\mu}(y)
+\right]
+\nonumber\\
+&=(x^2-3kx+C)u_{i,\mu}(x)u_{j,\mu}(y)
+\nonumber\\
+&\quad-(y^2+3ky+C)u_{i,\mu}(x)u_{j,\mu}(y)
+\nonumber\\
+&=(x+y)(x-y-3k)
+u_{i,\mu}(x)u_{j,\mu}(y).
+\end{align}
+
+比较式 \eqref{eq:stark-parabolic-inhomogeneous}，得到一个特解
+\begin{align}
+\chi_{n_1n_2m}(\xi,\eta,\phi)
+&=\frac{n^3\mathcal N}{4}
+\left[
+\Phi_{n_1|n_2,\mu}
+\left(\frac{\xi}{n}\right)
+u_{n_2,\mu}\left(\frac{\eta}{n}\right)
+\right.
+\nonumber\\
+&\qquad\left.
+-u_{n_1,\mu}\left(\frac{\xi}{n}\right)
+\Phi_{n_2|n_1,\mu}
+\left(\frac{\eta}{n}\right)
+\right]e^{im\phi}.
+\label{eq:stark-particular-wavefunction}
+\end{align}
+
+这里得到的是非齐次方程的一个特解，而真正的辅助波函数仍然需要通过
+\begin{equation}
+\widetilde\psi_{nkm}
+=\chi_{nkm}-P_n\chi_{nkm}
+\end{equation}
+确定。下面直接计算式 \eqref{eq:stark-second-order-particular} 中的两个内积，从而避免显式求出整个投影算子作用后的波函数。
+
+\medskip
+\noindent\textbf{利用关联 Laguerre 多项式计算内积}
+
+为计算上述内积，定义积分
+\begin{equation}
+\mathcal Z(\alpha,q,q')
+=
+\int_0^\infty
+x^\alpha u_{q,\mu}(x)u_{q',\mu}(x)\dd x.
+\end{equation}
+
+利用关联 Laguerre 多项式的生成函数
+\begin{equation}
+\sum_{q=0}^\infty L_q^\mu(x)t^q
+=
+\frac{1}{(1-t)^{\mu+1}}
+\exp\left(-\frac{xt}{1-t}\right),
+\end{equation}
+对两个生成函数相乘并积分，得到
+\begin{align}
+&\sum_{q,q'=0}^\infty
+\mathcal Z(\alpha,q,q')t^qy^{q'}
+\nonumber\\
+&=
+\frac{(\mu+\alpha)!(1-t)^\alpha(1-y)^\alpha}
+{(1-ty)^{\mu+\alpha+1}}.
+\end{align}
+展开各项并比较系数，得到
+\begin{equation}
+\boxed{
+\mathcal Z(\alpha,q,q')
+=
+\sum_{a=0}^{\alpha}\sum_{b=0}^{\alpha}
+(-1)^{a+b}
+\binom{\alpha}{a}\binom{\alpha}{b}
+\frac{(\mu+\alpha+q-a)!}{(q-a)!}
+\delta_{q',q-a+b}.
+}
+\label{eq:stark-laguerre-integral}
+\end{equation}
+其中负指标对应的项按零处理。
+
+为了简化后续计算，记
+\begin{equation}
+\rho_q=\frac{(q+\mu)!}{q!},
+\end{equation}
+并定义
+\begin{equation}
+\mathcal Z_{\Phi}(\alpha,q,r)
+=
+\int_0^\infty
+x^\alpha\Phi_{q|r,\mu}(x)u_{q,\mu}(x)\dd x.
+\end{equation}
+将 $\Phi_{q|r,\mu}$ 的四项展开式代入式
+\eqref{eq:stark-laguerre-integral}，得到
+\begin{align}
+\mathcal Z_{\Phi}(0,q,r)&=0,
+\nonumber\\
+\mathcal Z_{\Phi}(1,q,r)
+&=\rho_qD_1(q,r),
+\nonumber\\
+\mathcal Z_{\Phi}(2,q,r)
+&=\rho_qD_2(q,r),
+\end{align}
+其中
+\begin{align}
+D_1(q,r)
+&=-2(\mu+1)(\mu+2)
+\nonumber\\
+&\quad-3(\mu+1)(3q+r)
+-6q(q+r),
+\end{align}
+以及
+\begin{align}
+D_2(q,r)
+&=-4\mu^3-36\mu^2q-6\mu^2r-21\mu^2
+\nonumber\\
+&\quad-66\mu q^2-36\mu qr-84\mu q
+-18\mu r-35\mu
+\nonumber\\
+&\quad-32q^3-36q^2r-66q^2
+-36qr-58q-12r-18.
+\end{align}
+
+\medskip
+\noindent\textbf{计算两个内积并得到二阶能量修正}
+
+首先计算特解与零阶波函数的内积。利用
+\begin{equation}
+\dd V=\frac{n^3(x+y)}{4}
+\dd x\,\dd y\,\dd\phi,
+\end{equation}
+以及 $\phi$ 积分给出的 $2\pi$，得到
+\begin{align}
+\langle\psi_{nkm}\vert\chi_{nkm}\rangle
+&=\frac{\pi n^6\mathcal N^2}{8}
+\left[
+\mathcal Z_{\Phi}(1,i,j)\mathcal Z(0,j,j)
+\right.
+\nonumber\\
+&\qquad\left.
+-\mathcal Z(0,i,i)\mathcal Z_{\Phi}(1,j,i)
+\right]
+\nonumber\\
+&=\frac{\pi n^6\mathcal N^2}{8}
+\left[
+\rho_iD_1(i,j)\rho_j
+-\rho_i\rho_jD_1(j,i)
+\right].
+\end{align}
+由于
+\begin{equation}
+\mathcal N^2
+=\frac{1}{\pi n^4\rho_i\rho_j},
+\end{equation}
+所以
+\begin{equation}
+\boxed{
+\langle\psi_{nkm}\vert\chi_{nkm}\rangle
+=\frac{n^2}{8}
+\left[D_1(i,j)-D_1(j,i)\right].
+}
+\label{eq:stark-overlap-particular}
+\end{equation}
+
+其次计算含有 $z$ 的内积。由于
+\begin{equation}
+z=\frac{n}{2}(x-y),
+\end{equation}
+结合体积元中的 $x+y$，有
+\begin{align}
+\langle\psi_{nkm}\rvert z\lvert\chi_{nkm}\rangle
+&=\frac{\pi n^7\mathcal N^2}{16}
+\left[
+\mathcal Z_{\Phi}(2,i,j)\mathcal Z(0,j,j)
+\right.
+\nonumber\\
+&\quad-\mathcal Z_{\Phi}(0,i,j)\mathcal Z(2,j,j)
+\nonumber\\
+&\quad+\mathcal Z_{\Phi}(2,j,i)\mathcal Z(0,i,i)
+\nonumber\\
+&\quad\left.
+-\mathcal Z_{\Phi}(0,j,i)\mathcal Z(2,i,i)
+\right].
+\end{align}
+利用 $\mathcal Z_{\Phi}(0,q,r)=0$，得到
+\begin{align}
+\langle\psi_{nkm}\rvert z\lvert\chi_{nkm}\rangle
+&=\frac{\pi n^7\mathcal N^2}{16}
+\left[
+\rho_iD_2(i,j)\rho_j
++\rho_jD_2(j,i)\rho_i
+\right]
+\nonumber\\
+&=\frac{n^3}{16}
+\left[D_2(i,j)+D_2(j,i)\right].
+\label{eq:stark-z-overlap-particular}
+\end{align}
+
+最后，将式 \eqref{eq:stark-overlap-particular} 和
+式 \eqref{eq:stark-z-overlap-particular} 代入
+\eqref{eq:stark-second-order-particular}，并使用
+$a_k=\frac32 nk$，得到
+\begin{align}
+b_{nkm}
+&=\frac{n^3}{16}
+\left[D_2(i,j)+D_2(j,i)\right]
+\nonumber\\
+&\quad-\frac{3nk}{2}
+\frac{n^2}{8}
+\left[D_1(i,j)-D_1(j,i)\right]
+\nonumber\\
+&=\frac{n^3}{16}
+\left\{
+D_2(i,j)+D_2(j,i)
+\right.
+\nonumber\\
+&\qquad\left.
+-3(i-j)\left[D_1(i,j)-D_1(j,i)\right]
+\right\}.
+\end{align}
+
+将 $D_1,D_2$ 的表达式代入，并利用
+\begin{equation}
+n=i+j+\mu+1,
+\qquad
+k=i-j,
+\end{equation}
+整理得到
+\begin{equation}
+\boxed{
+b_{nkm}
+=-\frac{n^4}{16}
+\left(17n^2-3k^2-9m^2+19\right).
+}
+\end{equation}
+
+因此，均匀电场下氢原子的能量展开为
+\begin{equation}
+\boxed{
+E_{nkm}(\lambda)
+=
+-\frac{1}{2n^2}
++\frac{3}{2}nk\lambda
+-\frac{n^4}{16}
+\left(17n^2-3k^2-9m^2+19\right)
+\lambda^2
++O(\lambda^3).
+}
+\label{eq:hydrogen-quadratic-stark}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+    % 坐标轴
+    \draw[->] (-4.8,0) -- (4.8,0) node[below] {$z$};
+    \draw[->] (0,-4.2) -- (0,3.6) node[left] {$V(z)$};
+
+    % 势能曲线：示意图
+    \draw[thick,domain=-4:-0.18,samples=300,smooth]
+        plot(\x,{0.9*\x-0.9/abs(\x)});
+    \draw[thick,domain=0.18:4,samples=300,smooth]
+        plot(\x,{0.9*\x-0.9/abs(\x)});
+
+    % 线性渐近趋势
+    \draw[dashed] (-4,-3.6) -- (4,3.6);
+    \node[above left] at (3.3,3.0)
+        {\small $V(z)\sim\lambda z$};
+
+    % 势垒顶
+    \fill (-1,-1.8) circle (1.2pt);
+    \node[above left] at (-1,-1.8)
+        {\small 势垒顶};
+
+    % 逃逸方向
+    \draw[->,thick] (-1.8,-2.7) -- (-3.1,-3.25);
+    \node[below left] at (-2.8,-3.15)
+        {\small 逃逸方向};
+
+    % 局域势阱标注：移至右下方
+    \node[align=center] at (2.35,-3.15)
+        {\small 局域势阱\\[-1pt]\small 共振区};
+
+    % 原点附近奇性标注：单独放置
+    \node[below right] at (0.12,-3.85)
+        {\small $-\dfrac{1}{|z|}$ 奇性};
+
+\end{tikzpicture}
+\caption{均匀电场下沿 $z$ 轴的势能示意图。局部势阱可以支持共振态，但整体势场在一侧开放，电子仍可向无穷远处逃逸。}
+\label{fig:stark-potential-z}
+\end{figure}
+
+\medskip
+\noindent\textbf{评注}
+
+如图 \ref{fig:stark-potential-z} 所示，均匀电场下氢原子的 Hamilton 算符为
+\begin{equation}
+H=-\frac12\Delta-\frac1r+\lambda z.
+\end{equation}
+沿 $z$ 轴观察，其势能为
+\begin{equation}
+V(z)=\lambda z-\frac1{|z|}.
+\end{equation}
+虽然势能在局部仍然存在势阱，可以支持具有明确能量位置和有限寿命的共振态，但是由于外电场的存在，势场在一个方向上始终向无穷远处开放，电子总可以通过隧穿逃逸。因此，Stark 问题不再具有真正的束缚态离散能谱，不能简单地将波函数在无穷远处趋于零作为 $L^2$ 本征态边界条件。其真实能量需要通过共振态及其渐近性质描述，而本节得到的微扰展开实际上是精确共振能量在 $\lambda=0$ 附近的渐近展开。当 $\lambda$ 较小且只考虑较低阶修正时，微扰结果能够较好地描述共振能量；随着展开阶数增加，则需要注意渐近展开与精确共振能量之间的差异。
+
+\subsection{微扰 Zeeman 效应}
+
+\medskip
+\noindent\textbf{均匀磁场下的 Hamilton 算符}
+
+考虑氢原子处于外加均匀磁场中的情形。取磁场沿 $z$ 轴方向，即
+\begin{equation}
+\mathbf B=(0,0,B).
+\end{equation}
+在对称规范下，选取矢量势
+\begin{equation}
+\mathbf A=\frac12\mathbf B\times\mathbf r
+=\frac B2(-y,x,0),
+\qquad
+\nabla\cdot\mathbf A=0.
+\end{equation}
+
+对于电荷为 $-e$ 的电子，采用最小耦合
+$\mathbf p\rightarrow\mathbf p+e\mathbf A$，其轨道 Hamilton 算符为
+\begin{equation}
+H=\frac{1}{2m_e}(\mathbf p+e\mathbf A)^2+V(r).
+\end{equation}
+展开动量项，得到
+\begin{align}
+H
+&=\frac{\mathbf p^2}{2m_e}+V(r)
++\frac{e}{2m_e}
+\left(\mathbf p\cdot\mathbf A+
+\mathbf A\cdot\mathbf p\right)
++\frac{e^2}{2m_e}\mathbf A^2
+\nonumber\\
+&=\frac{\mathbf p^2}{2m_e}+V(r)
++\frac{e}{m_e}\mathbf A\cdot\mathbf p
++\frac{e^2}{2m_e}\mathbf A^2
+\nonumber\\
+&=\frac{\mathbf p^2}{2m_e}+V(r)
++\frac{eB}{2m_e}L_z
++\frac{e^2B^2}{8m_e}(x^2+y^2).
+\end{align}
+其中利用了 $\nabla\cdot\mathbf A=0$，以及
+\begin{align}
+\mathbf A\cdot\mathbf p
+&=\frac12(\mathbf B\times\mathbf r)\cdot\mathbf p
+\nonumber\\
+&=\frac12\mathbf B\cdot(\mathbf r\times\mathbf p)
+=\frac B2 L_z.
+\end{align}
+
+因此，将 Hamilton 算符写成关于磁场强度 $B$ 的展开：
+\begin{align}
+H&=H_0+BH_1^{(\mathrm{orb})}+B^2H_2,
+\\
+H_0&=\frac{\mathbf p^2}{2m_e}+V(r),
+\\
+H_1^{(\mathrm{orb})}&=\frac{e}{2m_e}L_z,
+\\
+H_2&=\frac{e^2}{8m_e}(x^2+y^2).
+\end{align}
+其中 $H_0$ 为无外磁场时的 Hamilton 算符，$H_1^{(\mathrm{orb})}$ 为轨道顺磁项，$H_2$ 为轨道抗磁项。
+
+上述结果来自最小耦合原理。磁场通过矢量势进入动量算符，展开后产生与轨道角动量 $\mathbf L$ 的耦合，以及与磁场强度平方成正比的抗磁项。
+
+\medskip
+\noindent\textbf{引入自旋与朗德因子}
+
+上述 Hamilton 算符只考虑了电子的轨道运动，尚未包含电子的内禀自旋。电子除了轨道磁矩之外，还具有自旋磁矩，因此完整的磁场相互作用还需要加入自旋耦合项。
+
+电子的轨道磁矩与自旋磁矩分别写为
+\begin{align}
+\boldsymbol\mu_L
+&=-\frac{e}{2m_e}\mathbf L,
+\\
+\boldsymbol\mu_S
+&=-g_s\frac{e}{2m_e}\mathbf S.
+\end{align}
+其中轨道 $g$ 因子为 $g_L=1$，$g_s$ 为电子自旋 $g$ 因子，称为自旋朗德因子。电子的实验测量值约为
+\begin{equation}
+g_s\simeq 2.00231930436.
+\end{equation}
+Dirac 方程在其基本理论中给出 $g_s=2$，实际测量值与 $2$ 之间的微小差异来自电子的反常磁矩，即量子电动力学修正。
+
+磁场与磁矩的相互作用能为
+\begin{equation}
+H_Z=-(\boldsymbol\mu_L+\boldsymbol\mu_S)\cdot\mathbf B.
+\end{equation}
+对于沿 $z$ 方向的均匀磁场，有
+\begin{equation}
+H_Z=\frac{eB}{2m_e}(L_z+g_sS_z).
+\end{equation}
+
+定义 Bohr 磁子
+\begin{equation}
+\mu_B=\frac{e\hbar}{2m_e},
+\end{equation}
+则加入自旋后的 Hamilton 算符可以写为
+\begin{align}
+H&=H_0+BH_1+B^2H_2,
+\\
+H_1&=\frac{\mu_B}{\hbar}(L_z+g_sS_z).
+\end{align}
+这里自旋空间为 $\mathcal H_s=\mathbb C^2$，自旋算符为
+\begin{equation}
+\mathbf S=(S_x,S_y,S_z).
+\end{equation}
+因此，系统的 Hilbert 空间由三维实空间与二维自旋空间构成张量积。
+
+\medskip
+\noindent\textbf{一阶微扰矩阵}
+
+下面研究外磁场较弱时的能量修正。无外磁场时，$H_0$ 为氢原子的 Hamilton 算符，其能量本征值记为 $E_n$。对应的轨道简并空间记为
+\begin{equation}
+W_n=\ker(H_0-E_nI).
+\end{equation}
+考虑电子自旋后，完整简并空间为
+\begin{equation}
+\mathcal W_n=W_n\otimes\mathbb C^2.
+\end{equation}
+
+在该空间中选取标准正交基
+\begin{equation}
+\lvert n,l,m,m_s\rangle,
+\end{equation}
+其中量子数满足
+\begin{align}
+n&=1,2,\ldots,
+\\
+l&=0,\ldots,n-1,
+\\
+m&=-l,\ldots,l,
+\\
+m_s&=\pm\frac12.
+\end{align}
+因此，固定 $n$ 时，包含自旋的简并空间维数为
+\begin{equation}
+\dim\mathcal W_n
+=2\sum_{l=0}^{n-1}(2l+1)
+=2n^2.
+\end{equation}
+
+根据简并微扰论，一阶有效算子为
+\begin{equation}
+A_n=P_nH_1P_n,
+\qquad
+A_n:\mathcal W_n\longrightarrow\mathcal W_n,
+\end{equation}
+其中 $P_n$ 为投影到 $\mathcal W_n$ 上的正交投影算子。
+
+首先利用角动量算符的本征方程：
+\begin{align}
+L_z\lvert n,l,m,m_s\rangle
+&=\hbar m\lvert n,l,m,m_s\rangle,
+\\
+S_z\lvert n,l,m,m_s\rangle
+&=\hbar m_s\lvert n,l,m,m_s\rangle.
+\end{align}
+代入 $H_1$ 的表达式，得到
+\begin{align}
+H_1\lvert n,l,m,m_s\rangle
+&=\frac{\mu_B}{\hbar}
+(L_z+g_sS_z)\lvert n,l,m,m_s\rangle
+\nonumber\\
+&=\mu_B(m+g_sm_s)
+\lvert n,l,m,m_s\rangle.
+\end{align}
+
+因此，利用基矢的正交归一关系，微扰矩阵元为
+\begin{align}
+(A_n)_{l'm'm_s',lm m_s}
+&=\langle n,l',m',m_s'\rvert
+H_1
+\lvert n,l,m,m_s\rangle
+\nonumber\\
+&=\mu_B(m+g_sm_s)
+\langle n,l',m',m_s'\vert n,l,m,m_s\rangle
+\nonumber\\
+&=\boxed{
+\mu_B(m+g_sm_s)
+\delta_{l'l}\delta_{m'm}\delta_{m_s'm_s}.
+}
+\end{align}
+
+由此可见，$A_n$ 在上述标准正交基下为对角矩阵，其特征值直接由磁量子数 $m$ 和自旋磁量子数 $m_s$ 决定：
+\begin{equation}
+\boxed{
+a_{m,m_s}=\mu_B(m+g_sm_s).
+}
+\end{equation}
+
+对于给定的 $(m,m_s)$，允许的轨道角动量量子数为
+\begin{equation}
+l=|m|,\ldots,n-1.
+\end{equation}
+因此，对应特征值 $a_{m,m_s}$ 的简并度为
+\begin{equation}
+\boxed{
+r_{m,m_s}=n-|m|.
+}
+\end{equation}
+
+最后，由一阶简并微扰论，得到磁场作用下的能量展开：
+\begin{equation}
+\boxed{
+E_{n,m,m_s}(B)
+=E_n+B a_{m,m_s}+O(B^2),
+}
+\end{equation}
+即
+\begin{equation}
+\boxed{
+E_{n,m,m_s}(B)
+=E_n+\mu_B B(m+g_sm_s)+O(B^2).
+}
+\end{equation}
+一阶能量修正不依赖轨道量子数 $l$，因此固定 $(n,m,m_s)$ 时仍保留 $n-|m|$ 重简并。
+
+\medskip
+\noindent\textbf{二阶微扰有效算子}
+
+前面已经得到一阶能量修正
+\begin{equation}
+E_{n,m,m_s}(B)
+=E_n+B a_{m,m_s}+O(B^2).
+\end{equation}
+下面进一步计算二阶修正。对于
+\begin{equation}
+H=H_0+BH_1+B^2H_2,
+\end{equation}
+二阶有效算子为
+\begin{equation}
+B_n=P_nH_2P_n+P_nH_1R_nH_1P_n,
+\end{equation}
+其中 $P_n$ 是投影到未扰动简并特征空间 $W_n$ 上的正交投影，约化预解算子为
+\begin{equation}
+R_n=Q_n(E_nI-H_0)^{-1}Q_n,
+\qquad
+Q_n=I-P_n.
+\end{equation}
+
+本问题具有一个特殊性质：
+\begin{equation}
+[H_0,H_1]=0.
+\end{equation}
+因此，对于任意 $\psi\in W_n$，有
+\begin{align}
+H_0H_1\psi
+&=H_1H_0\psi
+\nonumber\\
+&=E_nH_1\psi.
+\end{align}
+这说明 $H_1\psi$ 仍然属于 $W_n$，即
+\begin{equation}
+H_1W_n\subset W_n.
+\end{equation}
+于是
+\begin{align}
+(Q_nH_1P_n)\psi
+&=Q_nH_1(P_n\psi)
+\nonumber\\
+&=Q_nH_1\psi
+\nonumber\\
+&=0.
+\end{align}
+因此
+\begin{align}
+P_nH_1R_nH_1P_n
+&=P_nH_1Q_n(E_nI-H_0)^{-1}
+Q_nH_1P_n
+\nonumber\\
+&=0.
+\end{align}
+从而二阶有效算子简化为
+\begin{equation}
+\boxed{
+B_n=P_nH_2P_n.
+}
+\end{equation}
+
+这意味着本问题的二阶能量修正只需要计算抗磁项 $H_2$ 在原始简并空间中的矩阵元，而不需要考虑一阶微扰项通过其他能级产生的跃迁贡献。
+
+\medskip
+\noindent\textbf{二阶矩阵元的径向与角向分离}
+
+由于 $H_2$ 不含自旋算符，且与 $S_z$ 对易，因此自旋磁量子数 $m_s$ 保持不变。同时，$H_2$ 具有绕 $z$ 轴的旋转对称性，因此磁量子数 $m$ 也保持不变。
+
+对于固定的 $n,m,m_s$，一阶修正 $a_{m,m_s}$ 对应的特征子空间为
+\begin{align}
+W_{n,m,m_s}
+=\operatorname{span}
+\left\{
+\lvert n,l,m,m_s\rangle:
+l=|m|,\ldots,n-1
+\right\}.
+\end{align}
+其维数为
+\begin{equation}
+\dim W_{n,m,m_s}=n-|m|.
+\end{equation}
+
+由
+\begin{equation}
+H_2=\frac{e^2}{8m_e}(x^2+y^2)
+=\frac{e^2}{8m_e}r^2\sin^2\theta,
+\end{equation}
+得到二阶有效矩阵元
+\begin{align}
+(B_{n,m,m_s})_{l'l}
+&=\langle n,l',m,m_s\rvert
+H_2
+\lvert n,l,m,m_s\rangle
+\nonumber\\
+&=\frac{e^2}{8m_e}
+\langle n,l',m\rvert
+r^2\sin^2\theta
+\lvert n,l,m\rangle.
+\end{align}
+
+将氢原子波函数写为
+\begin{equation}
+\psi_{nlm}(r,\theta,\phi)
+=R_{nl}(r)Y_{lm}(\theta,\phi),
+\end{equation}
+即可将矩阵元分解为
+\begin{equation}
+\boxed{
+(B_{n,m,m_s})_{l'l}
+=\frac{e^2}{8m_e}
+I_{l'l}^{(n)}S_{l'l}^{(m)}.
+}
+\end{equation}
+其中径向积分和角向积分分别定义为
+\begin{align}
+I_{l'l}^{(n)}
+&=\int_0^\infty
+r^4R_{nl'}(r)R_{nl}(r)\,\dd r,
+\\
+S_{l'l}^{(m)}
+&=\int_0^{2\pi}\int_0^\pi
+Y_{l'm}^*(\theta,\phi)
+\sin^2\theta
+Y_{lm}(\theta,\phi)
+\sin\theta\,\dd\theta\,\dd\phi.
+\end{align}
+
+下面分别计算角向和径向部分。
+
+\medskip
+\noindent\textbf{角向积分与选择定则}
+
+首先利用球谐函数的递推关系。定义
+\begin{equation}
+C_{lm}
+=\sqrt{\frac{l^2-m^2}{4l^2-1}},
+\end{equation}
+则有
+\begin{equation}
+\cos\theta\,Y_{lm}
+=C_{l+1,m}Y_{l+1,m}
++C_{lm}Y_{l-1,m}.
+\end{equation}
+
+再次作用一次 $\cos\theta$，得到
+\begin{align}
+\cos^2\theta\,Y_{lm}
+&=C_{l+1,m}C_{l+2,m}Y_{l+2,m}
+\nonumber\\
+&\quad+
+\left(C_{l+1,m}^2+C_{lm}^2\right)Y_{lm}
+\nonumber\\
+&\quad+
+C_{lm}C_{l-1,m}Y_{l-2,m}.
+\end{align}
+
+利用
+\begin{equation}
+\sin^2\theta=1-\cos^2\theta,
+\end{equation}
+以及球谐函数的正交归一关系，得到
+\begin{align}
+S_{l'l}^{(m)}
+&=\left(1-C_{l+1,m}^2-C_{lm}^2\right)
+\delta_{l'l}
+\nonumber\\
+&\quad-C_{l+1,m}C_{l+2,m}
+\delta_{l',l+2}
+\nonumber\\
+&\quad-C_{lm}C_{l-1,m}
+\delta_{l',l-2}.
+\end{align}
+
+因此，角向积分非零的条件为
+\begin{equation}
+\boxed{
+l'=l,\qquad l'=l+2,\qquad l'=l-2.
+}
+\end{equation}
+即角动量量子数满足选择定则
+\begin{equation}
+\boxed{\Delta l=0,\pm2.}
+\end{equation}
+
+由此可见，二阶有效矩阵在原来的 $l$ 顺序下只有主对角线和相隔两个角动量量子数的非零矩阵元。将 $l$ 为偶数和奇数的基矢分别重新排列后，矩阵可以分成两个互不耦合的分块：
+\begin{equation}
+B_{n,m,m_s}
+\sim
+\begin{pmatrix}
+B_{\mathrm{even}}&0\\
+0&B_{\mathrm{odd}}
+\end{pmatrix}.
+\end{equation}
+每个分块均为三对角型矩阵（相邻指标相差 $2$）。因此，一般情况下二阶有效矩阵并非对角矩阵，其特征值需要通过有限维矩阵的对角化求得。
+
+\medskip
+\noindent\textbf{径向积分}
+
+径向积分为
+\begin{equation}
+I_{l'l}^{(n)}
+=\int_0^\infty
+r^4R_{nl'}(r)R_{nl}(r)\,\dd r.
+\end{equation}
+对于氢原子的径向波函数，积分结果可以写成以下三种形式（采用标准径向波函数相位约定）：
+
+\begin{align}
+I_{ll}^{(n)}
+&=\frac{n^2a_0^2}{2}
+\left[5n^2+1-3l(l+1)\right],
+\\
+I_{l+2,l}^{(n)}
+&=\frac{5n^2a_0^2}{2}
+\sqrt{
+\left[n^2-(l+1)^2\right]
+\left[n^2-(l+2)^2\right]
+},
+\\
+I_{l-2,l}^{(n)}
+&=\frac{5n^2a_0^2}{2}
+\sqrt{
+\left[n^2-(l-1)^2\right]
+\left[n^2-l^2\right]
+}.
+\end{align}
+
+其中 $a_0$ 为 Bohr 半径：
+\begin{equation}
+a_0=\frac{4\pi\varepsilon_0\hbar^2}{m_e e^2}.
+\end{equation}
+
+结合前面的角向选择定则，二阶有效矩阵的所有非零矩阵元均可由上述三个径向积分和相应的角向系数确定。
+
+因此，对于一般的 $n$，二阶能量修正由矩阵
+$B_{n,m,m_s}$ 的特征值确定：
+\begin{equation}
+B_{n,m,m_s}\boldsymbol x
+=b_{n,m,m_s}\boldsymbol x.
+\end{equation}
+由于矩阵维数随 $n$ 增大，且存在相邻 $l$ 与 $l\pm2$ 之间的耦合，一般不再具有简洁的显式特征值表达式，需要对相应的有限维矩阵求解。
+
+\medskip
+\noindent\textbf{例一：基态 $n=1$}
+
+对于氢原子基态，有
+\begin{equation}
+n=1,\qquad l=0,\qquad m=0,
+\qquad m_s=\pm\frac12.
+\end{equation}
+一阶微扰特征值为
+\begin{equation}
+a_{0,m_s}=\mu_Bg_sm_s.
+\end{equation}
+
+由于该子空间只有一个基矢，二阶有效矩阵为一维矩阵，不存在非对角矩阵元。
+
+由径向积分公式得到
+\begin{equation}
+I_{00}^{(1)}=3a_0^2.
+\end{equation}
+由角向积分得到
+\begin{equation}
+S_{00}^{(0)}=\frac23.
+\end{equation}
+因此
+\begin{align}
+b_{1,0,m_s}
+&=\frac{e^2}{8m_e}
+I_{00}^{(1)}S_{00}^{(0)}
+\nonumber\\
+&=\frac{e^2}{8m_e}
+\cdot3a_0^2\cdot\frac23
+\nonumber\\
+&=\boxed{\frac{e^2a_0^2}{4m_e}}.
+\end{align}
+
+最终基态能量为
+\begin{equation}
+\boxed{
+E_{1,0,m_s}(B)
+=E_1+\mu_BBg_sm_s
++\frac{e^2a_0^2}{4m_e}B^2
++O(B^3).
+}
+\end{equation}
+
+\medskip
+\noindent\textbf{例二：第一激发能级 $n=2$}
+
+对于 $n=2$，允许的轨道角动量量子数为
+\begin{equation}
+l=0,1.
+\end{equation}
+其中
+\begin{align}
+2s:\quad &l=0,\quad m=0,\\
+2p:\quad &l=1,\quad m=-1,0,1.
+\end{align}
+
+首先，由径向积分公式得到
+\begin{align}
+I_{00}^{(2)}&=42a_0^2,\\
+I_{11}^{(2)}&=30a_0^2.
+\end{align}
+
+对于 $2s$ 态，角向积分为
+\begin{equation}
+S_{00}^{(0)}=\frac23.
+\end{equation}
+因此
+\begin{align}
+b_{2s}
+&=\frac{e^2}{8m_e}
+I_{00}^{(2)}S_{00}^{(0)}
+\nonumber\\
+&=\frac{e^2}{8m_e}
+\cdot42a_0^2\cdot\frac23
+\nonumber\\
+&=\boxed{\frac{7e^2a_0^2}{2m_e}}.
+\end{align}
+
+对于 $2p$ 态，由角向积分公式分别得到
+\begin{align}
+S_{11}^{(0)}&=\frac25,\\
+S_{11}^{(\pm1)}&=\frac45.
+\end{align}
+因此
+\begin{align}
+b_{2p,0}
+&=\frac{e^2}{8m_e}
+I_{11}^{(2)}S_{11}^{(0)}
+\nonumber\\
+&=\frac{e^2}{8m_e}
+\cdot30a_0^2\cdot\frac25
+\nonumber\\
+&=\boxed{\frac{3e^2a_0^2}{2m_e}},
+\\[6pt]
+b_{2p,\pm1}
+&=\frac{e^2}{8m_e}
+I_{11}^{(2)}S_{11}^{(\pm1)}
+\nonumber\\
+&=\frac{e^2}{8m_e}
+\cdot30a_0^2\cdot\frac45
+\nonumber\\
+&=\boxed{\frac{3e^2a_0^2}{m_e}}.
+\end{align}
+
+对于 $n=2$，虽然 $m=0$ 时 $2s$ 与 $2p$ 两个态属于同一个一阶特征子空间，但由于选择定则不允许 $\Delta l=1$，两者之间的非对角矩阵元为零。因此二阶有效矩阵仍为对角矩阵。
+
+在基底 $\{|2,0,0,m_s\rangle,|2,1,0,m_s\rangle\}$ 下，
+\begin{equation}
+\boxed{
+B_{2,0,m_s}
+=\frac{e^2a_0^2}{2m_e}
+\begin{pmatrix}
+7&0\\
+0&3
+\end{pmatrix}.
+}
+\end{equation}
+对于 $m=\pm1$，相应子空间只有一个基矢，因此
+\begin{equation}
+\boxed{
+B_{2,\pm1,m_s}
+=\frac{3e^2a_0^2}{m_e}.
+}
+\end{equation}
+
+最终，$n=2$ 能级的能量展开为
+\begin{align}
+E_{2s,m_s}(B)
+&=E_2+\mu_BBg_sm_s
++\frac{7e^2a_0^2}{2m_e}B^2
++O(B^3),
+\\
+E_{2p,0,m_s}(B)
+&=E_2+\mu_BBg_sm_s
++\frac{3e^2a_0^2}{2m_e}B^2
++O(B^3),
+\\
+E_{2p,\pm1,m_s}(B)
+&=E_2+\mu_BB(\pm1+g_sm_s)
++\frac{3e^2a_0^2}{m_e}B^2
++O(B^3).
+\end{align}
+
+\section{含时微扰理论}
+
+\subsection{定态基底展开与系数方程}
+
+在前面的定态微扰理论中，Hamilton 算符不显含时间。现在考虑含时微扰情形，Hamilton 算符写为
+\begin{equation}
+H(t)=H_0+V(t),
+\end{equation}
+其中 $H_0$ 为未扰动 Hamilton 算符，$V(t)$ 为随时间变化的微扰项，并将其视为小量。由于 $H_0$ 的能谱已经可以求解，因此可以利用 $H_0$ 的本征态作为基底，将含时波函数展开。
+
+假设 $H_0$ 的本征方程为
+\begin{equation}
+H_0\lvert n\rangle=E_n\lvert n\rangle.
+\end{equation}
+对于含时 Schr\"odinger 方程
+\begin{equation}
+i\hbar\frac{\partial}{\partial t}
+\lvert\psi(t)\rangle
+=H(t)\lvert\psi(t)\rangle,
+\end{equation}
+将波函数展开为
+\begin{equation}
+\boxed{
+\lvert\psi(t)\rangle
+=\sum_n C_n(t)e^{-iE_nt/\hbar}\lvert n\rangle.
+}
+\end{equation}
+
+这里 $e^{-iE_nt/\hbar}$ 是未扰动定态演化所对应的相位因子，$C_n(t)$ 则描述含时微扰作用下各个定态分量的变化。特别地，当 $C_n'(t)=0$ 时，有
+\begin{align}
+i\hbar\frac{\partial}{\partial t}
+\lvert\psi(t)\rangle
+&=\sum_n E_nC_n e^{-iE_nt/\hbar}
+\lvert n\rangle
+\nonumber\\
+&=H_0\lvert\psi(t)\rangle.
+\end{align}
+因此，展开系数随时间的变化完全由微扰项 $V(t)$ 引起。
+
+将展开式代入含时 Schr\"odinger 方程，首先计算左侧：
+\begin{align}
+i\hbar\frac{\partial}{\partial t}
+\lvert\psi(t)\rangle
+&=i\hbar\frac{\partial}{\partial t}
+\left(
+\sum_n C_n(t)e^{-iE_nt/\hbar}
+\lvert n\rangle
+\right)
+\nonumber\\
+&=\sum_n
+\left(
+i\hbar C_n'(t)+E_nC_n(t)
+\right)
+e^{-iE_nt/\hbar}\lvert n\rangle.
+\end{align}
+
+再计算右侧：
+\begin{align}
+H(t)\lvert\psi(t)\rangle
+&=(H_0+V(t))
+\sum_n C_n(t)e^{-iE_nt/\hbar}
+\lvert n\rangle
+\nonumber\\
+&=\sum_n E_nC_n(t)e^{-iE_nt/\hbar}
+\lvert n\rangle
+\nonumber\\
+&\quad+
+\sum_n C_n(t)e^{-iE_nt/\hbar}
+V(t)\lvert n\rangle.
+\end{align}
+
+比较两侧，消去相同的未扰动能量项，得到
+\begin{equation}
+i\hbar\sum_n C_n'(t)e^{-iE_nt/\hbar}
+\lvert n\rangle
+=
+\sum_n C_n(t)e^{-iE_nt/\hbar}
+V(t)\lvert n\rangle.
+\end{equation}
+
+\medskip
+\noindent\textbf{投影到定态基底}
+
+为了得到各个展开系数满足的方程，在上式两侧左乘任意一个定态基矢的共轭转置 $\langle m\rvert$。利用本征态的正交归一关系
+\begin{equation}
+\langle m\vert n\rangle=\delta_{mn},
+\end{equation}
+左侧化为
+\begin{align}
+i\hbar\sum_n C_n'(t)e^{-iE_nt/\hbar}
+\langle m\vert n\rangle
+=i\hbar C_m'(t)e^{-iE_mt/\hbar}.
+\end{align}
+
+右侧为
+\begin{align}
+\sum_n C_n(t)e^{-iE_nt/\hbar}
+\langle m\vert V(t)\vert n\rangle.
+\end{align}
+
+因此有
+\begin{equation}
+i\hbar C_m'(t)e^{-iE_mt/\hbar}
+=
+\sum_n C_n(t)e^{-iE_nt/\hbar}
+\langle m\vert V(t)\vert n\rangle.
+\end{equation}
+
+定义微扰矩阵元
+\begin{equation}
+V_{mn}(t)=\langle m\vert V(t)\vert n\rangle,
+\end{equation}
+两侧同乘 $e^{iE_mt/\hbar}$，得到
+\begin{align}
+i\hbar C_m'(t)
+&=\sum_n V_{mn}(t)
+e^{i(E_m-E_n)t/\hbar}C_n(t).
+\end{align}
+
+进一步定义能级间的角频率差
+\begin{equation}
+\omega_{mn}=\frac{E_m-E_n}{\hbar},
+\end{equation}
+最终得到含时微扰理论的基本系数方程
+\begin{equation}
+\boxed{
+i\hbar C_m'(t)
+=
+\sum_n V_{mn}(t)e^{i\omega_{mn}t}C_n(t).
+}
+\end{equation}
+
+该方程将原来的含时 Schr\"odinger 方程转化为一组耦合的微分方程。各定态之间通过微扰矩阵元 $V_{mn}(t)$ 相互耦合，展开系数 $C_m(t)$ 的时间演化由这些耦合关系共同决定。
+
+
 
 % ==========================================================
 % 数学补遗
