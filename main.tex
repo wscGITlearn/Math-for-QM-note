@@ -129,7 +129,7 @@
     after upper={\par\hfill$\square$}
 }
 
-\newtcolorbox{spectralbox}[1]{
+\newtcolorbox{conclusionbox}[1][]{
   breakable,
   colback=black!2,
   colframe=green!60!black,
@@ -14080,7 +14080,7 @@ H=-c\frac{\dd^2}{\dd x^2}+V(x),
 \end{equation}
 在物理单位下，$c=\hbar^2/(2m)$；经过适当的无量纲化，也可以取 $c=1$。需要注意，确定一个算符不仅要给出上述表达式，还必须指定其定义域和边界条件。
 
-\begin{spectralbox}{势能的基本假设}
+\begin{conclusionbox}{势能的基本假设}
 本节假设 $V$ 为实值函数，并且
 \begin{equation}
 V\in L^1_{\mathrm{loc}}(I),
@@ -14098,9 +14098,9 @@ V(x)\geq -M\quad\text{几乎处处},
 \end{itemize}
 这些条件允许 $V$ 在无穷远处增长，
 并不要求 $V$ 在整个区间上可积或有界。
-\end{spectralbox}
+\end{conclusionbox}
 
-\begin{spectralbox}{概念补充：实轴上的紧子集与局部可积}
+\begin{conclusionbox}{概念补充：实轴上的紧子集与局部可积}
 在实轴上，紧子集就是闭且有界的集合。例如，若 $[a,b]\subset I$，则 $[a,b]$ 是 $I$ 内的一个紧子集。
 
 因此，局部可积可以理解为：在区域内部任取一段有限的闭区间，都有
@@ -14115,7 +14115,7 @@ V(x)\geq -M\quad\text{几乎处处},
 \sqrt{|V|}\in L^2_{\mathrm{loc}}(I).
 \label{eq:general-spectrum-local-square-root}
 \end{equation}
-\end{spectralbox}
+\end{conclusionbox}
 
 为说明定义域中的记号，简单回顾：
 \begin{itemize}
@@ -14164,7 +14164,7 @@ V_-(x)=\max\{-V(x),0\}.
 \end{align}
 这启发我们直接以右侧的能量表达式定义二次型。
 
-\begin{spectralbox}{定义：能量二次型与二次型定义域}
+\begin{conclusionbox}{定义：能量二次型与二次型定义域}
 定义
 \begin{equation}
 q[\psi]
@@ -14199,7 +14199,7 @@ D(H)\subset Q(H)\subset L^2(I).
 对 $\psi\in D(H)$，
 $q[\psi]=\langle\psi,H\psi\rangle$；
 当 $\|\psi\|_{L^2}=1$ 时，它就是能量期望值。
-\end{spectralbox}
+\end{conclusionbox}
 
 由二次型的表达式立即得到
 \begin{align}
@@ -14238,7 +14238,7 @@ c\|\psi'\|_{L^2}^2
 \label{eq:general-spectrum-shifted-form-bounds}
 \end{equation}
 
-\begin{spectralbox}{结论：能量范数}
+\begin{conclusionbox}{结论：能量范数}
 在 $Q(H)$ 上，
 \begin{equation}
 \|\psi\|_{Q,\eta}=\sqrt{q_\eta[\psi]}
@@ -14253,7 +14253,7 @@ c\|\psi'\|_{L^2}^2
   \item 在高势能区域中的加权大小。
 \end{itemize}
 引入 $\eta$ 是为了使二次型严格正定。它对应于把算符由 $H$ 平移为 $H+\eta$，不会改变本征函数，只会把所有本征值同时增加 $\eta$。
-\end{spectralbox}
+\end{conclusionbox}
 
 
 \subsection{离散谱}
@@ -14262,7 +14262,7 @@ c\|\psi'\|_{L^2}^2
 
 有限维矩阵的谱就是其本征值集合。在无限维空间中，谱的概念更广：若 $H-\lambda$ 不存在定义在整个 $\mathcal H$ 上的有界逆算符，则称 $\lambda$ 属于 $H$ 的谱，记为 $\sigma(H)$。自伴算符的谱位于实轴上。
 
-\begin{spectralbox}{定义：离散本征值与纯离散谱}
+\begin{conclusionbox}{定义：离散本征值与纯离散谱}
 若 $E\in\sigma(H)$ 满足：
 \begin{itemize}
   \item $E$ 是本征值，即存在非零 $\psi\in D(H)$，
@@ -14273,7 +14273,7 @@ c\|\psi'\|_{L^2}^2
 则称 $E$ 为离散本征值。
 
 若 $H$ 的全部谱都由离散本征值组成，则称 $H$ 具有纯离散谱。这里的本征值不会在任何有限能量处聚集。
-\end{spectralbox}
+\end{conclusionbox}
 
 对于本节讨论的有下界、纯离散谱的算符，可以将本征值按大小排列为
 \begin{equation}
@@ -14284,7 +14284,7 @@ E_n\longrightarrow+\infty.
 \end{equation}
 这里按重数重复记录本征值：若某个本征值对应二维本征空间，就在序列中记录两次。
 
-\begin{spectralbox}{结论：纯离散谱的本征态展开}
+\begin{conclusionbox}{结论：纯离散谱的本征态展开}
 存在一组完备的正交归一本征函数 $\{\psi_n\}_{n\geq0}$，满足
 \begin{equation}
 H\psi_n=E_n\psi_n,
@@ -14316,7 +14316,7 @@ f\in D(H)
 \label{eq:discrete-spectrum-domain-coefficients}
 \end{equation}
 因此，$H$ 在本征态基底中的作用，就是将每个展开系数乘以对应的能量。
-\end{spectralbox}
+\end{conclusionbox}
 
 若 $\|\psi\|_{L^2}=1$，则能量测量对应的概率分布为
 \begin{equation}
@@ -14332,7 +14332,7 @@ f\in D(H)
 
 前面在实轴上使用了紧子集的概念。为了讨论函数空间，需要采用一个更一般的描述。
 
-\begin{spectralbox}{定义：函数空间中的紧性}
+\begin{conclusionbox}{定义：函数空间中的紧性}
 在带有范数的空间中，一个集合 $K$ 是紧的，意味着：从 $K$ 中任取一个序列，总能选出一个子序列，使其按范数收敛到 $K$ 中的某个元素。
 
 若集合的闭包是紧的，则称该集合相对紧。
@@ -14345,7 +14345,7 @@ f\in D(H)
 \label{eq:discrete-spectrum-l2-compactness}
 \end{equation}
 也就是说，子序列与某个极限函数之间的均方误差趋于零。
-\end{spectralbox}
+\end{conclusionbox}
 
 在有限维欧氏空间中，闭且有界就能保证紧性；
 但在无限维函数空间中，仅仅有界是不够的。
@@ -14364,7 +14364,7 @@ $\|e_n\|_{L^2}=1$，但当 $n\neq m$ 时，
 不可能选出收敛子序列。
 因此，$L^2(I)$ 中的单位球并不紧。
 
-\begin{spectralbox}{定义：紧算符}
+\begin{conclusionbox}{定义：紧算符}
 设 $T:X\to Y$ 是线性算符。
 如果对 $X$ 中任意有界序列 $\{u_n\}$，
 输出序列 $\{Tu_n\}$ 都有一个在 $Y$ 中按范数收敛的子序列，
@@ -14374,7 +14374,7 @@ $\|e_n\|_{L^2}=1$，但当 $n\neq m$ 时，
 输入虽然可以沿许多不同方向变化，
 但经过 $T$ 作用后，输出受到更强的限制，
 不能始终保持彼此分离。
-\end{spectralbox}
+\end{conclusionbox}
 
 本节尤其关心下面的嵌入映射：
 \begin{equation}
@@ -14385,7 +14385,7 @@ j:\bigl(Q(H),\|\cdot\|_{Q,\eta}\bigr)\longrightarrow L^2(I),
 它没有改变函数，只改变了衡量函数大小的方式：
 输入用能量范数，输出用 $L^2$ 范数。
 
-\begin{spectralbox}{紧嵌入的具体含义}
+\begin{conclusionbox}{紧嵌入的具体含义}
 上述映射 $j$ 是紧的，意味着：
 如果一列函数的能量范数一致有界，即
 \begin{equation}
@@ -14402,7 +14402,7 @@ q_\eta[\psi_n]\leq C
         抑制波函数向无穷远处移动。
 \end{itemize}
 这两种控制结合起来，是本节紧性判据的直观基础。
-\end{spectralbox}
+\end{conclusionbox}
 
 
 \subsubsection{紧预解式判据与离散谱的充分条件}
@@ -14423,7 +14423,7 @@ u=R_\eta f
 求出相应的 $u$。
 这个逆算符称为在谱参数 $-\eta$ 处的预解算符。
 
-\begin{spectralbox}{定理：紧预解式判据}
+\begin{conclusionbox}{定理：紧预解式判据}
 设 $H$ 是有下界的自伴算符，取 $\eta>M$。
 以下三个条件等价：
 \begin{enumerate}
@@ -14439,7 +14439,7 @@ u=R_\eta f
 
 注意，判据要求紧的是逆算符 $(H+\eta)^{-1}$，
 不是通常无界的哈密顿量 $H$ 本身。
-\end{spectralbox}
+\end{conclusionbox}
 
 这个判据与能级之间的联系，可以从本征值的对应关系看出。
 若紧正算符 $R_\eta$ 的本征值为
@@ -14471,7 +14471,7 @@ E_n=\frac1{\mu_n}-\eta\longrightarrow+\infty.
 
 下面给出几个可以直接应用的结论。
 
-\begin{spectralbox}{情形一：有限区间}
+\begin{conclusionbox}{情形一：有限区间}
 若 $I$ 是有限区间，$V$ 满足本节的基本假设，
 并采用上述 Dirichlet 二次型实现，
 则 $H$ 具有纯离散谱。
@@ -14479,9 +14479,9 @@ E_n=\frac1{\mu_n}-\eta\longrightarrow+\infty.
 直观上，有限区间限制了函数向远处移动；
 能量中的导数项又限制了函数的振荡，
 从而得到所需的紧性。
-\end{spectralbox}
+\end{conclusionbox}
 
-\begin{spectralbox}{情形二：无穷远处增长的势能}
+\begin{conclusionbox}{情形二：无穷远处增长的势能}
 在实轴上，若
 \begin{equation}
 V(x)\longrightarrow+\infty
@@ -14503,12 +14503,12 @@ V(x)\longrightarrow+\infty
   \item 谐振子：$I=\R$，$V(x)=kx^2/2$；
   \item 中子重力模型：$I=(0,+\infty)$，$V(x)=mgx$。
 \end{itemize}
-\end{spectralbox}
+\end{conclusionbox}
 
 势能在无穷远处处趋于正无穷是一个方便的充分条件，
 但并不是唯一的可能性。
 
-\begin{spectralbox}{情形三：低势能区域的测度有限}
+\begin{conclusionbox}{情形三：低势能区域的测度有限}
 在本节的基本假设下，若对任意 $\Lambda>0$，
 集合
 \begin{equation}
@@ -14528,7 +14528,7 @@ A_\Lambda=\{x\in I:V(x)\leq\Lambda\}
 低于该阈值的区域，其总长度都是有限的。
 
 有限测度并不意味着集合有界，也不意味着集合紧。
-\end{spectralbox}
+\end{conclusionbox}
 
 例如，令
 \begin{equation}
@@ -14566,7 +14566,7 @@ A_\Lambda
 下面讨论一维问题中特有的性质。
 这里需要区分分离型边界条件与周期边界条件。
 
-\begin{spectralbox}{结论：分离型边界条件下本征值不简并}
+\begin{conclusionbox}{结论：分离型边界条件下本征值不简并}
 对于通常的一维 Sturm--Liouville 问题，
 若两个端点分别施加实的自伴边界条件，
 则每个本征值的本征空间都是一维的，即重数为 $1$。
@@ -14584,7 +14584,7 @@ Dirichlet、Neumann、Robin 及其在两端的组合，
 都属于这种类型。
 对于前面讨论的全轴、半轴束缚态问题，
 在相应的标准自伴端点条件下也有同样的非简并结论。
-\end{spectralbox}
+\end{conclusionbox}
 
 \begin{proofblock}
 设 $\psi,\phi$ 对应同一本征值 $E$，即
@@ -14636,10 +14636,10 @@ $\psi,\phi$ 线性相关。因此，本征值的重数为 $1$。
 周期边界条件下，上述端点论证不再成立，
 本征值的重数可以是 $1$ 或 $2$。
 
-\begin{spectralbox}{结论：本征函数可以选为实函数}
+\begin{conclusionbox}{结论：本征函数可以选为实函数}
 在上述实势能、实分离型边界条件下，
 每个本征值对应的本征函数都可以选为实函数。
-\end{spectralbox}
+\end{conclusionbox}
 
 \begin{proofblock}
 由于 $V,E$ 为实数，对本征方程取复共轭，得到
@@ -14676,7 +14676,7 @@ q[u]=\int_I\left(c|u'(x)|^2+V(x)|u(x)|^2\right)\,\dd x.
 \label{eq:discrete-spectrum-rayleigh-form}
 \end{equation}
 
-\begin{spectralbox}{定义：Rayleigh 商}
+\begin{conclusionbox}{定义：Rayleigh 商}
 对于非零的 $u\in Q(H)$，定义
 \begin{equation}
 R[u]
@@ -14696,9 +14696,9 @@ R[\alpha u]=R[u],
 \end{equation}
 因此，Rayleigh 商只取决于函数的形状，
 不取决于整体振幅。
-\end{spectralbox}
+\end{conclusionbox}
 
-\begin{spectralbox}{定理：基态能量的变分原理}
+\begin{conclusionbox}{定理：基态能量的变分原理}
 最低本征值满足
 \begin{equation}
 E_0
@@ -14715,12 +14715,12 @@ E_0\leq R[u].
 \end{equation}
 这使我们能够通过试探函数估计基态能量的上界，
 而不必先求出精确本征函数。
-\end{spectralbox}
+\end{conclusionbox}
 
 这里 $\inf$ 表示下确界。
 在上述情形中它能够被基态取得，因此也是最小值。
 
-\begin{spectralbox}{定理：极小极大原理}
+\begin{conclusionbox}{定理：极小极大原理}
 第 $n$ 个本征值满足
 \begin{equation}
 E_n
@@ -14741,7 +14741,7 @@ E_n
         取这些最大值的下确界。
 \end{enumerate}
 最后得到的就是 $E_n$。
-\end{spectralbox}
+\end{conclusionbox}
 
 当 $n=0$ 时，$S$ 是一维空间，可以写成
 $S=\operatorname{span}\{v\}$。
@@ -14771,7 +14771,7 @@ E_n\leq
 以下按不简并的能级从低到高编号，
 并从基态 $n=0$ 开始。
 
-\begin{spectralbox}{定理：一维本征函数的零点规律}
+\begin{conclusionbox}{定理：一维本征函数的零点规律}
 对于通常的分离型 Sturm--Liouville 问题，
 以及相应的全轴、半轴束缚态问题：
 \begin{itemize}
@@ -14785,12 +14785,12 @@ E_n\leq
 
 特别地，基态 $\psi_0$ 在区间内部没有零点，
 可以选取为处处严格正的函数。
-\end{spectralbox}
+\end{conclusionbox}
 
 因此，能量越高，本征函数的内部零点越多。
 这一规律与前面无限深势阱、谐振子中的具体解一致。
 
-\begin{spectralbox}{结论：对称势能下的奇偶性}
+\begin{conclusionbox}{结论：对称势能下的奇偶性}
 若空间区间关于原点对称，势能满足
 \begin{equation}
 V(-x)=V(x),
@@ -14809,7 +14809,7 @@ V(-x)=V(x),
   \item 第二激发态 $\psi_2$ 为偶函数，依此类推。
 \end{itemize}
 这一结论同时依赖势能、空间区域和边界条件的对称性。
-\end{spectralbox}
+\end{conclusionbox}
 
 \section{连续谱:有限势能}
 
@@ -15228,7 +15228,7 @@ C\left[
 \label{eq:barrier-left-full-state}
 \end{equation}
 
-\begin{spectralbox}{两种入射方向的关系}
+\begin{conclusionbox}{两种入射方向的关系}
 由于势垒关于 $\xi=\tfrac12$ 对称，
 两种散射态满足
 \begin{equation}
@@ -15248,7 +15248,7 @@ B_L=\mathrm e^{-2\ii p}B,
 \end{equation}
 这个相位来自坐标原点的选择，
 不会影响反射概率。
-\end{spectralbox}
+\end{conclusionbox}
 
 
 \subsubsection{概率流、反射率与透射率}
@@ -15306,7 +15306,7 @@ p(1-|B|^2)&=p|C|^2,
 \label{eq:barrier-flux-balance}
 \end{align}
 
-\begin{spectralbox}{反射率与透射率}
+\begin{conclusionbox}{反射率与透射率}
 反射率和透射率由概率流之比定义：
 \begin{equation}
 R=\frac{|j_{\mathrm{ref}}|}{j_{\mathrm{in}}}=|B|^2,
@@ -15319,7 +15319,7 @@ R+T=1.
 这里势垒两侧的波数相同，
 所以流之比恰好等于振幅模平方。
 从右入射时得到相同的 $R,T$。
-\end{spectralbox}
+\end{conclusionbox}
 
 由 $C=\mathrm e^{-\ii p}/\Delta$，
 \begin{align}
@@ -15356,14 +15356,14 @@ T(E)=
 \label{eq:barrier-physical-transmission}
 \end{equation}
 
-\begin{spectralbox}{量子隧穿}
+\begin{conclusionbox}{量子隧穿}
 即使 $0<E<V_0$，仍有 $T(E)>0$。
 因此，粒子具有穿过经典禁阻区域的非零概率，
 这就是量子隧穿。
 
 势垒内部需要保留两个指数项的线性组合；
 它们共同满足两端的连接条件，并能携带非零概率流。
-\end{spectralbox}
+\end{conclusionbox}
 
 若
 \begin{equation}
@@ -15974,7 +15974,7 @@ E=\frac{\hbar^2p^2}{2ma^2}
 在 $E=V_0$ 时，势垒内部使用线性通解，
 同样可以完成连接。
 
-\begin{spectralbox}{结论：连接条件没有使散射能量量子化}
+\begin{conclusionbox}{结论：连接条件没有使散射能量量子化}
 有限高势垒的散射问题中，
 对任意给定的 $E>0$，
 都能通过连接条件确定相应的反射、透射振幅。
@@ -15991,7 +15991,7 @@ E_n=\frac{\hbar^2}{2m}\left(\frac{n\pi}{L}\right)^2.
 \end{equation}
 有限高势垒的连接条件没有产生这样的能量限制，
 而是给出了随能量变化的系数 $B(E),C(E)$。
-\end{spectralbox}
+\end{conclusionbox}
 
 \subsection{有限深势阱}
 
@@ -19814,7 +19814,7 @@ H\psi_1
 
 课堂先给出完整谱的结论，再通过分离变量继续求解。上面的推导已经确定最低能量和基态，尚未推导其余能级及连续谱。
 
-\begin{spectralbox}{氢原子哈密顿量的谱}
+\begin{conclusionbox}{氢原子哈密顿量的谱}
 忽略自旋时，
 \begin{equation}
 \sigma(H)
@@ -19822,7 +19822,7 @@ H\psi_1
 \label{eq:hydrogen-full-spectrum}
 \end{equation}
 负能量部分为束缚态的离散谱，每个 $E_n$ 的重数为 $n^2$；$[0,+\infty)$ 为连续谱，对应非束缚态，使用广义特征函数描述，其中 $0$ 为连续谱阈值。
-\end{spectralbox}
+\end{conclusionbox}
 
 \section{解析方法}
 \subsection{球坐标表示与分离变量}
@@ -20579,7 +20579,7 @@ u''+\left[
 \label{eq:hydrogen-radial-nondimensionalization}
 \end{align}
 
-\begin{spectralbox}{径向方程的无量纲形式}
+\begin{conclusionbox}{径向方程的无量纲形式}
 \begin{equation}
 \frac{\dd^2u}{\dd\rho^2}
 +\left[-\frac14+\frac{\eta}{\rho}
@@ -20588,7 +20588,7 @@ u''+\left[
 \rho\in(0,+\infty).
 \label{eq:hydrogen-dimensionless-radial-equation}
 \end{equation}
-\end{spectralbox}
+\end{conclusionbox}
 
 由 $u=rR$，径向归一化条件为 $\int_0^\infty|u(r)|^2\,\dd r=1$；换成 $\rho$ 后，平方可积性不变。物理解还应满足原点处的正则条件，以及无穷远处的衰减条件。
 
@@ -20826,7 +20826,7 @@ N_{n\ell}
 \label{eq:hydrogen-radial-normalization-constant}
 \end{equation}
 
-\begin{spectralbox}{氢原子的束缚态}
+\begin{conclusionbox}{氢原子的束缚态}
 归一化束缚态为
 \begin{equation}
 \psi_{n\ell m}(r,\theta,\varphi)
@@ -20845,7 +20845,7 @@ L_{n-\ell-1}^{(2\ell+1)}(\rho),
 \label{eq:hydrogen-normalized-radial-function}
 \end{equation}
 相应能量为 $E_n=-mk^2/(2\hbar^2n^2)$，其中 $n\geq1$、$0\leq\ell\leq n-1$、$-\ell\leq m\leq\ell$。
-\end{spectralbox}
+\end{conclusionbox}
 
 \medskip
 \noindent\textbf{正交关系与能级简并}
@@ -21177,7 +21177,7 @@ L_i f(r)
 \label{eq:angular-square-H-commutator}
 \end{align}
 
-\begin{spectralbox}{可同时对角化的一组算符}
+\begin{conclusionbox}{可同时对角化的一组算符}
 选取 $z$ 方向作为量子化轴，则
 \begin{equation}
 [H,L^2]=0,
@@ -21188,7 +21188,7 @@ L_i f(r)
 \label{eq:angular-commuting-triple}
 \end{equation}
 因此可在氢原子的每个束缚态能量本征空间中，选取 $H,L^2,L_z$ 的公共正交归一本征向量。
-\end{spectralbox}
+\end{conclusionbox}
 
 \medskip
 \noindent\textbf{共同对角化与公共特征向量}
@@ -21536,7 +21536,7 @@ J_-|\lambda,\mu_-\rangle=0.
 \label{eq:unified-angular-endpoint-factorization}
 \end{align}
 由于 $\mu_+\geq\mu_-$，第二个因子满足 $\mu_+-\mu_-+1\geq1$，故 $\mu_-=-\mu_+$。记 $\mu_+=j$，得到
-\begin{spectralbox}{角动量平方的特征值}
+\begin{conclusionbox}{角动量平方的特征值}
 \begin{equation}
 \mu_+=j,\qquad
 \mu_-=-j,\qquad
@@ -21545,7 +21545,7 @@ j\geq0,\qquad
 \label{eq:unified-angular-j-eigenvalue}
 \end{equation}
 因此，对应的 $J^2$ 特征值为 $\hbar^2j(j+1)$。一般角动量 $J$、轨道角动量 $L$ 和自旋 $S$ 所对应的量子数分别记作 $j$、$\ell$ 和 $s$。
-\end{spectralbox}
+\end{conclusionbox}
 
 \begin{definition}[最高权向量]
 非零向量 $v_0$ 若满足
@@ -21662,7 +21662,7 @@ J_y=\frac{J_+-J_-}{2\ii},
 \end{align}
 这同时说明了降权链终止的位置，以及为什么 $j$ 只能取整数或半整数。
 
-\begin{spectralbox}{最高权为 \(j\) 的角动量空间}
+\begin{conclusionbox}{最高权为 \(j\) 的角动量空间}
 向量 $v_0,v_1,\ldots,v_{2j}$ 两两正交且均非零，构成 $W$ 的一组基，而 $v_{2j+1}=0$。因此
 \begin{align}
 W&=\operatorname{span}_{\mathbb C}\{v_0,v_1,\ldots,v_{2j}\},
@@ -21672,7 +21672,7 @@ j&=0,\tfrac12,1,\tfrac32,\ldots,
 \label{eq:angular-chain-dimension}
 \end{align}
 在 $W$ 上，$J^2$ 的特征值恒为 $\hbar^2j(j+1)$，而 $J_z$ 的每个特征值 $\hbar\mu$ 在 $W$ 中都对应一个一维特征子空间。
-\end{spectralbox}
+\end{conclusionbox}
 
 \begin{proposition}[有限维角动量表示的分解]
 由一条最高权链生成的空间 $W$ 是不可约的，即它的非零不变子空间只有 $W$ 本身。每个满足 $J_i^\dagger=J_i$ 的有限维角动量表示，均可分解为若干个这样的子空间的正交直和。
@@ -22949,7 +22949,7 @@ e^{2i\delta_l}-1
 =2i e^{i\delta_l}\sin\delta_l,
 \end{align}
 可将结果写为
-\begin{spectralbox}{散射振幅的分波展开}
+\begin{conclusionbox}{散射振幅的分波展开}
 \begin{align}
 f(\theta)
 &=\frac{1}{2ik}\sum_{l=0}^{\infty}
@@ -22957,7 +22957,7 @@ f(\theta)
 &=\frac1k\sum_{l=0}^{\infty}
 (2l+1)e^{i\delta_l}\sin\delta_l\,P_l(\cos\theta).
 \end{align}
-\end{spectralbox}
+\end{conclusionbox}
 
 板书中还给出了系数的另一种写法。由 $e^{i\delta_l}e^{-i\delta_l}=1$，有
 \begin{align}
@@ -23207,7 +23207,7 @@ B_lqj_l'(qa)
 \left[qj_l'(qa)y_l(ka)-kj_l(qa)y_l'(ka)\right].
 \end{align}
 因此，各分波的相移满足
-\begin{spectralbox}{有限深球形势阱的相移}
+\begin{conclusionbox}{有限深球形势阱的相移}
 \begin{align}
 \tan\delta_l
 &=\frac{
@@ -23216,7 +23216,7 @@ qj_l'(qa)j_l(ka)-kj_l(qa)j_l'(ka)
 qj_l'(qa)y_l(ka)-kj_l(qa)y_l'(ka)
 }.
 \end{align}
-\end{spectralbox}
+\end{conclusionbox}
 分母为零时，使用前面的未除法匹配关系确定相移。
 
 \medskip
@@ -24276,7 +24276,7 @@ g_{k,\varepsilon}^{\pm}(\vec r)
 =\delta(\vec r).
 \end{equation}
 
-\begin{spectralbox}{无穷小虚数扰动的正当性}
+\begin{conclusionbox}{无穷小虚数扰动的正当性}
 令 $s=k^2-\xi^2$，则在分布意义下，
 \begin{align}
 \lim_{\varepsilon\to0^+}
@@ -24376,7 +24376,7 @@ s\lim_{\varepsilon\to0^+}
 g_k^+-g_k^-\in\ker(\nabla^2+k^2).
 \end{equation}
 因此，引入 $\pm\ii\varepsilon$ 并没有改变极限下所求解的微分方程，而是通过选取不同的齐次解成分，确定了两个不同的格林函数。后面将看到，这两种选择分别对应出射球面波和入射球面波的边界条件。
-\end{spectralbox}
+\end{conclusionbox}
 
 
 \medskip
@@ -24773,7 +24773,7 @@ g_{k,\varepsilon}^-(\vec r)
 
 综合上述结果，得到 Schrödinger 方程的两种格林函数。
 
-\begin{spectralbox}{Schrödinger 方程的格林函数}
+\begin{conclusionbox}{Schrödinger 方程的格林函数}
 对于全空间中的格林函数方程
 \begin{equation}
 \frac{\hbar^2}{2m}
@@ -24801,7 +24801,7 @@ g_k^\pm(\vec r-\vec r')
     \item $G_k^+(\vec r,\vec r')$ 为出射格林函数；
     \item $G_k^-(\vec r,\vec r')$ 为入射格林函数。
 \end{itemize}
-\end{spectralbox}
+\end{conclusionbox}
 
 
 \medskip
@@ -24892,7 +24892,7 @@ U(\vec r')\psi(\vec r')\dd^3r',
 \end{align}
 同时，根据散射波在无穷远处向外传播的边界条件，选取出射格林函数 $G_k^+(\vec r,\vec r')$，从而得到
 
-\begin{spectralbox}{散射问题的 Lippmann--Schwinger 方程}
+\begin{conclusionbox}{散射问题的 Lippmann--Schwinger 方程}
 \begin{equation}
 \boxed{
 \psi_k(\vec r)
@@ -24906,7 +24906,7 @@ U(\vec r')\psi_k(\vec r')
 }
 \label{eq:lippmann-schwinger-scattering}
 \end{equation}
-\end{spectralbox}
+\end{conclusionbox}
 
 定义积分算符 $\hat K$：
 \begin{equation}
@@ -25049,7 +25049,7 @@ U(\vec r')u(\vec r')\dd^3r'.
 &\xrightarrow{n\to\infty}0.
 \end{align}
 
-\begin{spectralbox}{散射波函数的 Picard 展开}
+\begin{conclusionbox}{散射波函数的 Picard 展开}
 若 $\|\hat K\|_\infty<1$，则 Lippmann--Schwinger 积分方程在 $L^\infty(\R^3,\mathbb C)$ 中存在唯一解，且可以表示为收敛的 Neumann 级数：
 \begin{align}
 \psi_k
@@ -25062,7 +25062,7 @@ U(\vec r')u(\vec r')\dd^3r'.
 &=(\hat I-\hat K)^{-1}\varphi.
 \label{eq:scattering-neumann-series}
 \end{align}
-\end{spectralbox}
+\end{conclusionbox}
 
 \medskip
 \noindent\textbf{积分算符的范数估计}
@@ -25223,7 +25223,7 @@ U(\vec r')\psi_k(\vec r')\dd^3r',
 \end{align}
 其中 $\vec k'=k\hat r$ 为出射波矢，$\vec k_0$ 为入射波矢。对于弹性散射，有 $\|\vec k'\|=\|\vec k_0\|=k$。
 
-\begin{spectralbox}{散射振幅的精确积分表达式}
+\begin{conclusionbox}{散射振幅的精确积分表达式}
 \begin{equation}
 f(\vec k',\vec k_0)
 =-\frac{m}{2\pi\hbar^2}
@@ -25232,7 +25232,7 @@ f(\vec k',\vec k_0)
 U(\vec r')\psi_k(\vec r')\dd^3r'.
 \label{eq:scattering-amplitude-exact}
 \end{equation}
-\end{spectralbox}
+\end{conclusionbox}
 
 \medskip
 \noindent\textbf{第一 Born 近似}
@@ -25264,7 +25264,7 @@ U(\vec r')\dd^3r'.
 U(\vec r)\dd^3r.
 \end{equation}
 
-\begin{spectralbox}{第一 Born 近似}
+\begin{conclusionbox}{第一 Born 近似}
 在第一 Born 近似下，散射振幅为
 \begin{equation}
 f^{[1]}(\vec k',\vec k_0)
@@ -25281,7 +25281,7 @@ f^{[1]}(\vec k',\vec k_0)
 |\hat U(\vec k'-\vec k_0)|^2.
 \label{eq:first-born-cross-section}
 \end{align}
-\end{spectralbox}
+\end{conclusionbox}
 
 第一 Born 近似表明，散射振幅直接由势函数在波矢转移 $\vec q$ 处的 Fourier 分量决定。
 
@@ -25337,7 +25337,7 @@ U(\vec r'')
 \end{align}
 其中第一项即为第一 Born 近似的散射振幅，第二项为二阶修正。
 
-\begin{spectralbox}{第二 Born 近似}
+\begin{conclusionbox}{第二 Born 近似}
 第二 Born 近似的散射振幅为
 \begin{equation}
 f(\vec k',\vec k_0)
@@ -25361,7 +25361,7 @@ U(\vec r_2)
 \mathrm e^{\ii\vec k_0\cdot\vec r_2}.
 \label{eq:second-born-correction}
 \end{align}
-\end{spectralbox}
+\end{conclusionbox}
 
 从上述展开可以看出，第一 Born 近似正比于势函数 $U$，第二 Born 修正项正比于势函数的二次乘积。其物理图像分别对应入射波与势场发生一次相互作用，以及在两次相互作用之间通过自由格林函数传播的过程。
 
@@ -25449,7 +25449,7 @@ q
 \label{eq:born-momentum-transfer}
 \end{align}
 
-\begin{spectralbox}{球对称势的第一 Born 近似}
+\begin{conclusionbox}{球对称势的第一 Born 近似}
 对于球对称势 $U(r)$，第一 Born 近似的散射振幅仅依赖于散射角 $\theta$，其表达式为
 \begin{equation}
 f^{[1]}(\theta)
@@ -25470,7 +25470,7 @@ q=2k\sin\frac{\theta}{2}.
 \label{eq:first-born-central-cross-section}
 \end{equation}
 其中 $q=0$ 时的表达式通过 $q\to0$ 的极限理解。
-\end{spectralbox}
+\end{conclusionbox}
 
 \subsubsection{例：Yukawa 势的散射截面}
 
@@ -26150,11 +26150,11 @@ ${}_0\langle n\rvert H_0=E_{n0}{}_0\langle n\rvert$，得到
 0&=E_{n1}-{}_0\langle n\rvert H_1\lvert n\rangle_0.
 \end{align}
 因此
-\begin{spectralbox}{一阶能量修正}
+\begin{conclusionbox}{一阶能量修正}
 \begin{equation}
 E_{n1}={}_0\langle n\rvert H_1\lvert n\rangle_0.
 \end{equation}
-\end{spectralbox}
+\end{conclusionbox}
 
 **2. 一阶波函数修正**
 
@@ -26227,7 +26227,7 @@ C_{nm}=
 这里需要注意：普通的归一化条件在一阶只能确定 $C_{nn}$ 的实部为零，剩余的虚部还对应整体相位自由度；中间归一化则将这一自由度也固定下来。
 
 于是得到一阶波函数修正：
-\begin{spectralbox}{一阶波函数修正}
+\begin{conclusionbox}{一阶波函数修正}
 \begin{equation}
 \lvert n\rangle_1
 =
@@ -26236,7 +26236,7 @@ C_{nm}=
 {E_{n0}-E_{m0}}
 \lvert m\rangle_0.
 \end{equation}
-\end{spectralbox}
+\end{conclusionbox}
 
 **3. 二阶能量修正**
 
@@ -26282,7 +26282,7 @@ E_{n2}
 其中最后一步利用了 $H_1$ 的自伴性。
 
 因此
-\begin{spectralbox}{二阶能量修正}
+\begin{conclusionbox}{二阶能量修正}
 \begin{equation}
 E_{n2}
 ={}_0\langle n\rvert H_2\lvert n\rangle_0
@@ -26291,7 +26291,7 @@ E_{n2}
 \left|{}_0\langle m\rvert H_1\lvert n\rangle_0\right|^2
 }{E_{n0}-E_{m0}}.
 \end{equation}
-\end{spectralbox}
+\end{conclusionbox}
 
 对于最初的线性微扰 $H=H_0+\lambda W$，有 $H_1=W$、$H_2=0$，于是
 \begin{equation}
@@ -26379,7 +26379,7 @@ E\in\sigma_{\mathrm c}(H_0),\quad \alpha\in\mathcal A.
 \end{align}
 
 由谱定理，离散谱与连续谱共同构成完备的谱分解：
-\begin{spectralbox}{一般谱下的完备性关系}
+\begin{conclusionbox}{一般谱下的完备性关系}
 \begin{equation}
 I=
 \sum_{n\in\mathbb N}
@@ -26390,7 +26390,7 @@ I=
 \lvert E,\alpha\rangle_0
 \,{}_0\langle E,\alpha\rvert\,\dd E.
 \end{equation}
-\end{spectralbox}
+\end{conclusionbox}
 
 将单位算符作用于 $H_1\lvert n\rangle_0$，得到
 \begin{align}
@@ -26451,7 +26451,7 @@ C_n(E,\alpha)
 \end{align}
 
 因此，一般谱情况下的一阶波函数修正为
-\begin{spectralbox}{一般谱下的一阶波函数修正}
+\begin{conclusionbox}{一般谱下的一阶波函数修正}
 \begin{align}
 \lvert n\rangle_1
 &=
@@ -26466,7 +26466,7 @@ C_n(E,\alpha)
 {E_{n0}-E}
 \lvert E,\alpha\rangle_0\,\dd E.
 \end{align}
-\end{spectralbox}
+\end{conclusionbox}
 
 相应地，能量的一阶修正仍然为
 \begin{equation}
@@ -26622,13 +26622,13 @@ h_1\lvert n\rangle_0+O(\lambda^2),
 \end{align}
 
 因此，一阶能量修正为
-\begin{spectralbox}{非线性振子的一阶能量修正}
+\begin{conclusionbox}{非线性振子的一阶能量修正}
 \begin{equation}
 E_n=n+\frac12
 +\frac{3\lambda}{4}(2n^2+2n+1)
 +O(\lambda^2).
 \end{equation}
-\end{spectralbox}
+\end{conclusionbox}
 
 进一步考察相邻能级之间的间隔：
 \begin{align}
@@ -26832,14 +26832,14 @@ c_d
 \end{pmatrix},
 \end{equation}
 则上述方程可以写成矩阵本征值问题：
-\begin{spectralbox}{简并微扰的一阶矩阵方程}
+\begin{conclusionbox}{简并微扰的一阶矩阵方程}
 \begin{equation}
 \boxed{
 A\boldsymbol c=E_{n1}\boldsymbol c.
 }
 \end{equation}
 因此，简并能级的一阶能量修正 $E_{n1}$ 由矩阵 $A$ 的本征值确定，相应的本征向量 $\boldsymbol c$ 则给出正确的零阶态在简并特征空间中的线性组合。
-\end{spectralbox}
+\end{conclusionbox}
 
 进一步定义投影算符
 \begin{equation}
@@ -27335,7 +27335,7 @@ B_a=
 
 因此，二阶能量修正 $b$ 由矩阵 $B_a$ 的本征值确定，而对应的本征向量 $\boldsymbol x$ 进一步确定零阶态的线性组合。
 
-\begin{spectralbox}{简并微扰的二阶一般理论}
+\begin{conclusionbox}{简并微扰的二阶一般理论}
 对于 $E_n$ 对应的 $m_n$ 重简并特征空间，零阶波函数可以展开为
 \begin{equation}
 \lvert u\rangle=\sum_{j=1}^{m_n}c_j\lvert n,j\rangle,
@@ -27359,7 +27359,7 @@ B_a=U_a^\dagger B U_a,
 因此，零阶波函数的允许选择范围进一步缩小为 $U_a\ker(B_a-bI)$ 对应的线性组合。若二阶修正仍然存在简并，则继续向更高阶推进，直至确定相应的零阶波函数，或者无法进一步解除简并。
 
 由此，简并微扰的高阶处理可以逐阶转化为有限维自伴矩阵的本征值问题，同时通过相应特征子空间的逐阶缩小，筛选零阶波函数的允许线性组合。
-\end{spectralbox}
+\end{conclusionbox}
 
 \subsubsection{波函数的不确定性}
 
@@ -28500,7 +28500,7 @@ H
 (\boldsymbol p-q\boldsymbol A)^2+q\phi.
 \end{align}
 
-\begin{spectralbox}{经典电磁场中带电粒子的 Hamilton 量}
+\begin{conclusionbox}{经典电磁场中带电粒子的 Hamilton 量}
 质量为 $m$、电荷为 $q$ 的非相对论带电粒子，在外部电磁场中的 Hamilton 量为
 \begin{equation}
 H(\boldsymbol r,\boldsymbol p,t)
@@ -28520,7 +28520,7 @@ H_0&\longrightarrow H_0(\boldsymbol p-q\boldsymbol A)
 +q\phi.
 \end{align}
 这种引入电磁相互作用的方式称为最小耦合。
-\end{spectralbox}
+\end{conclusionbox}
 
 \medskip
 \noindent\textbf{经典力学中的规范变换}
@@ -28911,7 +28911,7 @@ U_\chi^\dagger
 +q\phi'.
 \end{align}
 
-\begin{spectralbox}{电磁场中量子 Hamilton 算符的规范协变性}
+\begin{conclusionbox}{电磁场中量子 Hamilton 算符的规范协变性}
 对于电磁场中带电粒子的 Hamilton 算符
 \begin{equation}
 \hat H=\frac{1}{2m}
@@ -28945,7 +28945,7 @@ U_\chi^\dagger
 \ii\hbar\frac{\partial\psi'}{\partial t}
 =\hat H'\psi'.
 \end{equation}
-\end{spectralbox}
+\end{conclusionbox}
 
 \subsection{电磁场中带电粒子的微扰展开}
 
@@ -28983,7 +28983,7 @@ H(\lambda)
 &=H_0+\lambda H_1+\lambda^2H_2.
 \end{align}
 
-\begin{spectralbox}{电磁场中的各阶微扰 Hamilton 算符}
+\begin{conclusionbox}{电磁场中的各阶微扰 Hamilton 算符}
 对于外部电磁势随微扰参数 $\lambda$ 线性变化的情形，Hamilton 算符可以分解为
 \begin{align}
 H_0&=\frac{\boldsymbol p^2}{2m}+V(\boldsymbol r),
@@ -28996,7 +28996,7 @@ H_2&=\frac{q^2}{2m}\boldsymbol A_1^2.
 \label{eq:em-perturbation-hamiltonians}
 \end{align}
 其中 $H_1$ 包含电磁势的一次项，$H_2$ 包含矢量势的二次项。
-\end{spectralbox}
+\end{conclusionbox}
 
 需要注意，Hamilton 算符中最高只含 $\lambda^2$ 项，并不意味着能量和波函数的微扰展开也只包含二阶项。能量和波函数的各阶修正仍需通过本征方程逐阶确定。
 
@@ -29125,7 +29125,7 @@ H_2
 \right].
 \end{align}
 
-\begin{spectralbox}{均匀静电磁场中的微扰 Hamilton 算符}
+\begin{conclusionbox}{均匀静电磁场中的微扰 Hamilton 算符}
 对于处于均匀静电场和静磁场中的非相对论带电粒子，在对称规范下有
 \begin{align}
 H(\lambda)
@@ -29145,7 +29145,7 @@ H_1&=-q\boldsymbol E_0\cdot\boldsymbol r
 H_2&=\frac{q^2}{8m}
 (\boldsymbol B_0\times\boldsymbol r)^2.
 \end{align}
-\end{spectralbox}
+\end{conclusionbox}
 
 从经典电磁学出发，可以定义电偶极矩和轨道磁矩分别为
 \begin{equation}
@@ -31377,7 +31377,7 @@ H(t)=H_0+V(t),
 \begin{equation}
 H_0\lvert n\rangle=E_n\lvert n\rangle.
 \end{equation}
-对于含时 Schr\"odinger 方程
+由于 $H_0$ 是自伴算子，根据谱定理，其离散本征态与连续谱广义本征态共同构成完备的谱系，因此可以利用这些本征态对 Hilbert 空间中的任意态矢量进行展开。对于含时 Schr\"odinger 方程
 \begin{equation}
 i\hbar\frac{\partial}{\partial t}
 \lvert\psi(t)\rangle
@@ -31497,6 +31497,1968 @@ i\hbar C_m'(t)
 
 该方程将原来的含时 Schr\"odinger 方程转化为一组耦合的微分方程。各定态之间通过微扰矩阵元 $V_{mn}(t)$ 相互耦合，展开系数 $C_m(t)$ 的时间演化由这些耦合关系共同决定。
 
+\subsection{相互作用绘景下的积分方程}
+
+前面通过将含时波函数在 $H_0$ 的定态本征基下展开，并对比薛定谔方程两边的系数，得到了含时展开系数之间的耦合方程。下面介绍另一种处理方法，即相互作用绘景（Interaction Picture）。其基本思想是引入未扰动 Hamilton 算符 $H_0$ 所对应的时间演化算子，将波函数中由 $H_0$ 引起的自由演化消去，使得新的波函数只体现微扰作用引起的变化。
+
+考虑含时 Hamilton 算符
+\begin{equation}
+H(t)=H_0+V(t),
+\end{equation}
+其中 $H_0$ 不显含时间，且满足
+\begin{equation}
+H_0\lvert n\rangle=E_n\lvert n\rangle.
+\end{equation}
+
+首先定义未扰动系统的时间演化算子
+\begin{equation}
+U_0(t)=\mathrm e^{-\frac{i}{\hbar}H_0t},
+\qquad
+U_0^\dagger(t)=\mathrm e^{\frac{i}{\hbar}H_0t}.
+\end{equation}
+
+利用该算子定义相互作用绘景下的波函数
+\begin{equation}
+\lvert\psi_I(t)\rangle
+=U_0^\dagger(t)\lvert\psi(t)\rangle,
+\qquad
+\lvert\psi(t)\rangle=U_0(t)\lvert\psi_I(t)\rangle.
+\end{equation}
+这里 $\lvert\psi(t)\rangle$ 为薛定谔绘景下的波函数。上述变换将未扰动系统的自由演化从波函数中消去。当 $V(t)=0$ 时，$\lvert\psi_I(t)\rangle$ 不再随时间变化。由于 $U_0(t)$ 是幺正算子，因此变换前后的内积保持不变。相应地，左右矢量满足
+\[
+\begin{aligned}
+\langle\phi_I(t)|\psi_I(t)\rangle
+&=\langle\phi(t)|U_0(t)U_0^\dagger(t)|\psi(t)\rangle\\
+&=\langle\phi(t)|\psi(t)\rangle.
+\end{aligned}
+\]
+为了保证物理矩阵元在两种绘景下保持一致，有
+\begin{align}
+\langle\phi(t)|V(t)|\psi(t)\rangle
+&=\langle\phi_I(t)|
+U_0^\dagger(t)V(t)U_0(t)
+|\psi_I(t)\rangle
+\nonumber\\
+&=\langle\phi_I(t)|V_I(t)|\psi_I(t)\rangle.
+\end{align}
+因此，相互作用绘景下的扰动算符为
+\begin{align}
+V_I(t)
+&=U_0^\dagger(t)V(t)U_0(t)
+\nonumber\\
+&=\mathrm e^{\frac{i}{\hbar}H_0t}
+V(t)
+\mathrm e^{-\frac{i}{\hbar}H_0t}.
+\end{align}
+
+将波函数的变换关系代入含时薛定谔方程
+\begin{equation}
+i\hbar\frac{\partial}{\partial t}\lvert\psi(t)\rangle
+=(H_0+V(t))\lvert\psi(t)\rangle,
+\end{equation}
+得到
+\begin{align}
+i\hbar\frac{\partial}{\partial t}
+\left(U_0(t)\lvert\psi_I(t)\rangle\right)
+&=(H_0+V(t))U_0(t)\lvert\psi_I(t)\rangle
+\nonumber\\
+i\hbar\frac{\partial U_0}{\partial t}\lvert\psi_I\rangle
++i\hbar U_0\frac{\partial\lvert\psi_I\rangle}{\partial t}
+&=H_0U_0\lvert\psi_I\rangle
++V(t)U_0\lvert\psi_I\rangle.
+\end{align}
+
+由于
+\begin{equation}
+i\hbar\frac{\partial U_0}{\partial t}=H_0U_0,
+\end{equation}
+两边消去由 $H_0$ 产生的自由演化项，并左乘 $U_0^\dagger$，得到
+\begin{equation}
+\boxed{
+i\hbar\frac{\partial}{\partial t}
+\lvert\psi_I(t)\rangle
+=V_I(t)\lvert\psi_I(t)\rangle.
+}
+\end{equation}
+
+因此，在相互作用绘景下，波函数的时间演化完全由变换后的扰动算符 $V_I(t)$ 决定。
+
+对上述方程进行时间积分，得到
+\begin{equation}
+\boxed{
+\lvert\psi_I(t)\rangle
+=\lvert\psi_I(t_0)\rangle
+-\frac{i}{\hbar}
+\int_{t_0}^{t}
+V_I(t_1)\lvert\psi_I(t_1)\rangle
+\,\dd t_1.
+}
+\label{eq:interaction-picture-integral}
+\end{equation}
+
+式 \eqref{eq:interaction-picture-integral} 是相互作用绘景下的积分方程。由于积分中的波函数仍然是未知的含时波函数，因此需要通过迭代求解。在微扰较小时，首先考虑一阶近似，即将积分中的波函数替换为零阶解。
+
+取初始时刻 $t_0=0$，并假设系统初态为
+$\lvert i\rangle$，则
+\begin{equation}
+\lvert\psi_I(0)\rangle=\lvert i\rangle.
+\end{equation}
+零阶近似下，忽略扰动作用，有
+\begin{equation}
+\lvert\psi_I^{(0)}(t)\rangle=\lvert i\rangle.
+\end{equation}
+在相互作用绘景下，我们已经把自由演化剥离出去。零阶近似意味着暂时不考虑扰动，因此系统在这个绘景下保持初态不变。将其代入积分方程，得到一阶近似波函数
+\begin{equation}
+\boxed{
+\lvert\psi_I^{(1)}(t)\rangle
+=\lvert i\rangle
+-\frac{i}{\hbar}
+\int_0^t V_I(t_1)\lvert i\rangle\,\dd t_1.
+}
+\end{equation}
+
+\medskip
+\noindent\textbf{初末态之间的转移振幅}
+
+现在考虑系统从未扰动 Hamilton 算符 \(H_0\)的某个初态 $\lvert i\rangle$ 演化到末态 $\lvert f\rangle$ 的过程。假设初末态正交，即
+\begin{equation}
+\langle f\vert i\rangle=0.
+\end{equation}
+
+定义初末态之间的转移振幅为
+\begin{align}
+c_{fi}(t)
+&=\langle f\vert\psi_I^{(1)}(t)\rangle
+\nonumber\\
+&=\langle f\vert i\rangle
+-\frac{i}{\hbar}
+\int_0^t
+\langle f\vert V_I(t_1)\vert i\rangle
+\,\dd t_1
+\nonumber\\
+&=-\frac{i}{\hbar}
+\int_0^t
+\langle f\vert V_I(t_1)\vert i\rangle
+\,\dd t_1.
+\end{align}
+
+进一步利用扰动算符在相互作用绘景下的表达式
+\begin{equation}
+V_I(t)=
+\mathrm e^{\frac{i}{\hbar}H_0t}
+V(t)
+\mathrm e^{-\frac{i}{\hbar}H_0t},
+\end{equation}
+以及 $H_0$ 的本征态关系
+\begin{equation}
+H_0\lvert i\rangle=E_i\lvert i\rangle,
+\qquad
+H_0\lvert f\rangle=E_f\lvert f\rangle,
+\end{equation}
+可以得到
+\begin{align}
+\langle f\vert V_I(t_1)\vert i\rangle
+&=
+\langle f\vert
+\mathrm e^{\frac{i}{\hbar}H_0t_1}
+V(t_1)
+\mathrm e^{-\frac{i}{\hbar}H_0t_1}
+\vert i\rangle
+\nonumber\\
+&=
+\mathrm e^{\frac{i}{\hbar}E_ft_1}
+\mathrm e^{-\frac{i}{\hbar}E_it_1}
+\langle f\vert V(t_1)\vert i\rangle
+\nonumber\\
+&=
+\mathrm e^{\frac{i}{\hbar}(E_f-E_i)t_1}
+\langle f\vert V(t_1)\vert i\rangle.
+\end{align}
+
+定义初末态之间的频率差
+\begin{equation}
+\omega_{fi}=\frac{E_f-E_i}{\hbar},
+\end{equation}
+并记
+\begin{equation}
+V_{fi}(t)=\langle f\vert V(t)\vert i\rangle,
+\end{equation}
+则转移振幅可以写为
+\begin{equation}
+\boxed{
+c_{fi}(t)
+=-\frac{i}{\hbar}
+\int_0^t
+V_{fi}(t_1)
+\mathrm e^{i\omega_{fi}t_1}
+\,\dd t_1.
+}
+\label{eq:transition-amplitude}
+\end{equation}
+
+\medskip
+\noindent\textbf{转移概率}
+
+在实验中，对系统进行末态测量时，测得系统处于 $\lvert f\rangle$ 的概率为
+\begin{equation}
+P_{i\rightarrow f}(t)
+=\left|\langle f\vert\psi(t)\rangle\right|^2.
+\end{equation}
+
+由于薛定谔绘景与相互作用绘景之间满足
+$\lvert\psi(t)\rangle=U_0(t)\lvert\psi_I(t)\rangle$，且 $\lvert f\rangle$ 是 $H_0$ 的本征态，因此
+\begin{align}
+\langle f\vert\psi(t)\rangle
+&=\langle f\vert U_0(t)\vert\psi_I(t)\rangle
+\nonumber\\
+&=\mathrm e^{-\frac{i}{\hbar}E_ft}
+\langle f\vert\psi_I(t)\rangle.
+\end{align}
+由于前面的指数因子仅改变振幅的相位，不影响其模平方，故
+\begin{equation}
+P_{i\rightarrow f}(t)=|c_{fi}(t)|^2.
+\end{equation}
+
+将式 \eqref{eq:transition-amplitude} 代入，得到一阶微扰振幅所对应的最低非零阶转移概率
+\begin{equation}
+\boxed{
+P_{i\rightarrow f}(t)
+=\frac{1}{\hbar^2}
+\left|
+\int_0^t
+V_{fi}(t_1)
+\mathrm e^{i\omega_{fi}t_1}
+\,\dd t_1
+\right|^2.
+}
+\label{eq:transition-probability}
+\end{equation}
+
+至此，利用相互作用绘景下的积分方程，将含时微扰问题转化为对扰动算符矩阵元的时间积分，并由此得到初末态之间的转移振幅及其对应的实验测量概率。
+
+\subsection{离散谱下含时微扰}
+
+\medskip
+\noindent\textbf{离散态下的两种演化表示}
+
+考虑含时微扰 Hamilton 算符
+\begin{equation}
+H(t)=H_0+V(t),
+\end{equation}
+其中 $H_0$ 的本征态满足
+\begin{equation}
+H_0\lvert n\rangle=E_n\lvert n\rangle.
+\end{equation}
+
+首先在薛定谔绘景下，将含时波函数在 $H_0$ 的完备正交本征基中展开：
+\begin{equation}
+\lvert\psi(t)\rangle
+=\sum_n C_n(t)\mathrm e^{-iE_nt/\hbar}\lvert n\rangle.
+\end{equation}
+
+代入含时 Schr\"odinger 方程
+$i\hbar\partial_t\lvert\psi(t)\rangle
+=H(t)\lvert\psi(t)\rangle$，得到
+\begin{align}
+i\hbar\frac{\partial}{\partial t}
+\sum_n C_n(t)\mathrm e^{-iE_nt/\hbar}
+\lvert n\rangle
+&=
+\sum_n E_n C_n(t)\mathrm e^{-iE_nt/\hbar}
+\lvert n\rangle
+\nonumber\\
+&\quad+
+\sum_n C_n(t)\mathrm e^{-iE_nt/\hbar}
+V(t)\lvert n\rangle.
+\end{align}
+
+在等式两边左乘 $\langle m\rvert$，利用本征态的正交关系，得到
+\begin{align}
+i\hbar\dot C_m(t)
+&=\sum_n
+\langle m\rvert V(t)\lvert n\rangle
+\mathrm e^{i(E_m-E_n)t/\hbar}C_n(t).
+\end{align}
+
+记
+\begin{equation}
+V_{mn}(t)=\langle m\rvert V(t)\lvert n\rangle,
+\qquad
+\omega_{mn}=\frac{E_m-E_n}{\hbar},
+\end{equation}
+则系数满足方程组:
+\begin{equation}
+\boxed{
+i\hbar\dot C_m(t)
+=\sum_n V_{mn}(t)\mathrm e^{i\omega_{mn}t}C_n(t).
+}
+\label{eq:tdpt-sch-coefficient}
+\end{equation}
+
+另一方面，在相互作用绘景下，定义
+\begin{equation}
+\lvert\psi_I(t)\rangle
+=U_0^\dagger(t)\lvert\psi(t)\rangle,
+\qquad
+U_0(t)=\mathrm e^{-iH_0t/\hbar}.
+\end{equation}
+
+于是
+\begin{equation}
+\lvert\psi_I(t)\rangle
+=\sum_n C_n(t)\lvert n\rangle,
+\end{equation}
+其演化方程为
+\begin{equation}
+i\hbar\frac{\partial}{\partial t}
+\lvert\psi_I(t)\rangle
+=V_I(t)\lvert\psi_I(t)\rangle,
+\end{equation}
+将$\psi_I$表达式代入相互作用绘景的演化方程，并在两边左乘$\langle m\rvert$，得到
+\begin{align}
+i\hbar\dot C_m(t)
+&=\sum_n C_n(t)
+\langle m\rvert V_I(t)\lvert n\rangle
+\nonumber\\
+&=\sum_n C_n(t)
+\langle m\rvert
+\mathrm e^{iH_0t/\hbar}
+V(t)
+\mathrm e^{-iH_0t/\hbar}
+\lvert n\rangle
+\nonumber\\
+&=\sum_n C_n(t)
+\mathrm e^{iE_mt/\hbar}
+\mathrm e^{-iE_nt/\hbar}
+\langle m\rvert V(t)\lvert n\rangle
+\nonumber\\
+&=\sum_n V_{mn}(t)
+\mathrm e^{i(E_m-E_n)t/\hbar}C_n(t)
+\nonumber\\
+&=\sum_n V_{mn}(t)
+\mathrm e^{i\omega_{mn}t}C_n(t).
+\end{align}
+可知相互作用绘景下的系数方程与\eqref{eq:tdpt-sch-coefficient} 完全一致。
+
+\medskip
+\noindent\textbf{一阶跃迁振幅}
+
+假设系统初态为 $\lvert i\rangle$，则初始条件为
+\begin{equation}
+C_n(0)=\delta_{ni}.
+\end{equation}
+
+在零级Picard近似下，
+\begin{equation}
+C_n^{[0]}(t)=\delta_{ni}.
+\end{equation}
+
+将零级结果代入系数微分方程，并对时间积分，得到末态
+$\lvert f\rangle$ 对应的一阶修正：
+\begin{align}
+i\hbar\dot C_f^{[1]}(t)
+&=V_{fi}(t)\mathrm e^{i\omega_{fi}t}C_i^{[0]}(t)=V_{fi}(t)\mathrm e^{i\omega_{fi}t},
+\\
+C_f^{[1]}(t)
+&=-\frac{i}{\hbar}
+\int_0^t V_{fi}(t_1)
+\mathrm e^{i\omega_{fi}t_1}\,\dd t_1.
+\end{align}
+
+当 $f\neq i$ 时，一级近似下的跃迁振幅为
+\begin{equation}
+\boxed{
+c_{fi}^{[1]}(t)
+=\langle f\vert\psi_I(t)\rangle=-\frac{i}{\hbar}
+\int_0^t V_{fi}(t_1)
+\mathrm e^{i\omega_{fi}t_1}\,\dd t_1.
+}
+\end{equation}
+
+相应的一阶跃迁概率为
+\begin{equation}
+\boxed{
+P_{f\leftarrow i}(t)
+\simeq
+\frac{1}{\hbar^2}
+\left|
+\int_0^t V_{fi}(t_1)
+\mathrm e^{i\omega_{fi}t_1}\,\dd t_1
+\right|^2.
+}
+\end{equation}
+
+\begin{conclusionbox}[跃迁振幅与波函数展开系数的关系]
+
+对于初态 $\lvert i\rangle$，相互作用绘景下的跃迁振幅定义为
+\begin{equation}
+c_{fi}(t)=\langle f\vert\psi_I(t)\rangle.
+\end{equation}
+
+由于
+\begin{equation}
+\lvert\psi(t)\rangle
+=\sum_n C_n(t)\mathrm e^{-iE_nt/\hbar}\lvert n\rangle,
+\qquad
+\lvert\psi_I(t)\rangle
+=\sum_n C_n(t)\lvert n\rangle,
+\end{equation}
+因此
+\begin{align}
+\langle f\vert\psi(t)\rangle
+&=\mathrm e^{-iE_ft/\hbar}C_f(t),
+\\
+\langle f\vert\psi_I(t)\rangle
+&=C_f(t).
+\end{align}
+
+所以，波函数展开中的系数 $C_f(t)$，恰好就是相互作用绘景下的跃迁振幅；而薛定谔绘景下实际的末态内积与它只相差一个自由演化相位 $\mathrm e^{-iE_ft/\hbar}$。
+
+由于相位不影响模平方，故两种绘景给出的跃迁概率完全相同：
+\begin{equation}
+\boxed{
+P_{f\leftarrow i}(t)
+=
+|\langle f\vert\psi(t)\rangle|^2
+=
+|C_f(t)|^2
+=
+|c_{fi}(t)|^2.
+}
+\end{equation}
+\end{conclusionbox}
+
+\medskip
+\noindent\textbf{例一：恒定微扰}
+
+考虑在时间区间 $0\leq t\leq T$ 内施加恒定微扰
+\begin{equation}
+V(t)=W.
+\end{equation}
+
+记
+\begin{equation}
+W_{fi}=\langle f\rvert W\lvert i\rangle.
+\end{equation}
+
+代入跃迁振幅表达式：
+\begin{align}
+c_{fi}^{[1]}(T)
+&=-\frac{i}{\hbar}W_{fi}
+\int_0^T\mathrm e^{i\omega_{fi}t_1}\,\dd t_1
+\nonumber\\
+&=-\frac{i}{\hbar}W_{fi}
+\frac{\mathrm e^{i\omega_{fi}T}-1}{i\omega_{fi}}
+\nonumber\\
+&=-\frac{iT}{\hbar}W_{fi}
+\mathrm e^{i\omega_{fi}T/2}
+\frac{
+\mathrm e^{i\omega_{fi}T/2}
+-\mathrm e^{-i\omega_{fi}T/2}
+}{
+i\omega_{fi}T
+}.
+\end{align}
+
+引入 sinc 函数
+\begin{equation}
+\operatorname{sinc}(x)=\frac{\sin x}{x},
+\qquad
+\operatorname{sinc}(0)=1,
+\end{equation}
+则
+\begin{equation}
+\int_0^T\mathrm e^{i\omega_{fi}t_1}\,\dd t_1
+=
+T\mathrm e^{i\omega_{fi}T/2}
+\operatorname{sinc}\left(\frac{\omega_{fi}T}{2}\right).
+\end{equation}
+
+因此跃迁振幅为
+\begin{equation}
+\boxed{
+c_{fi}^{[1]}(T)
+=-\frac{iT}{\hbar}W_{fi}
+\mathrm e^{i\omega_{fi}T/2}
+\operatorname{sinc}\left(\frac{\omega_{fi}T}{2}\right).
+}
+\end{equation}
+
+取模平方，得到跃迁概率
+\begin{align}
+P_{f\leftarrow i}(T)
+&\simeq
+\frac{T^2}{\hbar^2}|W_{fi}|^2
+\left|
+\mathrm e^{i\omega_{fi}T/2}
+\right|^2
+\operatorname{sinc}^2\left(\frac{\omega_{fi}T}{2}\right)
+\nonumber\\
+&=
+\boxed{
+\frac{T^2}{\hbar^2}|W_{fi}|^2
+\operatorname{sinc}^2\left(\frac{\omega_{fi}T}{2}\right).
+}
+\end{align}
+
+这里的一级近似要求微扰引起的跃迁振幅足够小，例如
+\begin{equation}
+\frac{|W_{fi}|T}{\hbar}\ll 1.
+\end{equation}
+当这一无量纲参数不再足够小时，一级近似失效。
+
+\medskip
+\noindent\textbf{例二：周期微扰}
+
+考虑周期性外场产生的微扰
+\begin{equation}
+V(t)=F\mathrm e^{-i\omega t}
++F^\dagger\mathrm e^{i\omega t},
+\end{equation}
+其中 $F$ 为与时间无关的算子。代入跃迁振幅公式：
+\begin{align}
+c_{fi}^{[1]}(T)
+&=-\frac{i}{\hbar}
+\int_0^T
+\langle f\rvert
+\left(
+F\mathrm e^{-i\omega t_1}
++F^\dagger\mathrm e^{i\omega t_1}
+\right)
+\lvert i\rangle
+\mathrm e^{i\omega_{fi}t_1}\,\dd t_1
+\nonumber\\
+&=-\frac{i}{\hbar}
+\left[
+F_{fi}\int_0^T
+\mathrm e^{i(\omega_{fi}-\omega)t_1}\,\dd t_1
++
+(F^\dagger)_{fi}\int_0^T
+\mathrm e^{i(\omega_{fi}+\omega)t_1}\,\dd t_1
+\right],
+\end{align}
+其中
+\begin{equation}
+F_{fi}=\langle f\rvert F\lvert i\rangle,
+\qquad
+(F^\dagger)_{fi}
+=\langle f\rvert F^\dagger\lvert i\rangle.
+\end{equation}
+
+分别计算两个时间积分：
+\begin{align}
+\int_0^T
+\mathrm e^{i(\omega_{fi}-\omega)t_1}\,\dd t_1
+&=
+T\mathrm e^{i(\omega_{fi}-\omega)T/2}
+\operatorname{sinc}\left(
+\frac{\omega_{fi}-\omega}{2}T
+\right),
+\\
+\int_0^T
+\mathrm e^{i(\omega_{fi}+\omega)t_1}\,\dd t_1
+&=
+T\mathrm e^{i(\omega_{fi}+\omega)T/2}
+\operatorname{sinc}\left(
+\frac{\omega_{fi}+\omega}{2}T
+\right).
+\end{align}
+
+于是得到周期微扰下的跃迁振幅：
+\begin{align}
+c_{fi}^{[1]}(T)
+&=-\frac{iT}{\hbar}
+\left[
+F_{fi}\mathrm e^{i(\omega_{fi}-\omega)T/2}
+\operatorname{sinc}\left(
+\frac{\omega_{fi}-\omega}{2}T
+\right)
+\right.
+\nonumber\\
+&\qquad\left.
++(F^\dagger)_{fi}
+\mathrm e^{i(\omega_{fi}+\omega)T/2}
+\operatorname{sinc}\left(
+\frac{\omega_{fi}+\omega}{2}T
+\right)
+\right].
+\label{eq:periodic-transition-amplitude}
+\end{align}
+
+利用 $|z_1+z_2|^2=|z_1|^2+|z_2|^2
++2\operatorname{Re}(z_1z_2^*)$，得到
+\begin{align}
+P_{f\leftarrow i}(T)
+&=\frac{T^2}{\hbar^2}
+\left|
+F_{fi}\mathrm e^{i(\omega_{fi}-\omega)T/2}
+\operatorname{sinc}\left(
+\frac{\omega_{fi}-\omega}{2}T
+\right)
+\right.
+\nonumber\\
+&\qquad\left.
++(F^\dagger)_{fi}\mathrm e^{i(\omega_{fi}+\omega)T/2}
+\operatorname{sinc}\left(
+\frac{\omega_{fi}+\omega}{2}T
+\right)
+\right|^2
+\nonumber\\
+&=\frac{T^2}{\hbar^2}
+\left\{
+|F_{fi}|^2
+\operatorname{sinc}^2\left(
+\frac{\omega_{fi}-\omega}{2}T
+\right)
+\nonumber\\
+&\qquad+
+|(F^\dagger)_{fi}|^2
+\operatorname{sinc}^2\left(
+\frac{\omega_{fi}+\omega}{2}T
+\right)
+\nonumber\\
+&\qquad+
+2\operatorname{Re}\left[
+F_{fi}(F^\dagger)_{fi}^*
+\mathrm e^{-i\omega T}
+\right]
+\operatorname{sinc}\left(
+\frac{\omega_{fi}-\omega}{2}T
+\right)
+\nonumber\\
+&\qquad\qquad\cdot
+\operatorname{sinc}\left(
+\frac{\omega_{fi}+\omega}{2}T
+\right)
+\right\}.
+\label{eq:periodic-transition-probability}
+\end{align}
+
+\medskip
+\noindent\textbf{周期微扰下的共振条件}
+
+由式 \eqref{eq:periodic-transition-probability} 可以看出，跃迁概率主要取决于两个 sinc 函数的大小。
+
+\textbf{（1）当 $\omega_{fi}=\omega$ 时。}
+
+此时
+\begin{equation}
+\operatorname{sinc}\left(
+\frac{\omega_{fi}-\omega}{2}T
+\right)=1.
+\end{equation}
+
+当 $\omega T$ 足够大时，另一项
+$\operatorname{sinc}(\omega T)$ 相对受到抑制，因此
+\begin{equation}
+\boxed{
+P_{f\leftarrow i}(T)
+\simeq
+\frac{T^2}{\hbar^2}|F_{fi}|^2.
+}
+\end{equation}
+
+此时
+\begin{equation}
+E_f-E_i=\hbar\omega,
+\end{equation}
+即系统从初态 $E_i$ 跃迁到能量更高的末态 $E_f$，从外场吸收能量。
+
+\textbf{（2）当 $\omega_{fi}=-\omega$ 时。}
+
+此时
+\begin{equation}
+\operatorname{sinc}\left(
+\frac{\omega_{fi}+\omega}{2}T
+\right)=1.
+\end{equation}
+
+同理，当 $\omega T$ 足够大时，第一项受到抑制，得到
+\begin{equation}
+\boxed{
+P_{f\leftarrow i}(T)
+\simeq
+\frac{T^2}{\hbar^2}|(F^\dagger)_{fi}|^2.
+}
+\end{equation}
+
+此时
+\begin{equation}
+E_f-E_i=-\hbar\omega,
+\end{equation}
+系统从较高能级跃迁到较低能级，向外场释放能量。
+
+因此，周期外场可以通过其频率 $\omega$ 诱导不同能级之间的跃迁。
+
+\textbf{（3）当 $\omega$ 不接近 $\pm\omega_{fi}$ 时。}
+
+此时两个频率分量均远离共振条件。利用
+\begin{equation}
+\operatorname{sinc}(x)=O\left(\frac{1}{x}\right),
+\qquad |x|\gg1,
+\end{equation}
+可知
+\begin{align}
+P_{f\leftarrow i}(T)
+&= \frac{T^2}{\hbar^2}
+\left[
+O\left(\frac{1}{T^2}\right)
++O\left(\frac{1}{T^2}\right)
++O\left(\frac{1}{T^2}\right)
+\right]
+\nonumber\\
+&=O(1).
+\end{align}
+
+进一步利用
+\begin{equation}
+\left|
+\int_0^T\mathrm e^{i\Delta t_1}\,\dd t_1
+\right|
+\leq \frac{2}{|\Delta|},
+\qquad \Delta\neq0,
+\end{equation}
+得到跃迁振幅的上界
+\begin{align}
+|c_{fi}^{(1)}(T)|^2
+\leq
+\frac{4}{\hbar^2}
+\left(
+\frac{|F_{fi}|}{|\omega_{fi}-\omega|}
++
+\frac{|(F^\dagger)_{fi}|}{|\omega_{fi}+\omega|}
+\right)^2.
+\end{align}
+
+因此，在非共振情况下，跃迁概率不会随作用时间呈现 $T^2$ 的增长。若外场较弱且与共振频率有足够大的失谐，跃迁概率将保持较小。
+
+\subsection{连续谱情形与 Fermi 黄金规则}
+
+前面讨论的含时微扰主要针对离散末态。现在考虑末态属于连续谱的情形。老师这里所使用的含时微扰，仍然是前面周期微扰的形式
+\begin{equation}
+V(t)=F\mathrm e^{-i\omega t}+F^\dagger \mathrm e^{i\omega t}.
+\end{equation}
+其中 \(F\) 与 \(F^\dagger\) 分别对应吸收与发射通道；若只关心吸收过程，则主要考察第一项 \(F\mathrm e^{-i\omega t}\)。
+
+设系统初态为离散本征态 \(\lvert i\rangle\)，其能量为 \(E_i\)。对于连续谱中的末态，记为 \(\lvert E,\alpha\rangle\)，其中 \(E\) 为连续能量变量，\(\alpha\) 表示除能量之外的其余量子数。一级近似下，从 \(\lvert i\rangle\) 跃迁到 \(\lvert E,\alpha\rangle\) 的振幅为
+\begin{equation}
+c_{E\alpha\leftarrow i}^{[1]}(T)
+=
+-\frac{i}{\hbar}
+\int_0^T
+\langle E,\alpha\vert V(t)\vert i\rangle
+\mathrm e^{i(E-E_i)t/\hbar}\,\dd t.
+\end{equation}
+若只保留吸收项 \(F\mathrm e^{-i\omega t}\)，则
+\begin{align}
+c_{E\alpha\leftarrow i}^{[1]}(T)
+&=
+-\frac{i}{\hbar}
+\langle E,\alpha\vert F\vert i\rangle
+\int_0^T
+\mathrm e^{i(E-E_i-\hbar\omega)t/\hbar}\,\dd t
+\nonumber\\
+&=
+-\frac{iT}{\hbar}
+F_{E\alpha,i}\,
+\mathrm e^{i(E-E_i-\hbar\omega)T/(2\hbar)}
+\operatorname{sinc}
+\left(
+\frac{E-E_i-\hbar\omega}{2\hbar}T
+\right),
+\end{align}
+其中记
+\begin{equation}
+F_{E\alpha,i}
+=
+\langle E,\alpha\vert F\vert i\rangle.
+\end{equation}
+
+于是，跃迁到能段 \([E_a,E_b]\) 内的总概率应写成对连续末态的积分与求和：
+\begin{equation}
+P_{[E_a,E_b]\leftarrow i}(T)
+=
+\sum_\alpha\int_{E_a}^{E_b}
+\left|c_{E\alpha\leftarrow i}^{[1]}(T)\right|^2
+\rho_\alpha(E)\,\dd E,
+\end{equation}
+其中 \(\rho_\alpha(E)\) 为给定能量 \(E\) 附近的态密度，$\rho(E)\,\dd E$ 表示能量区间 $[E,E+\dd E]$ 内的态数。代入上式得到
+\begin{align}
+P_{[E_a,E_b]\leftarrow i}(T)
+&=
+\frac{T^2}{\hbar^2}
+\sum_\alpha\int_{E_a}^{E_b}
+\rho_\alpha(E)\,
+|F_{E\alpha,i}|^2
+\operatorname{sinc}^2
+\left(
+\frac{E-E_i-\hbar\omega}{2\hbar}T
+\right)
+\dd E.
+\label{eq:continuum-band-probability}
+\end{align}
+
+\medskip
+\noindent\textbf{为什么可以把积分区间延拓到整个实轴}
+
+令
+\begin{equation}
+E_c=E_i+\hbar\omega.
+\end{equation}
+则式 \eqref{eq:continuum-band-probability} 中的
+\[
+\operatorname{sinc}^2
+\left(
+\frac{E-E_c}{2\hbar}T
+\right)
+\]
+在 \(E=E_c\) 附近有尖峰，其峰宽量级约为
+\begin{equation}
+\Delta E\sim \frac{\hbar}{T}.
+\end{equation}
+因此，当 \(T\) 足够大时，积分的主要贡献只来自 \(E_c\) 附近一个很窄的能量窗口。若满足下列条件：
+\begin{enumerate}
+\item 共振能量 \(E_c\) 落在能段内部，且离端点 \(E_a,E_b\) 足够远；
+\item 在宽度 \(\Delta E\sim \hbar/T\) 的小邻域内，\(\rho_\alpha(E)\) 与 \(|F_{E\alpha,i}|^2\) 变化缓慢，
+\end{enumerate}
+则可以把积分区间 \([E_a,E_b]\) 延拓为整个实轴，而误差可以忽略：
+\begin{align}
+P_{[E_a,E_b]\leftarrow i}(T)
+&\approx
+\frac{T^2}{\hbar^2}
+\sum_\alpha
+\rho_\alpha(E_c)|F_{E_c\alpha,i}|^2
+\int_{-\infty}^{\infty}
+\operatorname{sinc}^2
+\left(
+\frac{E-E_c}{2\hbar}T
+\right)\dd E.
+\end{align}
+
+这就说明了一级近似下为什么可以把态密度以及矩阵元在共振点\(E_c\)处取值后“提出积分号”：不是因为它们严格是常数，而是因为
+\[
+\operatorname{sinc}^2
+\left(
+\frac{E-E_c}{2\hbar}T
+\right)
+\]
+把积分局限在了 \(E_c\) 附近极窄的区域内。
+
+\medskip
+\noindent\textbf{Fermi 黄金规则}
+
+对上式作变量代换
+\begin{equation}
+u=\frac{E-E_c}{2\hbar}T,
+\qquad
+\dd E=\frac{2\hbar}{T}\,\dd u,
+\end{equation}
+并利用积分公式
+\begin{equation}
+\int_{-\infty}^{\infty}\operatorname{sinc}^2u\,\dd u=\pi,
+\end{equation}
+得到
+\begin{align}
+P_{[E_a,E_b]\leftarrow i}(T)
+&\approx
+\frac{T^2}{\hbar^2}
+\sum_\alpha
+\rho_\alpha(E_c)|F_{E_c\alpha,i}|^2
+\cdot
+\frac{2\pi\hbar}{T}
+\nonumber\\
+&=
+\Gamma_{i\to c}\,T,
+\end{align}
+其中
+\begin{equation}
+\boxed{
+\Gamma_{i\to c}
+=
+\frac{2\pi}{\hbar}
+\sum_\alpha
+\rho_\alpha(E_c)\,
+|F_{E_c\alpha,i}|^2
+}
+\end{equation}
+称为从初态 \(\lvert i\rangle\) 跃迁到该连续谱通道的跃迁率。这就是 Fermi 黄金规则。
+
+若连续谱没有额外简并标记 \(\alpha\)，则可简写为
+\begin{equation}
+\boxed{
+\Gamma
+=
+\frac{2\pi}{\hbar}
+\rho(E_c)\,
+|F_{fi}|^2
+\Big|_{E_f=E_c}.
+}
+\end{equation}
+
+\begin{conclusionbox}[连续谱一级近似的核心结论]
+连续谱情形下，一级近似不再只给出某一个离散末态的跃迁概率，而是给出跃迁到一个窄能量窗口内所有末态的总概率。由于
+\[
+\operatorname{sinc}^2
+\left(
+\frac{E-E_c}{2\hbar}T
+\right)
+\]
+在共振能量 \(E_c=E_i+\hbar\omega\) 附近 sharply peaked，当 \(T\) 足够大且态密度与矩阵元在该邻域内缓慢变化时，可以将它们在 \(E_c\) 处取值并提出积分号，从而得到
+\[
+P(T)\approx \Gamma T,
+\qquad
+\Gamma=\frac{2\pi}{\hbar}\rho(E_c)|F_{fi}|^2.
+\]
+这就是 Fermi 黄金规则。
+\end{conclusionbox}
+
+\medskip
+\noindent\textbf{它和“无记忆系统”有什么关系}
+
+由
+\begin{equation}
+P(T)\approx \Gamma T
+\end{equation}
+可见，在单位时间内发生跃迁的概率近似为常数 \(\Gamma\)。因此，在很短的时间区间 \([t,t+\Delta t]\) 内，
+\begin{equation}
+P(\text{发生跃迁于 }\Delta t)\approx \Gamma\,\Delta t,
+\end{equation}
+这个概率只与区间长度 \(\Delta t\) 有关，而与系统过去“已经保持了多久未跃迁”无关。这正是“无记忆”行为的核心特征。
+
+进一步地，若把时间分成很多小段，并假设不同小段内的跃迁事件相互独立，则未跃迁的存活概率满足
+\begin{equation}
+S(t+\Delta t)=S(t)(1-\Gamma\Delta t).
+\end{equation}
+令 \(\Delta t\to0\)，得到微分方程
+\begin{equation}
+\frac{\dd S}{\dd t}=-\Gamma S,
+\end{equation}
+从而
+\begin{equation}
+S(t)=\mathrm e^{-\Gamma t}.
+\end{equation}
+这说明连续谱耦合导致的衰变在粗粒化意义下服从指数定律，因此可视为一种 Markov 型、无记忆的有效动力学。
+
+\begin{conclusionbox}[Fermi 黄金规则与无记忆动力学]
+Fermi 黄金规则给出的不是某一时刻的精确振荡概率，而是在长时间、弱耦合、连续谱近似下的平均跃迁率
+\[
+\Gamma=\frac{2\pi}{\hbar}\rho(E_c)|F_{fi}|^2.
+\]
+由于在任意短时间内发生跃迁的概率都近似等于 \(\Gamma\Delta t\)，并且与系统此前“已经等待了多久”无关，所以这种粗粒化后的衰变行为可看作无记忆过程，其存活概率满足指数律
+\[
+S(t)=\mathrm e^{-\Gamma t}.
+\]
+\end{conclusionbox}
+
+\medskip
+\noindent\textbf{能谱图像与两个物理过程}
+
+下面给出老师所讲物理图像的一个示意图。负能区是离散束缚态，阈值 \(E=0\) 以上是连续谱。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+
+% energy axis
+\draw[->] (0,-3.6) -- (0,2.8) node[above] {$E$};
+
+% bound states
+\draw (-0.15,-3.0) -- (2.0,-3.0);
+\node[left] at (-0.15,-3.0) {$-E_1$};
+
+\draw (-0.15,-2.0) -- (2.2,-2.0);
+\node[left] at (-0.15,-2.0) {$-E_2$};
+
+\draw (-0.15,-1.0) -- (2.4,-1.0);
+\node[left] at (-0.15,-1.0) {$-E_3$};
+
+% continuum threshold
+\draw[dashed] (-0.25,0) -- (4.6,0);
+\node[left] at (-0.25,0) {$0$};
+
+% continuum
+\draw[thick] (0.2,0) -- (4.2,0);
+\node[above] at (1.2,0.12) {连续谱};
+
+% initial states
+\node[below right] at (0.05,-3.0) {$\lvert i\rangle$};
+
+
+% excitation arrow
+\draw[->,thick] (1.1,-3.0) -- (1.1,-1.0);
+\node[right] at (1.35,-1.5) {束缚态间跃迁};
+
+% ionization arrow
+\draw[->,thick] (3.0,-3.0) -- (3.0,1);
+\node[right] at (3.25,0.45) {电离到连续谱};
+
+\end{tikzpicture}
+\caption{含时微扰下的能谱示意图：束缚态间跃迁与电离过程}
+\label{fig:continuum-spectrum-transition}
+\end{figure}
+
+由图 \ref{fig:continuum-spectrum-transition} 可见，外场频率对应两类典型过程：
+
+\begin{enumerate}
+\item \textbf{束缚态间跃迁}：若
+\begin{equation}
+\hbar\omega=E_f-E_i,
+\end{equation}
+其中 \(E_i,E_f<0\) 都是离散束缚能级，则电子在束缚态之间发生共振跃迁。
+
+\item \textbf{电离过程}：若
+\begin{equation}
+E_i+\hbar\omega\ge 0,
+\end{equation}
+则电子吸收一个光子后可进入连续谱，即从束缚态跃迁到散射态，此时发生电离。因此，离散末态对应的是谱线之间的跃迁问题，而连续谱末态对应的则是衰变、电离、散射等过程。前者更关注某一离散能级的转移概率，后者更自然地导出跃迁率与无记忆的有效动力学描述。
+
+\subsection{二能级系统与 Rabi 振荡}
+
+在前面含时微扰理论的讨论中，当微扰强度与作用时间满足 $|W_{fi}|T/\hbar\ll 1$ 时，可以使用 Picard 一级近似计算跃迁概率。当微扰较强或者作用时间较长时，一级近似可能失效，此时需要直接求解波函数展开系数满足的完整演化方程。下面以二能级系统为例进行讨论，其典型的物理背景是磁共振现象。
+
+考虑二能级系统，其 Hilbert 空间为 $\mathcal H=\mathbb C^2$，未扰动 Hamilton 算符及其本征态满足
+\begin{equation}
+H_0=
+\begin{pmatrix}
+E_1&0\\
+0&E_2
+\end{pmatrix},
+\qquad
+H_0\lvert j\rangle=E_j\lvert j\rangle,
+\qquad j=1,2,
+\end{equation}
+其中 $E_1<E_2$。取系统初态为 $\lvert i\rangle=\lvert 1\rangle$，末态为 $\lvert f\rangle=\lvert 2\rangle$，将含时波函数直接展开为
+\begin{equation}
+\lvert\psi(t)\rangle
+=C_1(t)\lvert 1\rangle+C_2(t)\lvert 2\rangle
+\longleftrightarrow
+\begin{pmatrix}
+C_1(t)\\
+C_2(t)
+\end{pmatrix}.
+\end{equation}
+注意这里的展开系数 $C_j(t)$ 包含未扰动系统的自由演化相位。由初始条件 $\lvert\psi(0)\rangle=\lvert 1\rangle$，有
+\begin{equation}
+C_1(0)=1,\qquad C_2(0)=0.
+\end{equation}
+因此，从初态 $\lvert 1\rangle$ 跃迁到末态 $\lvert 2\rangle$ 的概率为
+\begin{equation}
+P_{2\leftarrow 1}(t)
+=|\langle 2\vert\psi(t)\rangle|^2
+=|C_2(t)|^2.
+\end{equation}
+
+设含时 Hamilton 算符为
+\begin{equation}
+H(t)=H_0+V(t),
+\qquad
+V(t)=
+\begin{pmatrix}
+V_{11}(t)&V_{12}(t)\\
+V_{21}(t)&V_{22}(t)
+\end{pmatrix}.
+\end{equation}
+由于 $V(t)$ 是自伴算符，因此
+\begin{equation}
+V_{11}(t),V_{22}(t)\in\mathbb R,
+\qquad
+V_{21}(t)=\overline{V_{12}(t)}.
+\end{equation}
+
+将波函数及 Hamilton 算符的矩阵表示代入含时 Schr\"odinger 方程，得到
+\begin{align}
+i\hbar\frac{\dd}{\dd t}
+\begin{pmatrix}
+C_1(t)\\
+C_2(t)
+\end{pmatrix}
+&=
+\left[
+\begin{pmatrix}
+E_1&0\\
+0&E_2
+\end{pmatrix}
++
+\begin{pmatrix}
+V_{11}(t)&V_{12}(t)\\
+V_{21}(t)&V_{22}(t)
+\end{pmatrix}
+\right]
+\begin{pmatrix}
+C_1(t)\\
+C_2(t)
+\end{pmatrix}
+\nonumber\\
+&=
+\begin{pmatrix}
+E_1+V_{11}(t)&V_{12}(t)\\
+V_{21}(t)&E_2+V_{22}(t)
+\end{pmatrix}
+\begin{pmatrix}
+C_1(t)\\
+C_2(t)
+\end{pmatrix}.
+\end{align}
+
+展开矩阵乘法，得到二能级系统的完整演化方程组
+\begin{equation}
+\boxed{
+\begin{aligned}
+i\hbar\dot C_1(t)
+&=(E_1+V_{11}(t))C_1(t)+V_{12}(t)C_2(t),\\
+i\hbar\dot C_2(t)
+&=V_{21}(t)C_1(t)+(E_2+V_{22}(t))C_2(t).
+\end{aligned}
+}
+\label{eq:two-level-evolution}
+\end{equation}
+
+\medskip
+\noindent\textbf{1:非对角矩阵元为零的情形}
+
+若 $V_{12}(t)=V_{21}(t)=0$，则方程组 \eqref{eq:two-level-evolution} 解耦为两个独立的一阶微分方程
+\begin{equation}
+i\hbar\dot C_j(t)
+=(E_j+V_{jj}(t))C_j(t),
+\qquad j=1,2.
+\end{equation}
+直接分离变量并积分，得到
+\begin{align}
+\frac{\dd C_j(t)}{C_j(t)}
+&=-\frac{i}{\hbar}(E_j+V_{jj}(t))\,\dd t
+\nonumber\\
+\ln\frac{C_j(t)}{C_j(0)}
+&=-\frac{i}{\hbar}
+\int_0^t(E_j+V_{jj}(s))\,\dd s
+\nonumber\\
+C_j(t)
+&=C_j(0)
+\exp\left[
+-\frac{i}{\hbar}
+\left(E_jt+\int_0^tV_{jj}(s)\,\dd s\right)
+\right].
+\end{align}
+上述结果也适用于初始系数为零的情形，此时对应微分方程的解恒为零。
+
+由于 $C_1(0)=1$，$C_2(0)=0$，因此
+\begin{equation}
+C_2(t)=0,
+\qquad
+P_{2\leftarrow 1}(t)=0.
+\end{equation}
+这说明对角微扰仅改变各个本征态的演化相位，不会引起不同本征态之间的跃迁。
+
+\medskip
+\noindent\textbf{2:概率守恒性质}
+
+对于一般的自伴微扰 $V(t)$，由方程组 \eqref{eq:two-level-evolution} 可得
+\begin{align}
+\frac{\dd}{\dd t}|C_1(t)|^2
+&=\dot C_1\overline{C_1}
++C_1\overline{\dot C_1}
+\nonumber\\
+&=-\frac{i}{\hbar}
+\left[(E_1+V_{11})C_1+V_{12}C_2\right]
+\overline{C_1}
+\nonumber\\
+&\quad+\frac{i}{\hbar}
+C_1\left[
+(E_1+V_{11})\overline{C_1}
++\overline{V_{12}}\overline{C_2}
+\right]
+\nonumber\\
+&=-\frac{i}{\hbar}
+V_{12}C_2\overline{C_1}
++\frac{i}{\hbar}
+V_{21}C_1\overline{C_2}.
+\end{align}
+同理，
+\begin{align}
+\frac{\dd}{\dd t}|C_2(t)|^2
+&=\dot C_2\overline{C_2}
++C_2\overline{\dot C_2}
+\nonumber\\
+&=-\frac{i}{\hbar}
+\left[V_{21}C_1+(E_2+V_{22})C_2\right]
+\overline{C_2}
+\nonumber\\
+&\quad+\frac{i}{\hbar}
+C_2\left[
+\overline{V_{21}}\overline{C_1}
++(E_2+V_{22})\overline{C_2}
+\right]
+\nonumber\\
+&=-\frac{i}{\hbar}
+V_{21}C_1\overline{C_2}
++\frac{i}{\hbar}
+V_{12}C_2\overline{C_1}.
+\end{align}
+将两式相加，得到
+\begin{align}
+\frac{\dd}{\dd t}
+\left(|C_1(t)|^2+|C_2(t)|^2\right)
+&=0
+\nonumber\\
+|C_1(t)|^2+|C_2(t)|^2
+&=|C_1(0)|^2+|C_2(0)|^2
+\nonumber\\
+&=1.
+\end{align}
+因此，系统在两个能级之间的占据概率之和始终为 $1$，只需求解 $C_2(t)$ 即可确定两个能级的占据概率。
+
+\medskip
+\noindent\textbf{3：恒定微扰下的精确求解}
+
+若 $V$ 为与时间无关的常数矩阵，则演化方程组为
+\begin{equation}
+\begin{aligned}
+i\hbar\dot C_1
+&=(E_1+V_{11})C_1+V_{12}C_2,\\
+i\hbar\dot C_2
+&=V_{21}C_1+(E_2+V_{22})C_2.
+\end{aligned}
+\end{equation}
+下面通过消元法消去 $C_1$，得到关于 $C_2$ 的二阶常系数微分方程。
+
+对第二个方程再次求导，并利用第一个方程，有
+\begin{align}
+-\hbar^2\ddot C_2
+&=i\hbar V_{21}\dot C_1
++i\hbar(E_2+V_{22})\dot C_2
+\nonumber\\
+&=V_{21}
+\left[(E_1+V_{11})C_1+V_{12}C_2\right]
++i\hbar(E_2+V_{22})\dot C_2
+\nonumber\\
+&=(E_1+V_{11})V_{21}C_1
++|V_{12}|^2C_2
++i\hbar(E_2+V_{22})\dot C_2
+\nonumber\\
+&=(E_1+V_{11})
+\left[i\hbar\dot C_2-(E_2+V_{22})C_2\right]
+\nonumber\\
+&\quad+|V_{12}|^2C_2
++i\hbar(E_2+V_{22})\dot C_2
+\nonumber\\
+&=i\hbar(E_1+E_2+V_{11}+V_{22})\dot C_2
+\nonumber\\
+&\quad+
+\left[
+|V_{12}|^2-(E_1+V_{11})(E_2+V_{22})
+\right]C_2.
+\end{align}
+因此，$C_2(t)$ 满足
+\begin{align}
+\hbar^2\ddot C_2
+&+i\hbar(E_1+E_2+V_{11}+V_{22})\dot C_2
+\nonumber\\
+&+\left[
+|V_{12}|^2-(E_1+V_{11})(E_2+V_{22})
+\right]C_2=0.
+\label{eq:two-level-second-order-ode}
+\end{align}
+
+由于这是常系数线性微分方程，设其解具有形式
+\begin{equation}
+C_2(t)=\mathrm e^{-iEt/\hbar},
+\end{equation}
+则
+\begin{equation}
+\dot C_2=-\frac{iE}{\hbar}\mathrm e^{-iEt/\hbar},
+\qquad
+\ddot C_2=-\frac{E^2}{\hbar^2}\mathrm e^{-iEt/\hbar}.
+\end{equation}
+将上述表达式代入 \eqref{eq:two-level-second-order-ode}，得到
+\begin{align}
+0
+&=-E^2\mathrm e^{-iEt/\hbar}
+\nonumber\\
+&\quad+
+E(E_1+E_2+V_{11}+V_{22})
+\mathrm e^{-iEt/\hbar}
+\nonumber\\
+&\quad+
+\left[
+|V_{12}|^2-(E_1+V_{11})(E_2+V_{22})
+\right]\mathrm e^{-iEt/\hbar}
+\nonumber\\
+&=-\mathrm e^{-iEt/\hbar}
+\left[
+E^2-(E_1+E_2+V_{11}+V_{22})E
+\right.
+\nonumber\\
+&\qquad\qquad\left.
++(E_1+V_{11})(E_2+V_{22})-|V_{12}|^2
+\right].
+\end{align}
+因此特征方程为
+\begin{equation}
+\begin{aligned}
+E^2&-(E_1+E_2+V_{11}+V_{22})E\\
+&+(E_1+V_{11})(E_2+V_{22})-|V_{12}|^2=0.
+\end{aligned}
+\end{equation}
+
+其判别式为
+\begin{align}
+D
+&=(E_1+E_2+V_{11}+V_{22})^2
+\nonumber\\
+&\quad-4(E_1+V_{11})(E_2+V_{22})
++4|V_{12}|^2
+\nonumber\\
+&=(E_2+V_{22}-E_1-V_{11})^2
++4|V_{12}|^2.
+\end{align}
+从而得到两个特征根
+\begin{align}
+E_\pm
+&=\frac{E_1+E_2+V_{11}+V_{22}}{2}
+\nonumber\\
+&\quad\pm\frac12
+\sqrt{
+(E_2+V_{22}-E_1-V_{11})^2
++4|V_{12}|^2
+}.
+\end{align}
+
+为简化后续计算，记
+\begin{align}
+\overline E
+&=\frac{E_1+E_2+V_{11}+V_{22}}{2},
+\nonumber\\
+\Delta
+&=E_2+V_{22}-E_1-V_{11},
+\nonumber\\
+\Lambda
+&=\sqrt{\Delta^2+4|V_{12}|^2}.
+\end{align}
+于是
+\begin{equation}
+E_\pm=\overline E\pm\frac{\Lambda}{2}.
+\end{equation}
+
+对于 $V_{12}\neq 0$ 的情形，两个特征根不同，故微分方程的通解为
+\begin{equation}
+C_2(t)=A_+\mathrm e^{-iE_+t/\hbar}
++A_-\mathrm e^{-iE_-t/\hbar}.
+\end{equation}
+
+由初始条件 $C_1(0)=1$，$C_2(0)=0$，有
+\begin{align}
+C_2(0)&=A_++A_-=0,
+\nonumber\\
+i\hbar\dot C_2(0)
+&=V_{21}C_1(0)+(E_2+V_{22})C_2(0)
+\nonumber\\
+&=V_{21}.
+\end{align}
+另一方面，由通解可得
+\begin{align}
+i\hbar\dot C_2(0)
+&=E_+A_++E_-A_-
+\nonumber\\
+&=(E_+-E_-)A_+
+\nonumber\\
+&=\Lambda A_+.
+\end{align}
+因此
+\begin{equation}
+A_+=\frac{V_{21}}{\Lambda},
+\qquad
+A_-=-\frac{V_{21}}{\Lambda}.
+\end{equation}
+
+将待定系数及两个特征根的具体表达式代入通解，得到
+\begin{align}
+C_2(t)
+&=\frac{V_{21}}{\Lambda}
+\left(
+\mathrm e^{-iE_+t/\hbar}
+-\mathrm e^{-iE_-t/\hbar}
+\right)
+\nonumber\\
+&=\frac{V_{21}}{\Lambda}
+\left[
+\mathrm e^{-i(\overline E+\Lambda/2)t/\hbar}
+-\mathrm e^{-i(\overline E-\Lambda/2)t/\hbar}
+\right]
+\nonumber\\
+&=\frac{V_{21}}{\Lambda}
+\mathrm e^{-i\overline Et/\hbar}
+\left(
+\mathrm e^{-i\Lambda t/(2\hbar)}
+-\mathrm e^{i\Lambda t/(2\hbar)}
+\right)
+\nonumber\\
+&=-\frac{2iV_{21}}{\Lambda}
+\mathrm e^{-i\overline Et/\hbar}
+\sin\left(\frac{\Lambda t}{2\hbar}\right)
+\nonumber\\
+&=-\frac{iV_{21}t}{\hbar}
+\mathrm e^{-i\overline Et/\hbar}
+\operatorname{sinc}\left(\frac{\Lambda t}{2\hbar}\right).
+\end{align}
+
+由此计算跃迁概率
+\begin{align}
+P_{2\leftarrow 1}(t)
+&=|C_2(t)|^2
+\nonumber\\
+&=\left|
+-\frac{2iV_{21}}{\Lambda}
+\mathrm e^{-i\overline Et/\hbar}
+\sin\left(\frac{\Lambda t}{2\hbar}\right)
+\right|^2
+\nonumber\\
+&=\frac{4|V_{12}|^2}{\Lambda^2}
+\sin^2\left(\frac{\Lambda t}{2\hbar}\right)
+\nonumber\\
+&=\frac{4|V_{12}|^2}
+{\Delta^2+4|V_{12}|^2}
+\sin^2\left(
+\frac{t}{2\hbar}
+\sqrt{\Delta^2+4|V_{12}|^2}
+\right).
+\label{eq:two-level-constant-transition}
+\end{align}
+
+\begin{conclusionbox}[恒定微扰下的跃迁概率]
+恒定微扰下二能级系统的跃迁概率具有精确表达式
+\begin{equation}
+\boxed{
+P_{2\leftarrow 1}(t)
+=\frac{4|V_{12}|^2}
+{\Delta^2+4|V_{12}|^2}
+\sin^2\left(
+\frac{t}{2\hbar}
+\sqrt{\Delta^2+4|V_{12}|^2}
+\right),
+}
+\end{equation}
+其中
+\begin{equation}
+\Delta=E_2+V_{22}-E_1-V_{11}.
+\end{equation}
+该结果通过直接求解完整演化方程得到，不依赖于微扰强度或作用时间较小的假设。
+\end{conclusionbox}
+
+由式 \eqref{eq:two-level-constant-transition} 可以进一步讨论以下两种情形。
+
+\begin{enumerate}
+\item 当两个对角能量之差远大于非对角耦合强度，即 $|\Delta|\gg 2|V_{12}|$ 时，有
+\begin{align}
+P_{2\leftarrow 1}(t)
+&\leq\frac{4|V_{12}|^2}
+{\Delta^2+4|V_{12}|^2}
+\nonumber\\
+&\simeq\frac{4|V_{12}|^2}{\Delta^2}
+\ll 1.
+\end{align}
+因此，两个能级之间的跃迁受到抑制。
+
+\item 当两个对角能量相等，即
+\begin{equation}
+E_2+V_{22}=E_1+V_{11},
+\end{equation}
+此时 $\Delta=0$，故
+\begin{align}
+P_{2\leftarrow 1}(t)
+&=\frac{4|V_{12}|^2}{4|V_{12}|^2}
+\sin^2\left(
+\frac{t}{2\hbar}\sqrt{4|V_{12}|^2}
+\right)
+\nonumber\\
+&=\sin^2\left(\frac{|V_{12}|}{\hbar}t\right).
+\end{align}
+当 $|V_{12}|t/\hbar\ll 1$ 时，
+\begin{align}
+P_{2\leftarrow 1}(t)
+&=\sin^2\left(\frac{|V_{12}|t}{\hbar}\right)
+\nonumber\\
+&=\frac{|V_{12}|^2t^2}{\hbar^2}
++O\left(\frac{|V_{12}|^4t^4}{\hbar^4}\right).
+\end{align}
+其最低非零阶结果与前面恒定微扰的短时间跃迁概率一致。
+
+当
+\begin{equation}
+t_*=\frac{\pi\hbar}{2|V_{12}|}
+\end{equation}
+时，有
+\begin{equation}
+P_{2\leftarrow 1}(t_*)=1,
+\end{equation}
+即系统完全由初态 $\lvert 1\rangle$ 转移到末态 $\lvert 2\rangle$。而当
+\begin{equation}
+t_*'=\frac{\pi\hbar}{|V_{12}|}
+\end{equation}
+时，有
+\begin{equation}
+P_{2\leftarrow 1}(t_*')=0,
+\end{equation}
+系统重新回到初始能级。因此，系统在两个能级之间发生周期性的占据概率振荡。
+\end{enumerate}
+
+\medskip
+\noindent\textbf{4:周期微扰与旋波近似}
+
+现在考虑周期微扰
+\begin{equation}
+V(t)=F\mathrm e^{-i\omega t}
++F^\dagger\mathrm e^{i\omega t},
+\qquad \omega>0,
+\end{equation}
+其中 $F$ 为常数矩阵。为简化讨论，取 $F_{11}=F_{22}=0$，即
+\begin{equation}
+F=
+\begin{pmatrix}
+0&F_{12}\\
+F_{21}&0
+\end{pmatrix},
+\qquad
+F^\dagger=
+\begin{pmatrix}
+0&\overline{F_{21}}\\
+\overline{F_{12}}&0
+\end{pmatrix}.
+\end{equation}
+
+于是周期微扰的矩阵表示为
+\begin{align}
+V(t)
+&=
+\begin{pmatrix}
+0&F_{12}\\
+F_{21}&0
+\end{pmatrix}
+\mathrm e^{-i\omega t}
++
+\begin{pmatrix}
+0&\overline{F_{21}}\\
+\overline{F_{12}}&0
+\end{pmatrix}
+\mathrm e^{i\omega t}
+\nonumber\\
+&=
+\begin{pmatrix}
+0&
+F_{12}\mathrm e^{-i\omega t}
++\overline{F_{21}}\mathrm e^{i\omega t}\\
+F_{21}\mathrm e^{-i\omega t}
++\overline{F_{12}}\mathrm e^{i\omega t}
+&0
+\end{pmatrix}.
+\end{align}
+
+因此，完整的演化方程组为
+\begin{equation}
+\begin{aligned}
+i\hbar\dot C_1
+&=E_1C_1+
+\left(
+F_{12}\mathrm e^{-i\omega t}
++\overline{F_{21}}\mathrm e^{i\omega t}
+\right)C_2,\\
+i\hbar\dot C_2
+&=E_2C_2+
+\left(
+F_{21}\mathrm e^{-i\omega t}
++\overline{F_{12}}\mathrm e^{i\omega t}
+\right)C_1.
+\end{aligned}
+\label{eq:two-level-periodic-evolution}
+\end{equation}
+
+为了将共振项与快速振荡项分离，引入新的含时系数
+\begin{equation}
+\begin{aligned}
+\widetilde C_1(t)
+&=\mathrm e^{i(E_2/\hbar-\omega)t}C_1(t),\\
+\widetilde C_2(t)
+&=\mathrm e^{iE_2t/\hbar}C_2(t).
+\end{aligned}
+\end{equation}
+相应地，
+\begin{equation}
+\begin{aligned}
+C_1(t)
+&=\mathrm e^{-i(E_2/\hbar-\omega)t}
+\widetilde C_1(t),\\
+C_2(t)
+&=\mathrm e^{-iE_2t/\hbar}
+\widetilde C_2(t).
+\end{aligned}
+\end{equation}
+该变换只改变两个展开系数的相位，因此
+\begin{equation}
+|\widetilde C_1(t)|^2=|C_1(t)|^2,
+\qquad
+|\widetilde C_2(t)|^2=|C_2(t)|^2.
+\end{equation}
+
+对 $\widetilde C_1(t)$ 求导，并代入方程 \eqref{eq:two-level-periodic-evolution}，得到
+\begin{align}
+i\hbar\dot{\widetilde C}_1
+&=i\hbar\frac{\dd}{\dd t}
+\left[
+\mathrm e^{i(E_2/\hbar-\omega)t}C_1
+\right]
+\nonumber\\
+&=-(E_2-\hbar\omega)\widetilde C_1
++i\hbar\mathrm e^{i(E_2/\hbar-\omega)t}\dot C_1
+\nonumber\\
+&=-(E_2-\hbar\omega)\widetilde C_1
++\mathrm e^{i(E_2/\hbar-\omega)t}
+\left[
+E_1C_1
+\right.
+\nonumber\\
+&\qquad\left.
++\left(
+F_{12}\mathrm e^{-i\omega t}
++\overline{F_{21}}\mathrm e^{i\omega t}
+\right)C_2
+\right]
+\nonumber\\
+&=(E_1+\hbar\omega-E_2)\widetilde C_1
+\nonumber\\
+&\quad+
+\mathrm e^{i(E_2/\hbar-\omega)t}
+\left(
+F_{12}\mathrm e^{-i\omega t}
++\overline{F_{21}}\mathrm e^{i\omega t}
+\right)
+\mathrm e^{-iE_2t/\hbar}\widetilde C_2
+\nonumber\\
+&=(E_1+\hbar\omega-E_2)\widetilde C_1
++\left(
+F_{12}\mathrm e^{-2i\omega t}
++\overline{F_{21}}
+\right)\widetilde C_2.
+\end{align}
+
+同理，对 $\widetilde C_2(t)$ 求导，得到
+\begin{align}
+i\hbar\dot{\widetilde C}_2
+&=i\hbar\frac{\dd}{\dd t}
+\left(
+\mathrm e^{iE_2t/\hbar}C_2
+\right)
+\nonumber\\
+&=-E_2\widetilde C_2
++i\hbar\mathrm e^{iE_2t/\hbar}\dot C_2
+\nonumber\\
+&=-E_2\widetilde C_2
++\mathrm e^{iE_2t/\hbar}
+\left[
+E_2C_2
+\right.
+\nonumber\\
+&\qquad\left.
++\left(
+F_{21}\mathrm e^{-i\omega t}
++\overline{F_{12}}\mathrm e^{i\omega t}
+\right)C_1
+\right]
+\nonumber\\
+&=\mathrm e^{iE_2t/\hbar}
+\left(
+F_{21}\mathrm e^{-i\omega t}
++\overline{F_{12}}\mathrm e^{i\omega t}
+\right)
+\nonumber\\
+&\qquad\cdot
+\mathrm e^{-i(E_2/\hbar-\omega)t}
+\widetilde C_1
+\nonumber\\
+&=\left(
+F_{21}+\overline{F_{12}}\mathrm e^{2i\omega t}
+\right)\widetilde C_1.
+\end{align}
+
+将两个方程重新写成矩阵形式，有
+\begin{equation}
+\begin{aligned}
+i\hbar\frac{\dd}{\dd t}
+\begin{pmatrix}
+\widetilde C_1\\
+\widetilde C_2
+\end{pmatrix}
+&=
+\left[
+\underbrace{
+\begin{pmatrix}
+E_1+\hbar\omega-E_2&\overline{F_{21}}\\
+F_{21}&0
+\end{pmatrix}
+}_{\text{常数项}}
+\right.
+\\
+&\qquad\left.+
+\underbrace{
+\begin{pmatrix}
+0&F_{12}\mathrm e^{-2i\omega t}\\
+\overline{F_{12}}\mathrm e^{2i\omega t}&0
+\end{pmatrix}
+}_{\text{快速振荡项}}
+\right]
+\begin{pmatrix}
+\widetilde C_1\\
+\widetilde C_2
+\end{pmatrix}.
+\end{aligned}
+\label{eq:two-level-rotating-frame}
+\end{equation}
+
+在接近共振且耦合较弱的情况下，即
+\begin{equation}
+\frac{|E_2-E_1-\hbar\omega|}{\hbar}\ll\omega,
+\qquad
+\frac{|F_{12}|}{\hbar},
+\frac{|F_{21}|}{\hbar}\ll\omega,
+\end{equation}
+系数 $\widetilde C_1(t)$、$\widetilde C_2(t)$ 的变化相对于 $\mathrm e^{\pm 2i\omega t}$ 的振荡较慢。对于包含多个快速振荡周期、但又远小于慢演化时间尺度的时间区间 $\tau$，有
+\begin{align}
+\frac{1}{\tau}
+\int_t^{t+\tau}\mathrm e^{\pm 2i\omega s}\,\dd s
+&=
+\frac{
+\mathrm e^{\pm 2i\omega(t+\tau)}
+-\mathrm e^{\pm 2i\omega t}
+}{
+\pm 2i\omega\tau
+}
+\nonumber\\
+&=\mathrm e^{\pm 2i\omega(t+\tau/2)}
+\frac{\sin(\omega\tau)}{\omega\tau}
+\nonumber\\
+&=O\left(\frac{1}{\omega\tau}\right).
+\end{align}
+因此，当 $\omega\tau\gg 1$ 时，快速振荡项的时间平均趋近于零。在最低近似下，可以忽略这些快速振荡项，只保留常数矩阵。这种近似称为旋波近似（Rotating Wave Approximation，RWA）。
+
+在旋波近似下，演化方程化为
+\begin{equation}
+\boxed{
+i\hbar\frac{\dd}{\dd t}
+\begin{pmatrix}
+\widetilde C_1\\
+\widetilde C_2
+\end{pmatrix}
+\simeq
+\begin{pmatrix}
+E_1+\hbar\omega-E_2&\overline{F_{21}}\\
+F_{21}&0
+\end{pmatrix}
+\begin{pmatrix}
+\widetilde C_1\\
+\widetilde C_2
+\end{pmatrix}.
+}
+\label{eq:two-level-rwa}
+\end{equation}
+
+\medskip
+\noindent\textbf{Rabi 跃迁公式}
+
+经过旋波近似后，周期微扰问题转化为常数矩阵下的二能级演化问题。定义失谐能量
+\begin{equation}
+\Delta_\omega=E_2-E_1-\hbar\omega
+=\hbar(\omega_{21}-\omega).
+\end{equation}
+
+将旋波近似下的矩阵方程视为有效演化方程，展开矩阵乘法，得到
+\begin{equation}
+\begin{aligned}
+i\hbar\dot{\widetilde C}_1
+&=-\Delta_\omega\widetilde C_1
++\overline{F_{21}}\widetilde C_2,\\
+i\hbar\dot{\widetilde C}_2
+&=F_{21}\widetilde C_1.
+\end{aligned}
+\end{equation}
+
+再次使用消元法，有
+\begin{align}
+-\hbar^2\ddot{\widetilde C}_2
+&=i\hbar F_{21}\dot{\widetilde C}_1
+\nonumber\\
+&=F_{21}
+\left(
+-\Delta_\omega\widetilde C_1
++\overline{F_{21}}\widetilde C_2
+\right)
+\nonumber\\
+&=-\Delta_\omega F_{21}\widetilde C_1
++|F_{21}|^2\widetilde C_2
+\nonumber\\
+&=-i\hbar\Delta_\omega\dot{\widetilde C}_2
++|F_{21}|^2\widetilde C_2.
+\end{align}
+因此
+\begin{equation}
+\hbar^2\ddot{\widetilde C}_2
+-i\hbar\Delta_\omega\dot{\widetilde C}_2
++|F_{21}|^2\widetilde C_2=0.
+\end{equation}
+
+设 $\widetilde C_2(t)=\mathrm e^{-iEt/\hbar}$，则
+\begin{align}
+0
+&=\hbar^2
+\left(-\frac{E^2}{\hbar^2}\right)
+\mathrm e^{-iEt/\hbar}
+\nonumber\\
+&\quad-i\hbar\Delta_\omega
+\left(-\frac{iE}{\hbar}\right)
+\mathrm e^{-iEt/\hbar}
++|F_{21}|^2\mathrm e^{-iEt/\hbar}
+\nonumber\\
+&=\left(
+-E^2-\Delta_\omega E+|F_{21}|^2
+\right)\mathrm e^{-iEt/\hbar}.
+\end{align}
+于是特征方程及其特征根分别为
+\begin{align}
+E^2+\Delta_\omega E-|F_{21}|^2&=0,
+\nonumber\\
+E_\pm
+&=-\frac{\Delta_\omega}{2}
+\pm\frac12\sqrt{\Delta_\omega^2+4|F_{21}|^2}.
+\end{align}
+
+记
+\begin{equation}
+\Lambda_\omega=\sqrt{\Delta_\omega^2+4|F_{21}|^2}.
+\end{equation}
+对于 $F_{21}\neq 0$ 的情形，方程的通解为
+\begin{equation}
+\widetilde C_2(t)
+=A_+\mathrm e^{-iE_+t/\hbar}
++A_-\mathrm e^{-iE_-t/\hbar}.
+\end{equation}
+由于变换不改变初始条件，故
+\begin{align}
+\widetilde C_2(0)&=A_++A_-=0,
+\nonumber\\
+i\hbar\dot{\widetilde C}_2(0)
+&=F_{21}\widetilde C_1(0)
+\nonumber\\
+&=F_{21}
+\nonumber\\
+&=E_+A_++E_-A_-
+\nonumber\\
+&=(E_+-E_-)A_+
+\nonumber\\
+&=\Lambda_\omega A_+.
+\end{align}
+从而
+\begin{equation}
+A_+=\frac{F_{21}}{\Lambda_\omega},
+\qquad
+A_-=-\frac{F_{21}}{\Lambda_\omega}.
+\end{equation}
+
+将待定系数及特征根代入通解，得到
+\begin{align}
+\widetilde C_2(t)
+&=\frac{F_{21}}{\Lambda_\omega}
+\left(
+\mathrm e^{-iE_+t/\hbar}
+-\mathrm e^{-iE_-t/\hbar}
+\right)
+\nonumber\\
+&=\frac{F_{21}}{\Lambda_\omega}
+\mathrm e^{i\Delta_\omega t/(2\hbar)}
+\left(
+\mathrm e^{-i\Lambda_\omega t/(2\hbar)}
+-\mathrm e^{i\Lambda_\omega t/(2\hbar)}
+\right)
+\nonumber\\
+&=-\frac{2iF_{21}}{\Lambda_\omega}
+\mathrm e^{i\Delta_\omega t/(2\hbar)}
+\sin\left(\frac{\Lambda_\omega t}{2\hbar}\right).
+\end{align}
+
+因此，旋波近似下的跃迁概率为
+\begin{align}
+P_{2\leftarrow 1}(t)
+&=|C_2(t)|^2
+\nonumber\\
+&=|\mathrm e^{-iE_2t/\hbar}
+\widetilde C_2(t)|^2
+\nonumber\\
+&=|\widetilde C_2(t)|^2
+\nonumber\\
+&=\left|
+-\frac{2iF_{21}}{\Lambda_\omega}
+\mathrm e^{i\Delta_\omega t/(2\hbar)}
+\sin\left(\frac{\Lambda_\omega t}{2\hbar}\right)
+\right|^2
+\nonumber\\
+&=\frac{4|F_{21}|^2}{\Lambda_\omega^2}
+\sin^2\left(\frac{\Lambda_\omega t}{2\hbar}\right)
+\nonumber\\
+&=\frac{4|F_{21}|^2}
+{\Delta_\omega^2+4|F_{21}|^2}
+\sin^2\left(
+\frac{t}{2\hbar}
+\sqrt{\Delta_\omega^2+4|F_{21}|^2}
+\right).
+\end{align}
+
+\begin{conclusionbox}[Rabi 跃迁公式]
+对于周期微扰
+\begin{equation}
+V(t)=F\mathrm e^{-i\omega t}
++F^\dagger\mathrm e^{i\omega t},
+\end{equation}
+在上述假设及旋波近似下，二能级系统的跃迁概率为
+\begin{align}
+P_{2\leftarrow 1}(t)
+&\simeq
+\frac{4|F_{21}|^2}
+{(E_2-E_1-\hbar\omega)^2+4|F_{21}|^2}
+\nonumber\\
+&\quad\cdot
+\sin^2\left(
+\frac{t}{2\hbar}
+\sqrt{(E_2-E_1-\hbar\omega)^2+4|F_{21}|^2}
+\right).
+\label{eq:rabi-transition-probability}
+\end{align}
+
+特别地，当外场频率满足共振条件
+\begin{equation}
+E_2-E_1=\hbar\omega
+\end{equation}
+时，$\Delta_\omega=0$，跃迁概率化为
+\begin{equation}
+\boxed{
+P_{2\leftarrow 1}(t)
+\simeq\sin^2\left(\frac{|F_{21}|t}{\hbar}\right).
+}
+\end{equation}
+此时系统在两个能级之间发生周期性的完全转移，这一现象称为 Rabi 振荡。
+\end{conclusionbox}
+
+通常定义共振 Rabi 角频率及广义 Rabi 角频率为
+\begin{equation}
+\Omega_R=\frac{2|F_{21}|}{\hbar},
+\qquad
+\Omega=\sqrt{(\omega_{21}-\omega)^2+\Omega_R^2}.
+\end{equation}
+则 Rabi 跃迁公式也可以写为
+\begin{equation}
+P_{2\leftarrow 1}(t)
+\simeq\frac{\Omega_R^2}{\Omega^2}
+\sin^2\left(\frac{\Omega t}{2}\right).
+\end{equation}
+共振时 $\Omega=\Omega_R$，因此
+\begin{equation}
+P_{2\leftarrow 1}(t)
+\simeq\sin^2\left(\frac{\Omega_Rt}{2}\right).
+\end{equation}
 
 
 % ==========================================================
