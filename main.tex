@@ -38668,33 +38668,6 @@ U_3^{-1}
 \end{proof}
 
 \medskip
-\noindent\textbf{共同本征相位与波数的确定}\par\nopagebreak[4]
-固定三个实波数。若 $U_1A=\lambda A$，则由对易性可知
-\begin{equation}
-U_1(U_j A)=U_j(U_1 A)=\lambda U_j A,\qquad j=2,3.
-\end{equation}
-因此，$U_1$ 的每个本征子空间在 $U_2,U_3$ 的作用下保持不变。可在其中将 $U_2$ 对角化，再在 $U_1,U_2$ 的共同本征子空间中将 $U_3$ 对角化。三个矩阵都是幺正矩阵，故可选取一组共同的标准正交本征向量。用 $\alpha$ 标记其中的一个共同本征向量 $A^{(\alpha)}$，将它对应的三个本征值写成相位因子
-\begin{equation}
-U_j A^{(\alpha)}=\mathrm e^{\ii\theta_j^{(\alpha)}(u,v)}A^{(\alpha)},
-\qquad j=1,2,3.
-\label{eq:gas3-eigenphases}
-\end{equation}
-由于 $w=u+v$，在给定 $c$ 时，各矩阵只依赖于两个波数差 $u,v$。将式 \eqref{eq:gas3-eigenphases} 与周期边界条件 \eqref{eq:gas3-joint} 比较，得到
-\begin{equation}
-k_jL=2\pi n_j+\theta_j^{(\alpha)}(u,v),\qquad n_j\in\mathbb Z,\quad j=1,2,3.
-\label{eq:gas3-quantization}
-\end{equation}
-三个相位要从同一个 $\alpha$ 读出。另一方面，计算相位所用的 $u,v$ 又由待求的波数决定。例如，将第一式减去第二式，再将第二式减去第三式，得到
-\begin{equation}
-\begin{aligned}
-uL&=2\pi(n_1-n_2)+\theta_1^{(\alpha)}(u,v)-\theta_2^{(\alpha)}(u,v),\\
-vL&=2\pi(n_2-n_3)+\theta_2^{(\alpha)}(u,v)-\theta_3^{(\alpha)}(u,v).
-\end{aligned}
-\label{eq:gas3-differences}
-\end{equation}
-这两个方程一般是关于 $u,v$ 的非线性方程。选定同一组共同本征相位和整数 $n_1,n_2,n_3$，求得 $u,v$ 后，由式 \eqref{eq:gas3-quantization} 的第二式确定 $k_2$，再取 $k_1=k_2+u$、$k_3=k_2-v$。这样求得的波数要与计算矩阵时使用的波数差一致。最后由式 \eqref{eq:gas3-energy} 求出能量，由相应的共同本征向量 $A^{(\alpha)}$ 构造六个振幅。
-
-\medskip
 \noindent\textbf{总动量的量子化}\par\nopagebreak[4]
 虽然各个波数的求解需要知道共同本征相位，但它们的和可以直接确定。对满足式 \eqref{eq:gas3-joint} 的非零向量 $A$，由式 \eqref{eq:gas3-commute} 得
 \begin{align}
@@ -38727,6 +38700,1583 @@ A=U_1U_2U_3A
 \boxed{P_{\mathrm{tot}}=\hbar(k_1+k_2+k_3)=\frac{2\pi\hbar}{L}M,\qquad M\in\mathbb Z.}
 \label{eq:gas3-total-momentum}
 \end{equation}
+\end{conclusion}
+
+\medskip
+\noindent\textbf{自旋空间的分解}\par\nopagebreak[4]
+
+下面具体求解式 \eqref{eq:gas3-joint} 中的共同本征值问题
+\begin{equation}
+U_jA=\mathrm e^{\ii k_jL}A,\qquad j=1,2,3.
+\end{equation}
+其中 $A=A_{123}\in\mathcal V=(\mathbb C^2)^{\otimes3}$ 为八维自旋向量。由于 Hamilton 算子中不显含自旋，在未施加交换反对称性限制的张量积空间上，记第 $j$ 个电子的自旋算子为 $\vec S_j=(S_{jx},S_{jy},S_{jz})$，则
+\begin{equation}
+[H_L,\vec S_j]=0,\qquad j=1,2,3.
+\end{equation}
+特别地，总自旋的 $z$ 分量
+\begin{equation}
+S_z=S_{1z}+S_{2z}+S_{3z}
+\end{equation}
+是守恒量。另一方面，自旋交换算子 $P_{ij}$ 只交换两个自旋因子，并不改变自旋向上与自旋向下的电子数目，故
+\begin{equation}
+[P_{ij},S_z]=0,\qquad
+[X_{ij},S_z]=0,\qquad
+[U_j,S_z]=0.
+\end{equation}
+因此，可以按照 $S_z$ 的本征值分别求解各个自旋子空间中的共同本征值问题。
+
+记 $S_z$ 的本征值为 $M_S\hbar$，则八维自旋空间可以分解为
+\begin{equation}
+\mathcal V
+=\mathcal V_{3/2}\oplus\mathcal V_{1/2}
+\oplus\mathcal V_{-1/2}\oplus\mathcal V_{-3/2},
+\end{equation}
+其中
+\begin{align}
+\mathcal V_{3/2}
+&=\operatorname{span}\{\ket{\uparrow\uparrow\uparrow}\},
+\nonumber\\
+\mathcal V_{1/2}
+&=\operatorname{span}\{
+\ket{\downarrow\uparrow\uparrow},
+\ket{\uparrow\downarrow\uparrow},
+\ket{\uparrow\uparrow\downarrow}\},
+\nonumber\\
+\mathcal V_{-1/2}
+&=\operatorname{span}\{
+\ket{\uparrow\downarrow\downarrow},
+\ket{\downarrow\uparrow\downarrow},
+\ket{\downarrow\downarrow\uparrow}\},
+\nonumber\\
+\mathcal V_{-3/2}
+&=\operatorname{span}\{\ket{\downarrow\downarrow\downarrow}\}.
+\end{align}
+相应的维数分解为
+\begin{equation}
+\boxed{8=1+3+3+1}.
+\end{equation}
+由于同时将所有电子的自旋反向并不改变 $P_{ij}$ 的作用，只需分别讨论一个一维子空间和一个三维子空间。
+
+\medskip
+\noindent\textbf{一维自旋子空间：完全极化的情形}\par\nopagebreak[4]
+
+先考虑三个电子的自旋全部向上或全部向下的情形，即
+\begin{equation}
+A\in\mathbb C\ket{\uparrow\uparrow\uparrow}
+\qquad\text{或}\qquad
+A\in\mathbb C\ket{\downarrow\downarrow\downarrow}.
+\end{equation}
+此时，交换任意两个电子的自旋均不改变自旋态，因此 $P_{ij}A=A$。利用式 \eqref{eq:gas3-X}，有
+\begin{align}
+X_{ij}A
+&=\frac{(k_i-k_j)I-\ii cP_{ij}}
+{k_i-k_j-\ii c}A
+\nonumber\\
+&=\frac{(k_i-k_j)A-\ii cA}
+{k_i-k_j-\ii c}
+=A.
+\end{align}
+从而
+\begin{align}
+U_1A&=X_{12}X_{13}A=A,
+\nonumber\\
+U_2A&=X_{23}X_{21}A=A,
+\nonumber\\
+U_3A&=X_{31}X_{32}A=A.
+\end{align}
+代入周期边界条件 \eqref{eq:gas3-joint}，得到
+\begin{equation}
+\mathrm e^{\ii k_jL}=1
+\quad\Longrightarrow\quad
+\boxed{k_j=\frac{2\pi n_j}{L}},
+\qquad n_j\in\mathbb Z,\quad j=1,2,3.
+\end{equation}
+
+这一结果与两电子问题中的自旋三重态类似。由于自旋波函数完全对称，空间波函数必须完全反对称，因而在任意两个电子的位置重合时均有
+\begin{equation}
+\left.\Psi(x_1,x_2,x_3)\right|_{x_i=x_j}=0.
+\end{equation}
+因此，$\delta$ 势相互作用对这一自旋态不起作用。取归一化的单电子平面波 $\varphi_j(x)=L^{-1/2}\mathrm e^{\ii k_jx}$，则三个电子的波函数可以直接写成 Slater 行列式
+\begin{equation}
+\Psi(x_1,x_2,x_3)
+=\frac{1}{\sqrt{3!}}
+\begin{vmatrix}
+\varphi_1(x_1)&\varphi_2(x_1)&\varphi_3(x_1)\\
+\varphi_1(x_2)&\varphi_2(x_2)&\varphi_3(x_2)\\
+\varphi_1(x_3)&\varphi_2(x_3)&\varphi_3(x_3)
+\end{vmatrix}
+\chi_{\mathrm{sym}},
+\end{equation}
+其中 $\chi_{\mathrm{sym}}$ 为相应的归一化对称自旋态，三个整数 $n_1,n_2,n_3$ 必须互不相同。
+
+\medskip
+\noindent\textbf{三维自旋子空间：两个自旋向上、一个自旋向下}\par\nopagebreak[4]
+
+考虑 $M_S=1/2$ 的三维自旋子空间，按照自旋向下的电子所处的位置，依次选取基函数
+\begin{equation}
+\chi_1=\ket{\downarrow\uparrow\uparrow},\qquad
+\chi_2=\ket{\uparrow\downarrow\uparrow},\qquad
+\chi_3=\ket{\uparrow\uparrow\downarrow}.
+\end{equation}
+任意自旋振幅可以表示为
+\begin{equation}
+A=a_1\chi_1+a_2\chi_2+a_3\chi_3
+\quad\longleftrightarrow\quad
+\begin{pmatrix}
+a_1\\a_2\\a_3
+\end{pmatrix}.
+\label{eq:gas3-spin-vector}
+\end{equation}
+由于
+\begin{align}
+P_{12}A&=a_2\chi_1+a_1\chi_2+a_3\chi_3,
+\nonumber\\
+P_{23}A&=a_1\chi_1+a_3\chi_2+a_2\chi_3,
+\nonumber\\
+P_{31}A&=a_3\chi_1+a_2\chi_2+a_1\chi_3,
+\end{align}
+故三个自旋交换算子在上述基底下的矩阵表示分别为
+\begin{equation}
+P_{12}=
+\begin{pmatrix}
+0&1&0\\
+1&0&0\\
+0&0&1
+\end{pmatrix},
+\qquad
+P_{23}=
+\begin{pmatrix}
+1&0&0\\
+0&0&1\\
+0&1&0
+\end{pmatrix},
+\qquad
+P_{31}=
+\begin{pmatrix}
+0&0&1\\
+0&1&0\\
+1&0&0
+\end{pmatrix}.
+\label{eq:gas3-spin-permutations}
+\end{equation}
+
+首先考虑特殊情形 $a_1=a_2=a_3$。此时 $P_{ij}A=A$，对应于完全对称的自旋态
+\begin{equation}
+\chi_{\mathrm{sym}}
+=\frac{1}{\sqrt3}
+\left(
+\ket{\downarrow\uparrow\uparrow}
++\ket{\uparrow\downarrow\uparrow}
++\ket{\uparrow\uparrow\downarrow}
+\right).
+\end{equation}
+这一情形仍然归结为前面讨论过的无相互作用问题。
+
+其余两个线性无关的自旋态可以在上述完全对称态的正交补空间中选取。由正交条件
+\begin{equation}
+\braket{\chi_{\mathrm{sym}}}{A}
+=\frac{1}{\sqrt3}(a_1+a_2+a_3)=0
+\end{equation}
+得到
+\begin{equation}
+\boxed{a_1+a_2+a_3=0}.
+\label{eq:gas3-spin-orthogonal}
+\end{equation}
+由于各个 $P_{ij}$ 均保持分量之和不变，这一二维子空间在 $X_{ij}$ 和 $U_j$ 的作用下也保持不变。
+
+\medskip
+\noindent\textbf{求解 $U_1$ 的特征方程}\par\nopagebreak[4]
+
+沿用前面的记号 $u=k_1-k_2$，$v=k_2-k_3$，$w=k_1-k_3=u+v$。由式 \eqref{eq:gas3-X} 及式 \eqref{eq:gas3-U1}，
+\begin{align}
+U_1
+&=X_{12}X_{13}
+\nonumber\\
+&=\frac{uI-\ii cP_{12}}{u-\ii c}
+\frac{wI-\ii cP_{13}}{w-\ii c}.
+\end{align}
+记 $D=(u-\ii c)(w-\ii c)$，将式 \eqref{eq:gas3-spin-permutations} 中的矩阵表示代入，得到
+\begin{align}
+U_1
+&=\frac{1}{D}
+\begin{pmatrix}
+u&-\ii c&0\\
+-\ii c&u&0\\
+0&0&u-\ii c
+\end{pmatrix}
+\begin{pmatrix}
+w&0&-\ii c\\
+0&w-\ii c&0\\
+-\ii c&0&w
+\end{pmatrix}
+\nonumber\\
+&=\frac{1}{D}
+\begin{pmatrix}
+uw&-\ii c(w-\ii c)&-\ii cu\\
+-\ii cw&u(w-\ii c)&-c^2\\
+-\ii c(u-\ii c)&0&w(u-\ii c)
+\end{pmatrix}.
+\label{eq:gas3-U1-matrix}
+\end{align}
+
+设 $U_1$ 的特征值为 $z$，即 $U_1A=zA$。已知完全对称态 $(1,1,1)^{\mathrm T}$ 对应于特征值 $z=1$，故其特征多项式必含有因子 $z-1$。记另外两个特征值为 $z_+,z_-$，则
+\begin{equation}
+\det(zI-U_1)
+=(z-1)\left[z^2-(z_++z_-)z+z_+z_-\right].
+\end{equation}
+由矩阵的迹和行列式分别得到
+\begin{align}
+z_++z_-
+&=\operatorname{tr}U_1-1
+\nonumber\\
+&=\frac{uw+u(w-\ii c)+w(u-\ii c)}{D}-1
+\nonumber\\
+&=\frac{3uw-\ii c(u+w)-(u-\ii c)(w-\ii c)}{D}
+\nonumber\\
+&=\frac{2uw+c^2}{D}.
+\end{align}
+另一方面，
+\begin{align}
+\det X_{12}
+&=\frac{(u-\ii c)(u^2+c^2)}{(u-\ii c)^3}
+=\frac{u+\ii c}{u-\ii c},
+\nonumber\\
+\det X_{13}
+&=\frac{(w-\ii c)(w^2+c^2)}{(w-\ii c)^3}
+=\frac{w+\ii c}{w-\ii c},
+\nonumber\\
+z_+z_-
+&=\det U_1
+=\det X_{12}\det X_{13}
+\nonumber\\
+&=\frac{(u+\ii c)(w+\ii c)}{D}.
+\end{align}
+因此，除去已知的特征值 $z=1$ 后，其余两个特征值满足二次方程
+\begin{equation}
+\boxed{
+Dz^2-(2uw+c^2)z+(u+\ii c)(w+\ii c)=0
+}.
+\label{eq:gas3-z-polynomial}
+\end{equation}
+
+\medskip
+\noindent\textbf{引入辅助参数 $\lambda$}\par\nopagebreak[4]
+
+按照 C.~N.~Yang 的处理方法，对于 $c\neq0$，作如下代换
+\begin{equation}
+\boxed{
+z=\frac{k_1-\lambda+\ii c/2}
+{k_1-\lambda-\ii c/2}
+}.
+\label{eq:gas3-lambda-substitution}
+\end{equation}
+记 $t=k_1-\lambda$，将式 \eqref{eq:gas3-lambda-substitution} 代入式 \eqref{eq:gas3-z-polynomial}，并乘以 $(t-\ii c/2)^2$，得到
+\begin{align}
+0
+&=(u-\ii c)(w-\ii c)
+\left(t+\frac{\ii c}{2}\right)^2
+\nonumber\\
+&\quad-(2uw+c^2)
+\left(t^2+\frac{c^2}{4}\right)
+\nonumber\\
+&\quad+(u+\ii c)(w+\ii c)
+\left(t-\frac{\ii c}{2}\right)^2
+\nonumber\\
+&=2(uw-c^2)\left(t^2-\frac{c^2}{4}\right)
++2c^2(u+w)t
+\nonumber\\
+&\quad-(2uw+c^2)\left(t^2+\frac{c^2}{4}\right)
+\nonumber\\
+&=-c^2\left[
+3t^2-2(u+w)t+uw-\frac{c^2}{4}
+\right].
+\end{align}
+于是
+\begin{equation}
+3t^2-2(u+w)t+uw-\frac{c^2}{4}=0.
+\end{equation}
+利用
+\begin{equation}
+t=k_1-\lambda,\qquad
+t-u=k_2-\lambda,\qquad
+t-w=k_3-\lambda,
+\end{equation}
+可将上式改写成关于三个波数的对称形式
+\begin{align}
+0
+&=t(t-u)+(t-u)(t-w)+(t-w)t-\frac{c^2}{4}
+\nonumber\\
+&=(k_1-\lambda)(k_2-\lambda)
++(k_2-\lambda)(k_3-\lambda)
+\nonumber\\
+&\quad+(k_3-\lambda)(k_1-\lambda)
+-\frac{c^2}{4}.
+\label{eq:gas3-lambda-symmetric}
+\end{align}
+展开得到关于辅助参数 $\lambda$ 的二次方程
+\begin{equation}
+\boxed{
+3\lambda^2-2(k_1+k_2+k_3)\lambda
++k_1k_2+k_2k_3+k_3k_1-\frac{c^2}{4}=0
+}.
+\label{eq:gas3-lambda-polynomial}
+\end{equation}
+解得
+\begin{align}
+\lambda_\pm
+&=\frac{k_1+k_2+k_3}{3}
+\nonumber\\
+&\quad\pm\frac13
+\sqrt{
+k_1^2+k_2^2+k_3^2
+-k_1k_2-k_2k_3-k_3k_1+\frac{3c^2}{4}
+}.
+\label{eq:gas3-lambda-roots}
+\end{align}
+相应地，$U_1$ 的另外两个特征值为
+\begin{equation}
+z_\pm=
+\frac{k_1-\lambda_\pm+\ii c/2}
+{k_1-\lambda_\pm-\ii c/2}.
+\end{equation}
+
+\medskip
+\noindent\textbf{求解相应的特征向量}\par\nopagebreak[4]
+
+对于 $\lambda=\lambda_\pm$，将相应的特征值 $z$ 代入 $U_1A=zA$。取 $a_1=1$，由式 \eqref{eq:gas3-U1-matrix} 的第三行得到
+\begin{align}
+-\ii c(u-\ii c)+w(u-\ii c)a_3
+&=z(u-\ii c)(w-\ii c)a_3,
+\nonumber\\
+-\ii c+wa_3&=z(w-\ii c)a_3,
+\nonumber\\
+a_3&=\frac{-\ii c}{z(w-\ii c)-w}.
+\end{align}
+代入式 \eqref{eq:gas3-lambda-substitution}，得到
+\begin{align}
+a_3
+&=\frac{-\ii c(k_1-\lambda-\ii c/2)}
+{(k_1-\lambda+\ii c/2)(w-\ii c)
+-w(k_1-\lambda-\ii c/2)}
+\nonumber\\
+&=\frac{-\ii c(k_1-\lambda-\ii c/2)}
+{-\ii c(k_1-\lambda-w+\ii c/2)}
+\nonumber\\
+&=\frac{k_1-\lambda-\ii c/2}
+{k_3-\lambda+\ii c/2}.
+\label{eq:gas3-a3}
+\end{align}
+再由正交条件 \eqref{eq:gas3-spin-orthogonal}，有
+\begin{align}
+a_2
+&=-1-a_3
+\nonumber\\
+&=-\frac{k_1+k_3-2\lambda}
+{k_3-\lambda+\ii c/2}.
+\end{align}
+利用式 \eqref{eq:gas3-lambda-symmetric}，可以进一步得到
+\begin{align}
+&\left(k_1-\lambda+\frac{\ii c}{2}\right)
+\left(k_3-\lambda+\frac{\ii c}{2}\right)
+\nonumber\\
+&\quad=(k_1-\lambda)(k_3-\lambda)
+-\frac{c^2}{4}
++\frac{\ii c}{2}(k_1+k_3-2\lambda)
+\nonumber\\
+&\quad=-(k_1+k_3-2\lambda)
+\left(k_2-\lambda-\frac{\ii c}{2}\right).
+\end{align}
+因此
+\begin{equation}
+a_2
+=-\frac{k_1+k_3-2\lambda}
+{k_3-\lambda+\ii c/2}
+=\frac{k_1-\lambda+\ii c/2}
+{k_2-\lambda-\ii c/2}.
+\label{eq:gas3-a2}
+\end{equation}
+于是，得到与 $\lambda_\pm$ 相对应的两个未归一化特征向量
+\begin{equation}
+\boxed{
+A_\lambda=
+\begin{pmatrix}
+1\\[6pt]
+\displaystyle
+\frac{k_1-\lambda+\ii c/2}
+{k_2-\lambda-\ii c/2}\\[10pt]
+\displaystyle
+\frac{k_1-\lambda-\ii c/2}
+{k_3-\lambda+\ii c/2}
+\end{pmatrix},
+\qquad \lambda=\lambda_\pm
+}.
+\label{eq:gas3-lambda-vector}
+\end{equation}
+
+\medskip
+\noindent\textbf{共同本征向量与波数的确定}\par\nopagebreak[4]
+
+由于 $U_1,U_2,U_3$ 两两对易，且上述两个特征值均为 $U_1$ 的非简并特征值，相应的特征向量 $A_\lambda$ 也是 $U_2,U_3$ 的特征向量。
+
+先考虑 $U_2=X_{23}X_{21}$。由 $v=k_2-k_3$ 和 $-u=k_2-k_1$，有
+\begin{align}
+U_2
+&=\frac{vI-\ii cP_{23}}{v-\ii c}
+\frac{uI+\ii cP_{12}}{u+\ii c}
+\nonumber\\
+&=\frac{1}{(v-\ii c)(u+\ii c)}
+\begin{pmatrix}
+v-\ii c&0&0\\
+0&v&-\ii c\\
+0&-\ii c&v
+\end{pmatrix}
+\begin{pmatrix}
+u&\ii c&0\\
+\ii c&u&0\\
+0&0&u+\ii c
+\end{pmatrix}.
+\end{align}
+设 $U_2A_\lambda=z_2A_\lambda$。由于 $a_1=1$，只需考察矩阵乘积的第一行，
+\begin{align}
+z_2
+&=\frac{u+\ii ca_2}{u+\ii c}
+\nonumber\\
+&=\frac{
+u(k_2-\lambda-\ii c/2)
++\ii c(k_1-\lambda+\ii c/2)}
+{(u+\ii c)(k_2-\lambda-\ii c/2)}
+\nonumber\\
+&=\frac{
+(u+\ii c)(k_2-\lambda+\ii c/2)}
+{(u+\ii c)(k_2-\lambda-\ii c/2)}
+\nonumber\\
+&=\frac{k_2-\lambda+\ii c/2}
+{k_2-\lambda-\ii c/2}.
+\end{align}
+
+对于 $U_3$，利用前面已经证明的关系 $U_1U_2U_3=I$，有
+\begin{equation}
+z_3=\frac{1}{z_1z_2}
+=\frac{(k_1-\lambda-\ii c/2)(k_2-\lambda-\ii c/2)}
+{(k_1-\lambda+\ii c/2)(k_2-\lambda+\ii c/2)}.
+\end{equation}
+另一方面，将式 \eqref{eq:gas3-lambda-symmetric} 乘以 $\ii c$，可得
+\begin{align}
+&\prod_{j=1}^3\left(k_j-\lambda+\frac{\ii c}{2}\right)
+-\prod_{j=1}^3\left(k_j-\lambda-\frac{\ii c}{2}\right)
+\nonumber\\
+&\quad=\ii c\left[
+\sum_{1\leq i<j\leq3}(k_i-\lambda)(k_j-\lambda)
+-\frac{c^2}{4}
+\right]=0.
+\end{align}
+因此
+\begin{equation}
+z_3=\frac{k_3-\lambda+\ii c/2}
+{k_3-\lambda-\ii c/2}.
+\end{equation}
+综上，对于 $\lambda=\lambda_\pm$，三个算子的共同本征值方程具有统一的形式
+\begin{equation}
+U_jA_\lambda
+=\frac{k_j-\lambda+\ii c/2}
+{k_j-\lambda-\ii c/2}A_\lambda,
+\qquad j=1,2,3.
+\label{eq:gas3-common-eigenvector}
+\end{equation}
+
+\begin{conclusion}[三电子系统的波数方程与能量]
+对于两个自旋向上、一个自旋向下的情形，在完全对称自旋态的正交补空间中，将式 \eqref{eq:gas3-common-eigenvector} 与周期边界条件 \eqref{eq:gas3-joint} 比较，得到
+\begin{equation}
+\boxed{
+\mathrm e^{\ii k_jL}
+=\frac{k_j-\lambda+\ii c/2}
+{k_j-\lambda-\ii c/2},
+\qquad j=1,2,3
+}.
+\label{eq:gas3-yang-equations}
+\end{equation}
+其中辅助参数 $\lambda$ 满足
+\begin{equation}
+3\lambda^2-2(k_1+k_2+k_3)\lambda
++k_1k_2+k_2k_3+k_3k_1-\frac{c^2}{4}=0.
+\end{equation}
+给定圆周长度 $L$ 和相互作用强度 $c=mg/\hbar^2$，联立上述方程求解允许的 $k_1,k_2,k_3$ 和 $\lambda$，相应的能量为
+\begin{equation}
+\boxed{
+E=\frac{\hbar^2}{2m}(k_1^2+k_2^2+k_3^2)
+}.
+\end{equation}
+将所有电子的自旋同时反向，即得到一个自旋向上、两个自旋向下的情形，其波数方程与能量表达式完全相同。
+\end{conclusion}
+
+\subsection{\texorpdfstring{$N$}{N} 电子的情形}
+
+考虑长度为 $L$、具有周期边界条件的一维电子气。设系统中共有 $N$ 个电子，电子之间具有排斥性的 $\delta$ 势相互作用，则 Hamilton 算符为
+\begin{equation}
+H_N=-\frac{\hbar^2}{2m}\sum_{j=1}^{N}\frac{\partial^2}{\partial x_j^2}
++g\sum_{1\leq i<j\leq N}\delta_L(x_i-x_j),
+\qquad g>0.
+\label{eq:gasN-H}
+\end{equation}
+其中 $\delta_L(x)=\sum_{n\in\mathbb Z}\delta(x+nL)$，仍记 $c=mg/\hbar^2$。
+
+与三个电子的情形类似，构型空间中的碰撞超平面 $x_i=x_j$ 将基本区域 $(0,L)^N$ 分成 $N!$ 个具有不同坐标次序的区域。由于总波函数具有反对称性，只需先在其中一个区域
+\begin{equation}
+\mathcal D_N=\{(x_1,\ldots,x_N)\mid 0<x_1<x_2<\cdots<x_N<L\}
+\label{eq:gasN-sector}
+\end{equation}
+内求解，再利用反对称性将所得结果延拓至其余区域。
+
+在 $\mathcal D_N$ 内，各电子之间没有发生碰撞，相互作用势为零。将三个电子情形下的式 \eqref{eq:gas3-bethe} 推广至 $N$ 个电子，作如下坐标 Bethe 假设。
+
+\begin{definition}[坐标 Bethe 假设]
+给定 $N$ 个互异的实波数 $k_1,\ldots,k_N$，在区域 $\mathcal D_N$ 内取
+\begin{equation}
+\boxed{
+\psi(x_1,\ldots,x_N)
+=\sum_{\sigma\in S_N}A_\sigma
+\exp\left(\ii\sum_{a=1}^{N}k_{\sigma(a)}x_a\right)
+}.
+\label{eq:gasN-bethe}
+\end{equation}
+其中 $S_N$ 为 $N$ 阶对称群，每个振幅 $A_\sigma$ 均属于 $N$ 个电子的自旋空间
+\begin{equation}
+\mathcal V_N=(\mathbb C^2)^{\otimes N}
+\simeq\mathbb C^{2^N}.
+\end{equation}
+\end{definition}
+
+将排列 $\sigma$ 简记为 $\sigma=a_1a_2\cdots a_N$，即 $\sigma(j)=a_j$，则相应的一项为
+\begin{equation}
+A_{a_1a_2\cdots a_N}
+\mathrm e^{\ii(k_{a_1}x_1+k_{a_2}x_2+\cdots+k_{a_N}x_N)}.
+\end{equation}
+振幅的下标 $a_1a_2\cdots a_N$ 表示各个位置所对应的波数编号，而每个振幅本身均包含完整的 $2^N$ 个自旋分量，即
+\begin{equation}
+A_\sigma=
+\sum_{s_1,\ldots,s_N\in\{\uparrow,\downarrow\}}
+A_\sigma^{s_1\cdots s_N}\ket{s_1\cdots s_N}.
+\end{equation}
+因此，式 \eqref{eq:gasN-bethe} 中的 $N!$ 项对应于同一个坐标区域内 $N$ 个波数的所有可能排列。由于排列不改变波数之和及其平方和，所有平面波具有相同的能量和总动量，
+\begin{equation}
+E=\frac{\hbar^2}{2m}\sum_{j=1}^{N}k_j^2,
+\qquad
+P_{\mathrm{tot}}=\hbar\sum_{j=1}^{N}k_j.
+\label{eq:gasN-energy}
+\end{equation}
+
+\medskip
+\noindent\textbf{置换群与相邻电子的碰撞}\par\nopagebreak[4]
+
+在一维空间中，两个位置不相邻的电子若要交换其先后次序，必然要经过一系列相邻电子的碰撞。因此，为了建立各个振幅 $A_\sigma$ 之间的关系，首先考察置换群 $S_N$ 中的相邻换位。
+
+记 $\tau_a=(a\;\;a+1)\in S_N$，其中 $a=1,\ldots,N-1$。约定在排列 $\sigma$ 的右侧乘以 $\tau_a$ 表示交换排列中第 $a$ 和第 $a+1$ 个位置上的元素，即
+\begin{equation}
+\sigma\tau_a
+=(a_1,\ldots,a_{a+1},a_a,\ldots,a_N).
+\end{equation}
+
+\begin{proposition}[对称群的相邻换位]
+对称群 $S_N$ 可由 $N-1$ 个相邻换位 $\tau_1,\ldots,\tau_{N-1}$ 生成，其生成元满足
+\begin{align}
+\tau_a^2&=e,
+\nonumber\\
+\tau_a\tau_b&=\tau_b\tau_a,
+\qquad |a-b|>1,
+\nonumber\\
+\tau_a\tau_{a+1}\tau_a
+&=\tau_{a+1}\tau_a\tau_{a+1}.
+\label{eq:gasN-permutation-relations}
+\end{align}
+其中 $e$ 为恒等置换。
+\end{proposition}
+
+\begin{proof}
+对于任意排列，首先通过相邻换位将元素 $1$ 移至第一个位置，再将元素 $2$ 移至第二个位置，依此类推，经过有限次相邻换位即可得到恒等排列。将上述过程逆向进行，便可由恒等排列得到任意给定的排列。
+
+特别地，对于任意 $a<b$，交换第 $a$ 和第 $b$ 个位置的换位可分解为
+\begin{equation}
+(a\;\;b)
+=\tau_a\tau_{a+1}\cdots\tau_{b-2}
+\tau_{b-1}
+\tau_{b-2}\cdots\tau_{a+1}\tau_a.
+\end{equation}
+
+连续两次交换相同的两个位置，排列恢复原状，故 $\tau_a^2=e$。当 $|a-b|>1$ 时，两次换位所涉及的位置互不重叠，因而交换次序不影响最终结果。
+
+最后，考察三个连续位置上的元素 $(p,q,r)$，分别进行以下两组换位，
+\begin{align}
+(p,q,r)
+&\xrightarrow{\tau_a}(q,p,r)
+\xrightarrow{\tau_{a+1}}(q,r,p)
+\xrightarrow{\tau_a}(r,q,p),
+\nonumber\\
+(p,q,r)
+&\xrightarrow{\tau_{a+1}}(p,r,q)
+\xrightarrow{\tau_a}(r,p,q)
+\xrightarrow{\tau_{a+1}}(r,q,p).
+\end{align}
+两组换位均交换了第一个和第三个元素，而其余位置保持不变，故 $\tau_a\tau_{a+1}\tau_a=\tau_{a+1}\tau_a\tau_{a+1}$。
+\end{proof}
+
+与波数排列上的换位相对应，在自旋空间 $\mathcal V_N$ 上引入交换算子 $P_{a,a+1}$，其作用为
+\begin{equation}
+P_{a,a+1}\ket{s_1\cdots s_a s_{a+1}\cdots s_N}
+=\ket{s_1\cdots s_{a+1}s_a\cdots s_N}.
+\end{equation}
+以下简记 $P_a=P_{a,a+1}$。显然，这些算子同样满足
+\begin{align}
+P_a^2&=I,
+\nonumber\\
+P_aP_b&=P_bP_a,\qquad |a-b|>1,
+\nonumber\\
+P_aP_{a+1}P_a&=P_{a+1}P_aP_{a+1}.
+\label{eq:gasN-spin-permutation}
+\end{align}
+
+现考虑碰撞面 $x_a=x_{a+1}$，并假设其余电子均未发生碰撞。对于排列 $\sigma$ 与 $\sigma\tau_a$ 所对应的两项，记 $p=k_{\sigma(a)}$、$q=k_{\sigma(a+1)}$，则可以提取其余 $N-2$ 个电子所对应的公共平面波因子，
+\begin{align}
+&\exp\left(\ii\sum_{b\neq a,a+1}k_{\sigma(b)}x_b\right)
+\nonumber\\
+&\quad\times
+\left[
+A_\sigma\mathrm e^{\ii(px_a+qx_{a+1})}
++A_{\sigma\tau_a}\mathrm e^{\ii(qx_a+px_{a+1})}
+\right].
+\end{align}
+方括号中的表达式具有与两电子碰撞问题完全相同的形式。由于相互作用仅涉及第 $a$ 和第 $a+1$ 个位置，将两电子问题中的自旋交换算子 $P$ 换为 $P_a$，便得到
+\begin{equation}
+\boxed{
+A_{\sigma\tau_a}
+=Y_a\bigl(k_{\sigma(a)}-k_{\sigma(a+1)}\bigr)A_\sigma,
+\qquad
+Y_a(u)=-\frac{uP_a+\ii cI}{u+\ii c}
+}.
+\label{eq:gasN-adjacent}
+\end{equation}
+其中 $Y_a(u)$ 在其余 $N-2$ 个自旋因子上作恒等作用。
+
+\medskip
+\noindent\textbf{碰撞矩阵的相容性与 Yang--Baxter 方程}\par\nopagebreak[4]
+
+由于同一个排列可以分解为不同的相邻换位之积，由式 \eqref{eq:gasN-adjacent} 计算得到的振幅必须与所选取的分解方式无关。为此，需要验证碰撞矩阵满足与式 \eqref{eq:gasN-permutation-relations} 相对应的三组关系。
+
+\begin{proposition}[碰撞矩阵的相容性关系]
+对于式 \eqref{eq:gasN-adjacent} 定义的碰撞矩阵，有
+\begin{align}
+Y_a(-u)Y_a(u)&=I,
+\label{eq:gasN-inverse}
+\end{align}
+\begin{equation}
+Y_a(u)Y_b(v)=Y_b(v)Y_a(u),
+\qquad |a-b|>1,
+\label{eq:gasN-distant}
+\end{equation}
+以及 Yang--Baxter 方程
+\begin{equation}
+\boxed{
+Y_a(v)Y_{a+1}(u+v)Y_a(u)
+=Y_{a+1}(u)Y_a(u+v)Y_{a+1}(v)
+}.
+\label{eq:gasN-YB}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+首先，交换两个相邻的波数后，二者的波数差由 $u$ 变为 $-u$。利用 $P_a^2=I$，得到
+\begin{align}
+Y_a(-u)Y_a(u)
+&=\frac{(-uP_a+\ii cI)(uP_a+\ii cI)}
+{(-u+\ii c)(u+\ii c)}
+\nonumber\\
+&=\frac{-u^2P_a^2-c^2I}{-u^2-c^2}
+=I.
+\end{align}
+因而连续两次交换同一对波数，振幅恢复原状。
+
+其次，当 $|a-b|>1$ 时，两次碰撞分别涉及两对互不重叠的电子。第一次碰撞不会改变第二次碰撞所涉及的波数差。由 $P_aP_b=P_bP_a$，得到
+\begin{align}
+Y_a(u)Y_b(v)
+&=\frac{(uP_a+\ii cI)(vP_b+\ii cI)}
+{(u+\ii c)(v+\ii c)}
+\nonumber\\
+&=\frac{uvP_aP_b+\ii c(uP_a+vP_b)-c^2I}
+{(u+\ii c)(v+\ii c)}
+\nonumber\\
+&=\frac{uvP_bP_a+\ii c(uP_a+vP_b)-c^2I}
+{(u+\ii c)(v+\ii c)}
+\nonumber\\
+&=Y_b(v)Y_a(u).
+\end{align}
+这一关系在三个电子的情形下尚未出现。当 $N\geq4$ 时，例如第一个电子与第二个电子之间的碰撞，以及第三个电子与第四个电子之间的碰撞，二者的先后次序可以交换。
+
+最后，考虑第 $a,a+1,a+2$ 个位置所对应的三个波数 $p,q,r$，记 $u=p-q$、$v=q-r$，则 $p-r=u+v$。将三个波数的次序由 $(p,q,r)$ 变为 $(r,q,p)$，可以通过以下两条途径实现，
+\begin{align}
+(p,q,r)
+&\xrightarrow{Y_a(u)}(q,p,r)
+\xrightarrow{Y_{a+1}(u+v)}(q,r,p)
+\xrightarrow{Y_a(v)}(r,q,p),
+\nonumber\\
+(p,q,r)
+&\xrightarrow{Y_{a+1}(v)}(p,r,q)
+\xrightarrow{Y_a(u+v)}(r,p,q)
+\xrightarrow{Y_{a+1}(u)}(r,q,p).
+\end{align}
+相应的振幅变换分别为
+\begin{align}
+A'&=Y_a(v)Y_{a+1}(u+v)Y_a(u)A,
+\nonumber\\
+A''&=Y_{a+1}(u)Y_a(u+v)Y_{a+1}(v)A.
+\end{align}
+上述变换仅涉及三个连续的自旋因子，其余自旋因子均保持不变。因此，在三个电子情形下已经验证的式 \eqref{eq:gas3-braid} 中，将 $P_{12},P_{23}$ 分别换为 $P_a,P_{a+1}$，并在其余自旋空间上张量乘以恒等算子，即得到式 \eqref{eq:gasN-YB}。
+\end{proof}
+
+上述三组关系分别对应于相邻换位的平方关系、不相交换位的对易关系以及三个相邻位置上的编织关系。这三组关系构成相邻换位生成对称群的完整定义关系。因此，给定初始振幅
+\begin{equation}
+A=A_{12\cdots N},
+\label{eq:gasN-reference}
+\end{equation}
+便可利用式 \eqref{eq:gasN-adjacent} 一致地确定其余 $N!-1$ 个振幅。
+
+\medskip
+\noindent\textbf{周期边界条件与自旋因子的循环置换}\par\nopagebreak[4]
+
+将三个电子情形下的循环置换算子推广为
+\begin{equation}
+C=P_{12}P_{23}\cdots P_{N-1,N}.
+\label{eq:gasN-C}
+\end{equation}
+由于算子按从右至左的次序作用，有
+\begin{align}
+C\ket{s_1s_2\cdots s_N}
+&=P_{12}\cdots P_{N-2,N-1}
+\ket{s_1\cdots s_{N-2}s_Ns_{N-1}}
+\nonumber\\
+&=\cdots
+\nonumber\\
+&=\ket{s_Ns_1s_2\cdots s_{N-1}}.
+\end{align}
+即将最后一个自旋因子移至第一个位置，其余自旋因子依次向后移动一个位置。相应地，对任意 $F\in\mathcal V_N$，其分量满足
+\begin{equation}
+(CF)_{s_1s_2\cdots s_N}
+=F_{s_2\cdots s_Ns_1}.
+\label{eq:gasN-C-components}
+\end{equation}
+
+取 $0<x_2<x_3<\cdots<x_N<L$，由第一个坐标的周期边界条件，
+\begin{equation}
+\Psi_{s_1\cdots s_N}(0,x_2,\ldots,x_N)
+=\Psi_{s_1\cdots s_N}(L,x_2,\ldots,x_N).
+\end{equation}
+为了使右端的坐标重新按照从小到大的次序排列，需要将 $(L,s_1)$ 依次与后面的 $N-1$ 个电子交换。每交换一次，总波函数产生一个负号，故
+\begin{align}
+\Psi_{s_1\cdots s_N}(L,x_2,\ldots,x_N)
+&=-\Psi_{s_2s_1s_3\cdots s_N}(x_2,L,x_3,\ldots,x_N)
+\nonumber\\
+&=\cdots
+\nonumber\\
+&=(-1)^{N-1}
+\Psi_{s_2\cdots s_Ns_1}(x_2,\ldots,x_N,L).
+\end{align}
+此时两端的坐标均位于有序区域 $\mathcal D_N$ 的边界上。固定空间坐标 $(x_2,\ldots,x_N,L)$，令
+\begin{equation}
+F=\psi(x_2,\ldots,x_N,L)
+=\sum_{s_1,\ldots,s_N}
+\psi_{s_1\cdots s_N}(x_2,\ldots,x_N,L)
+\ket{s_1\cdots s_N}\in\mathcal V_N.
+\end{equation}
+由式 \eqref{eq:gasN-C-components}，有
+\begin{align}
+\bigl[C\psi(x_2,\ldots,x_N,L)\bigr]_{s_1\cdots s_N}
+&=(CF)_{s_1\cdots s_N}
+\nonumber\\
+&=F_{s_2\cdots s_Ns_1}
+\nonumber\\
+&=\psi_{s_2\cdots s_Ns_1}(x_2,\ldots,x_N,L).
+\end{align}
+将这一关系代入前面由周期边界条件和反对称性得到的分量等式，便有
+\begin{align}
+\psi_{s_1\cdots s_N}(0,x_2,\ldots,x_N)
+&=(-1)^{N-1}
+\psi_{s_2\cdots s_Ns_1}(x_2,\ldots,x_N,L)
+\nonumber\\
+&=(-1)^{N-1}
+\bigl[C\psi(x_2,\ldots,x_N,L)\bigr]_{s_1\cdots s_N}.
+\end{align}
+由于上述关系对任意一组自旋分量均成立，故两个自旋向量相等，即
+\begin{equation}
+\boxed{
+\psi(0,x_2,\ldots,x_N)
+=(-1)^{N-1}C\psi(x_2,\ldots,x_N,L)
+}.
+\label{eq:gasN-boundary}
+\end{equation}
+
+将式 \eqref{eq:gasN-bethe} 代入式 \eqref{eq:gasN-boundary}。对于任意排列 $\sigma=a_1a_2\cdots a_N$，记其循环移位为 $\sigma^\circ=a_2\cdots a_Na_1$。左端对应于排列 $\sigma$ 的一项为
+\begin{equation}
+A_{a_1a_2\cdots a_N}
+\exp\left(\ii\sum_{b=2}^{N}k_{a_b}x_b\right).
+\end{equation}
+右端与之具有相同 $x_2,\ldots,x_N$ 依赖关系的一项对应于排列 $\sigma^\circ$，即
+\begin{equation}
+(-1)^{N-1}CA_{a_2\cdots a_Na_1}
+\exp\left(\ii\sum_{b=2}^{N}k_{a_b}x_b+\ii k_{a_1}L\right).
+\end{equation}
+由于 $\sigma\mapsto\sigma^\circ$ 是 $S_N$ 上的一一对应，将右端求和指标重新排列，得到
+\begin{equation}
+\sum_{\sigma\in S_N}
+\left[
+A_\sigma-(-1)^{N-1}
+\mathrm e^{\ii k_{a_1}L}CA_{\sigma^\circ}
+\right]
+\exp\left(\ii\sum_{b=2}^{N}k_{a_b}x_b\right)=0.
+\end{equation}
+比较各个线性无关的平面波的系数，便得到振幅之间的循环关系
+\begin{equation}
+\boxed{
+A_{a_1a_2\cdots a_N}
+=(-1)^{N-1}\mathrm e^{\ii k_{a_1}L}
+CA_{a_2\cdots a_Na_1}
+}.
+\label{eq:gasN-cycle}
+\end{equation}
+
+\medskip
+\noindent\textbf{由周期边界条件得到联合本征方程}\par\nopagebreak[4]
+
+在三个电子的情形下，我们已经将周期边界条件化为三个算子 $U_1,U_2,U_3$ 的联合本征方程。对于一般的 $N$ 个电子，仍希望将所有振幅用初始振幅 $A=A_{12\cdots N}$ 表示，从而得到 $N$ 个作用在同一自旋空间上的本征方程。
+
+为此，沿用三个电子情形下的记号，定义
+\begin{equation}
+\boxed{
+X_{ij}
+=\frac{(k_i-k_j)I-\ii cP_{ij}}
+{k_i-k_j-\ii c}
+},
+\qquad i\neq j.
+\label{eq:gasN-X}
+\end{equation}
+利用 $P_{ij}^2=I$，有
+\begin{align}
+X_{ij}X_{ji}
+&=\frac{\bigl[(k_i-k_j)I-\ii cP_{ij}\bigr]
+\bigl[(k_i-k_j)I+\ii cP_{ij}\bigr]}
+{(k_i-k_j-\ii c)(k_i-k_j+\ii c)}
+\nonumber\\
+&=\frac{(k_i-k_j)^2I+c^2P_{ij}^2}
+{(k_i-k_j)^2+c^2}
+=I.
+\label{eq:gasN-X-inverse}
+\end{align}
+对于实波数，还有 $X_{ij}^\dagger=X_{ji}=X_{ij}^{-1}$。
+
+需要注意，式 \eqref{eq:gasN-adjacent} 中 $Y_a$ 的下标表示发生碰撞的两个相邻位置，而式 \eqref{eq:gasN-X} 中 $X_{ij}$ 的下标表示参与碰撞的两个波数的编号。为了在这两种记号之间进行转换，引入自旋因子的重排算子
+\begin{equation}
+R_\sigma\ket{s_1\cdots s_N}
+=\ket{s_{\sigma(1)}\cdots s_{\sigma(N)}}.
+\end{equation}
+若 $i=\sigma(a)$、$j=\sigma(a+1)$，则
+\begin{equation}
+R_{\sigma\tau_a}=P_aR_\sigma,
+\qquad
+R_\sigma^{-1}P_aR_\sigma=P_{ij}.
+\label{eq:gasN-R}
+\end{equation}
+第一式表示在完成排列 $\sigma$ 后，再交换第 $a$ 和第 $a+1$ 个位置。第二式表示先按照 $\sigma$ 重新排列自旋因子，交换这两个位置，再将所有自旋因子恢复至原来的编号次序，最终交换的恰好是第 $i,j$ 个自旋因子。
+
+将振幅中的排列符号和自旋因子的重排显式提出，令
+\begin{equation}
+A_\sigma=\operatorname{sgn}(\sigma)R_\sigma\widetilde A_\sigma,
+\qquad
+\widetilde A_{12\cdots N}=A.
+\label{eq:gasN-reordered}
+\end{equation}
+记 $i=\sigma(a)$、$j=\sigma(a+1)$，并令 $u=k_i-k_j$。由式 \eqref{eq:gasN-adjacent}，相邻两个波数交换前后的振幅满足
+\begin{equation}
+A_{\sigma\tau_a}=Y_a(u)A_\sigma.
+\end{equation}
+将式 \eqref{eq:gasN-reordered} 分别代入等式两端，得到
+\begin{equation}
+\operatorname{sgn}(\sigma\tau_a)R_{\sigma\tau_a}
+\widetilde A_{\sigma\tau_a}
+=Y_a(u)\operatorname{sgn}(\sigma)R_\sigma
+\widetilde A_\sigma.
+\end{equation}
+由于 $\tau_a$ 为一次换位，故 $\operatorname{sgn}(\sigma\tau_a)=-\operatorname{sgn}(\sigma)$。再利用式 \eqref{eq:gasN-R} 中的关系 $R_{\sigma\tau_a}=P_aR_\sigma$，约去两端的公共因子 $\operatorname{sgn}(\sigma)$，得到
+\begin{equation}
+-P_aR_\sigma\widetilde A_{\sigma\tau_a}
+=Y_a(u)R_\sigma\widetilde A_\sigma.
+\end{equation}
+由于 $P_a^2=I$，有 $(P_aR_\sigma)^{-1}=R_\sigma^{-1}P_a$。在上式两端左乘 $-R_\sigma^{-1}P_a$，得到
+\begin{align}
+\widetilde A_{\sigma\tau_a}
+&=-R_\sigma^{-1}P_aY_a(u)R_\sigma
+\widetilde A_\sigma
+\nonumber\\
+&=R_\sigma^{-1}P_a
+\frac{uP_a+\ii cI}{u+\ii c}
+R_\sigma\widetilde A_\sigma
+\nonumber\\
+&=R_\sigma^{-1}
+\frac{uP_a^2+\ii cP_a}{u+\ii c}
+R_\sigma\widetilde A_\sigma
+\nonumber\\
+&=\frac{uR_\sigma^{-1}R_\sigma
++\ii cR_\sigma^{-1}P_aR_\sigma}
+{u+\ii c}\widetilde A_\sigma
+\nonumber\\
+&=\frac{uI+\ii cP_{ij}}{u+\ii c}
+\widetilde A_\sigma.
+\end{align}
+最后一步利用了 $R_\sigma^{-1}P_aR_\sigma=P_{ij}$。
+
+另一方面，由式 \eqref{eq:gasN-X} 中 $X_{ij}$ 的定义，注意到 $P_{ji}=P_{ij}$，有
+\begin{align}
+X_{ji}
+&=\frac{(k_j-k_i)I-\ii cP_{ji}}
+{k_j-k_i-\ii c}
+\nonumber\\
+&=\frac{-uI-\ii cP_{ij}}{-u-\ii c}
+\nonumber\\
+&=\frac{uI+\ii cP_{ij}}{u+\ii c}.
+\end{align}
+因此，重新排列自旋因子后的振幅满足
+\begin{equation}
+\boxed{
+\widetilde A_{\sigma\tau_a}
+=X_{ji}\widetilde A_\sigma
+},
+\qquad i=\sigma(a),\quad j=\sigma(a+1).
+\label{eq:gasN-X-exchange}
+\end{equation}
+因此，按照波数编号重新排列自旋因子后，相邻波数的交换关系可以直接用 $X_{ij}$ 表示。
+
+另一方面，由于 $\sigma^\circ$ 是将 $\sigma$ 的第一个元素移至最后一个位置得到的排列，故
+\begin{equation}
+\operatorname{sgn}(\sigma^\circ)
+=(-1)^{N-1}\operatorname{sgn}(\sigma),
+\qquad
+R_{\sigma^\circ}=C^{-1}R_\sigma.
+\end{equation}
+将式 \eqref{eq:gasN-reordered} 代入周期边界条件 \eqref{eq:gasN-cycle}，得到
+\begin{align}
+\operatorname{sgn}(\sigma)R_\sigma\widetilde A_\sigma
+&=(-1)^{N-1}\mathrm e^{\ii k_{a_1}L}
+C\operatorname{sgn}(\sigma^\circ)
+R_{\sigma^\circ}\widetilde A_{\sigma^\circ}
+\nonumber\\
+&=(-1)^{2(N-1)}\mathrm e^{\ii k_{a_1}L}
+\operatorname{sgn}(\sigma)
+CC^{-1}R_\sigma\widetilde A_{\sigma^\circ}.
+\end{align}
+约去两端的公共因子，周期边界条件简化为
+\begin{equation}
+\boxed{
+\widetilde A_{a_1a_2\cdots a_N}
+=\mathrm e^{\ii k_{a_1}L}
+\widetilde A_{a_2\cdots a_Na_1}
+}.
+\label{eq:gasN-reordered-cycle}
+\end{equation}
+
+现固定一个波数 $k_j$，从初始排列 $(1,2,\ldots,N)$ 出发，将编号 $j$ 依次与其左侧的 $j-1,j-2,\ldots,1$ 交换，直至移到第一个位置。所得排列为
+\begin{equation}
+\sigma_j=(j,1,\ldots,j-1,j+1,\ldots,N).
+\end{equation}
+由式 \eqref{eq:gasN-X-exchange}，相应振幅为
+\begin{equation}
+\widetilde A_{\sigma_j}
+=X_{j1}X_{j2}\cdots X_{j,j-1}A.
+\label{eq:gasN-left}
+\end{equation}
+同样，从初始排列出发，将编号 $j$ 依次与其右侧的 $j+1,j+2,\ldots,N$ 交换，直至移到最后一个位置。所得排列恰好为
+\begin{equation}
+\sigma_j^\circ=(1,\ldots,j-1,j+1,\ldots,N,j),
+\end{equation}
+相应振幅为
+\begin{equation}
+\widetilde A_{\sigma_j^\circ}
+=X_{Nj}X_{N-1,j}\cdots X_{j+1,j}A.
+\label{eq:gasN-right}
+\end{equation}
+将式 \eqref{eq:gasN-left} 和式 \eqref{eq:gasN-right} 代入式 \eqref{eq:gasN-reordered-cycle}，得到
+\begin{equation}
+X_{j1}\cdots X_{j,j-1}A
+=\mathrm e^{\ii k_jL}
+X_{Nj}\cdots X_{j+1,j}A.
+\end{equation}
+利用 $X_{ij}^{-1}=X_{ji}$，有
+\begin{align}
+\bigl(X_{Nj}X_{N-1,j}\cdots X_{j+1,j}\bigr)^{-1}
+&=X_{j+1,j}^{-1}\cdots X_{N-1,j}^{-1}X_{Nj}^{-1}
+\nonumber\\
+&=X_{j,j+1}\cdots X_{j,N-1}X_{jN}.
+\end{align}
+将这一逆算子左乘至上述振幅关系的两端，便得到
+\begin{equation}
+X_{j,j+1}\cdots X_{jN}
+X_{j1}\cdots X_{j,j-1}A
+=\mathrm e^{\ii k_jL}A.
+\end{equation}
+
+\begin{conclusion}[$N$ 电子问题的联合本征方程]
+定义作用在自旋空间 $\mathcal V_N$ 上的算子
+\begin{equation}
+\boxed{
+U_j=X_{j,j+1}X_{j,j+2}\cdots X_{jN}
+X_{j1}X_{j2}\cdots X_{j,j-1}
+},
+\label{eq:gasN-U}
+\end{equation}
+其中空乘积约定为恒等算子。周期边界条件给出 $N$ 个联合本征方程
+\begin{equation}
+\boxed{
+U_jA=\mathrm e^{\ii k_jL}A,
+\qquad j=1,\ldots,N.
+}
+\label{eq:gasN-joint}
+\end{equation}
+\end{conclusion}
+
+例如，取 $N=3$，式 \eqref{eq:gasN-U} 分别给出
+\begin{equation}
+U_1=X_{12}X_{13},\qquad
+U_2=X_{23}X_{21},\qquad
+U_3=X_{31}X_{32},
+\end{equation}
+与前面三个电子的结果一致。取 $N=4$，则有
+\begin{align}
+U_1&=X_{12}X_{13}X_{14},
+\nonumber\\
+U_2&=X_{23}X_{24}X_{21},
+\nonumber\\
+U_3&=X_{34}X_{31}X_{32},
+\nonumber\\
+U_4&=X_{41}X_{42}X_{43}.
+\end{align}
+一般而言，$U_j$ 中包含 $N-1$ 个两电子碰撞算子，对应于波数 $k_j$ 绕周期区域一周时依次经过其余所有电子。
+
+与三个电子的情形类似，利用 Yang--Baxter 方程、互不重叠的交换算子之间的对易关系以及 $X_{ij}X_{ji}=I$，可以得到
+\begin{equation}
+[U_i,U_j]=0,\qquad
+U_1U_2\cdots U_N=I.
+\label{eq:gasN-commute}
+\end{equation}
+因此，问题归结为同时求解 $N$ 个相互对易的幺正矩阵的本征值和共同本征向量。
+
+\medskip
+\noindent\textbf{自旋空间的分解与二次 Bethe 展开}\par\nopagebreak[4]
+
+由于 Hamilton 算符不显含自旋，且自旋交换算子 $P_{ij}$ 仅改变各个自旋的排列次序，向上和向下的自旋数目均保持不变。因此，可以按照向下自旋的数目将整个自旋空间分解为若干不变子空间。
+
+设 $N$ 个电子中有 $M$ 个电子的自旋向下，其余 $N-M$ 个电子的自旋向上。记相应的自旋子空间为 $\mathcal V_{N,M}$，则
+\begin{equation}
+\mathcal V_N=\bigoplus_{M=0}^{N}\mathcal V_{N,M},
+\qquad
+\dim\mathcal V_{N,M}=\binom{N}{M}.
+\label{eq:gasN-spin-decomposition}
+\end{equation}
+对于 $N=3$，上述分解即为前面讨论的 $8=1+3+3+1$。
+
+在 $\mathcal V_{N,M}$ 中，可以仅利用向下自旋所在的位置标记一组标准正交基，记为
+\begin{equation}
+\ket{y_1,y_2,\ldots,y_M},
+\qquad
+1\leq y_1<y_2<\cdots<y_M\leq N.
+\end{equation}
+其中 $y_a$ 表示第 $a$ 个向下自旋在自旋乘积基中的位置。例如，当 $N=5$、$M=2$ 时，
+\begin{equation}
+\ket{2,4}=\ket{\uparrow\downarrow\uparrow\downarrow\uparrow}.
+\end{equation}
+于是，初始振幅 $A$ 可以展开为
+\begin{equation}
+A=\sum_{1\leq y_1<\cdots<y_M\leq N}
+\Phi_{\boldsymbol k}(y_1,\ldots,y_M)
+\ket{y_1,\ldots,y_M},
+\label{eq:gasN-spin-amplitude}
+\end{equation}
+其中 $\boldsymbol k=(k_1,\ldots,k_N)$，而 $\Phi_{\boldsymbol k}(y_1,\ldots,y_M)$ 为相应自旋基矢的展开系数。
+
+对于一般的 $N$ 和 $M$，直接求解式 \eqref{eq:gasN-joint} 中的矩阵本征值问题较为复杂。杨振宁采用的方法是对自旋振幅 $\Phi_{\boldsymbol k}$ 再作一次 Bethe 展开，从而将自旋空间中的矩阵本征值问题化为一组关于辅助参数的代数方程。下面直接给出其结果。
+
+当 $M=1$ 时，仅有一个自旋向下。引入辅助参数 $\lambda$，相应的自旋振幅可取为
+\begin{equation}
+\boxed{
+f_{\boldsymbol k}(\lambda,y)
+=\frac{1}{k_y-\lambda-\ii c/2}
+\prod_{j=1}^{y-1}
+\frac{k_j-\lambda+\ii c/2}
+{k_j-\lambda-\ii c/2}
+}.
+\label{eq:gasN-f}
+\end{equation}
+此时共同本征向量可以写成
+\begin{equation}
+A_\lambda=\sum_{y=1}^{N}
+f_{\boldsymbol k}(\lambda,y)\ket{y}.
+\end{equation}
+
+当 $M>1$ 时，引入 $M$ 个辅助参数 $\lambda_1,\ldots,\lambda_M$，又称为自旋快度。将这 $M$ 个参数在 $M$ 个向下自旋的位置上进行所有可能的排列，得到
+\begin{equation}
+\boxed{
+\Phi_{\boldsymbol k}(y_1,\ldots,y_M)
+=\sum_{\pi\in S_M}B_\pi
+\prod_{a=1}^{M}
+f_{\boldsymbol k}(\lambda_{\pi(a)},y_a)
+}.
+\label{eq:gasN-nested-bethe}
+\end{equation}
+其中，在相差一个公共归一化因子的意义下，系数 $B_\pi$ 可取为
+\begin{equation}
+B_\pi=
+\prod_{1\leq a<b\leq M}
+\frac{\lambda_{\pi(a)}-\lambda_{\pi(b)}-\ii c}
+{\lambda_{\pi(a)}-\lambda_{\pi(b)}}.
+\label{eq:gasN-B}
+\end{equation}
+
+比较式 \eqref{eq:gasN-bethe} 与式 \eqref{eq:gasN-nested-bethe} 可以看到，第一次 Bethe 展开是在 $N$ 个电子的空间坐标上，对 $N$ 个波数的所有排列求和。第二次 Bethe 展开则是在 $M$ 个向下自旋的位置上，对 $M$ 个辅助参数的所有排列求和。由于第二次展开出现在第一次展开的振幅之中，这一方法称为嵌套 Bethe 假设（nested Bethe Ansatz）。
+
+\medskip
+\noindent\textbf{本征值与 Bethe 方程}\par\nopagebreak[4]
+
+对于上述形式的自旋振幅，辅助参数 $\lambda_1,\ldots,\lambda_M$ 以及波数 $k_1,\ldots,k_N$ 由以下两组方程共同确定。
+
+\begin{conclusion}[一维 $\delta$ 势电子气的 Bethe 方程]
+设 $N$ 个电子中有 $M$ 个电子的自旋向下，记 $c=mg/\hbar^2$。
+
+辅助参数 $\lambda_1,\ldots,\lambda_M$ 满足
+\begin{equation}
+\boxed{
+\prod_{j=1}^{N}
+\frac{\lambda_a-k_j+\ii c/2}
+{\lambda_a-k_j-\ii c/2}
+=
+\prod_{\substack{b=1\\b\neq a}}^{M}
+\frac{\lambda_a-\lambda_b+\ii c}
+{\lambda_a-\lambda_b-\ii c}
+},
+\qquad a=1,\ldots,M.
+\label{eq:gasN-spin-bethe}
+\end{equation}
+
+相应的共同本征向量由式 \eqref{eq:gasN-spin-amplitude} 和式 \eqref{eq:gasN-nested-bethe} 给出，算子 $U_j$ 在该本征向量上的作用为
+\begin{equation}
+U_jA=
+\left(
+\prod_{a=1}^{M}
+\frac{k_j-\lambda_a+\ii c/2}
+{k_j-\lambda_a-\ii c/2}
+\right)A.
+\label{eq:gasN-eigenvalues}
+\end{equation}
+结合周期边界条件 \eqref{eq:gasN-joint}，得到波数所满足的方程
+\begin{equation}
+\boxed{
+\mathrm e^{\ii k_jL}
+=\prod_{a=1}^{M}
+\frac{k_j-\lambda_a+\ii c/2}
+{k_j-\lambda_a-\ii c/2}
+},
+\qquad j=1,\ldots,N.
+\label{eq:gasN-charge-bethe}
+\end{equation}
+
+联立式 \eqref{eq:gasN-spin-bethe} 和式 \eqref{eq:gasN-charge-bethe}，求解 $N$ 个波数和 $M$ 个辅助参数，相应的能量与总动量为
+\begin{equation}
+\boxed{
+E=\frac{\hbar^2}{2m}\sum_{j=1}^{N}k_j^2,
+\qquad
+P_{\mathrm{tot}}=\hbar\sum_{j=1}^{N}k_j
+=\frac{2\pi\hbar}{L}\ell,
+\quad \ell\in\mathbb Z
+}.
+\label{eq:gasN-spectrum}
+\end{equation}
+\end{conclusion}
+
+特别地，当 $M=1$ 时，式 \eqref{eq:gasN-spin-bethe} 右端为空乘积，两组 Bethe 方程分别化为
+\begin{align}
+\prod_{j=1}^{N}
+\frac{\lambda-k_j+\ii c/2}
+{\lambda-k_j-\ii c/2}
+&=1,
+\nonumber\\
+\mathrm e^{\ii k_jL}
+&=\frac{k_j-\lambda+\ii c/2}
+{k_j-\lambda-\ii c/2},
+\qquad j=1,\ldots,N.
+\end{align}
+进一步取 $N=3$，便恢复前面一个自旋向下、两个自旋向上的三电子问题。
+
+当 $M=0$ 时，所有电子的自旋均向上，自旋波函数完全对称，空间波函数完全反对称。此时式 \eqref{eq:gasN-charge-bethe} 直接给出
+\begin{equation}
+\mathrm e^{\ii k_jL}=1,
+\qquad
+k_j=\frac{2\pi n_j}{L},
+\qquad n_j\in\mathbb Z.
+\end{equation}
+由于空间波函数在任意两个电子的位置重合时均为零，$\delta$ 势相互作用对这一自旋子空间中的波函数不起作用，所得能谱与完全自旋极化的自由电子气相同。
+
+对于自旋向上和向下的电子数目相等的情形，即 $M=N-M=N/2$，还可以进一步考虑热力学极限
+\begin{equation}
+N\to\infty,\qquad L\to\infty,\qquad
+\frac NL=n=\text{常数},
+\end{equation}
+从而研究具有固定粒子数密度的一维相互作用电子气。
+
+\section{粒子数可变的多体系统与二次量子化}
+
+在前面讨论的多体问题中，无论是氦原子还是一维电子气，系统中的粒子数 $N$ 均是预先给定的。若单粒子态空间为 $\mathcal H_1$，则由 $N$ 个全同粒子组成的系统的态空间为
+\begin{equation}
+\mathcal H_N^{\pm}
+=\left(\mathcal H_1^{\widehat\otimes N}\right)_{\pm},
+\end{equation}
+其中 $+$ 表示完全对称的子空间，对应于 Bose 子，$-$ 表示完全反对称的子空间，对应于 Fermi 子。
+
+然而，在许多物理问题中，系统的粒子数并不固定。例如，光子可以被原子吸收，也可以由原子辐射产生。此时，系统的状态可能涉及不同粒子数所对应的 Hilbert 空间，因而需要建立一个能够同时容纳任意粒子数状态的数学结构。
+
+\medskip
+\noindent\textbf{Fock 空间}\par\nopagebreak[4]
+
+首先考虑系统中不存在任何粒子的情形，将相应的状态称为真空态（vacuum state），记为 $\ket{\mathrm{vac}}$。零粒子态空间为一维 Hilbert 空间
+\begin{equation}
+\mathcal H_0=\mathbb C\ket{\mathrm{vac}}
+\simeq\mathbb C,
+\qquad
+\braket{\mathrm{vac}}{\mathrm{vac}}=1.
+\end{equation}
+将零粒子、单粒子、两粒子以及更高粒子数所对应的 Hilbert 空间作正交直和，便得到如下定义。
+
+\begin{definition}[Fock 空间]
+设 $\mathcal H_1$ 为单粒子 Hilbert 空间，定义
+\begin{align}
+\mathcal F_{\pm}(\mathcal H_1)
+&=\bigoplus_{N=0}^{\infty}\mathcal H_N^{\pm}
+\nonumber\\
+&=\mathbb C\ket{\mathrm{vac}}
+\oplus\mathcal H_1
+\oplus\left(\mathcal H_1\widehat\otimes\mathcal H_1\right)_{\pm}
+\nonumber\\
+&\quad\oplus
+\left(\mathcal H_1\widehat\otimes\mathcal H_1
+\widehat\otimes\mathcal H_1\right)_{\pm}
+\oplus\cdots.
+\label{eq:fock-space}
+\end{align}
+其中 $\mathcal F_+(\mathcal H_1)$ 称为 Bose Fock 空间，$\mathcal F_-(\mathcal H_1)$ 称为 Fermi Fock 空间。
+\end{definition}
+
+Fock 空间中的一般状态可以表示为
+\begin{equation}
+\Psi=(\psi_0,\psi_1,\psi_2,\ldots),
+\qquad
+\psi_N\in\mathcal H_N^\pm,
+\end{equation}
+并满足
+\begin{equation}
+\|\Psi\|^2
+=\sum_{N=0}^{\infty}\|\psi_N\|^2<\infty.
+\end{equation}
+当 $\Psi$ 为归一化状态时，$\|\psi_N\|^2$ 给出了测量系统粒子数得到 $N$ 的概率。
+
+由于不同粒子数所对应的子空间彼此正交，可以进一步引入在这些子空间之间进行映射的算子。设 $\{e_k\}$ 为单粒子空间 $\mathcal H_1$ 的一组标准正交基，记
+\begin{align}
+a_k^\dagger&:\mathcal H_N^\pm\longrightarrow
+\mathcal H_{N+1}^\pm,
+\nonumber\\
+a_k&:\mathcal H_{N+1}^\pm\longrightarrow
+\mathcal H_N^\pm.
+\label{eq:fock-creation-annihilation}
+\end{align}
+其中 $a_k^\dagger$ 表示产生一个处于单粒子态 $e_k$ 的粒子，称为产生算子（creation operator），$a_k$ 表示湮灭一个处于单粒子态 $e_k$ 的粒子，称为湮灭算子（annihilation operator）。二者互为伴随算子，并且
+\begin{equation}
+a_k\ket{\mathrm{vac}}=0,\qquad
+a_k^\dagger\ket{\mathrm{vac}}=\ket{e_k}.
+\end{equation}
+以 Fock 空间作为系统的态空间，通过产生算子和湮灭算子描述多体系统的方法，称为二次量子化（second quantization）。
+
+\medskip
+\noindent\textbf{Bose Fock 空间的例子：多项式空间}\par\nopagebreak[4]
+
+考虑由可数多个交换变量 $x_1,x_2,\ldots$ 构成的复系数多项式空间
+\begin{equation}
+\mathcal F_{\mathrm{alg}}
+=\mathbb C[x_1,x_2,x_3,\ldots].
+\end{equation}
+这里的 $x_k$ 是与单粒子态 $e_k$ 相对应的形式变量。按照多项式的次数，可以将这一空间分解为
+\begin{equation}
+\mathcal F_{\mathrm{alg}}
+=\bigoplus_{N=0}^{\infty}\mathcal F_N,
+\end{equation}
+其中 $\mathcal F_N$ 为所有 $N$ 次齐次多项式构成的线性空间。具体而言，
+\begin{align}
+\mathcal F_0&=\mathbb C,
+\nonumber\\
+\mathcal F_1&=\operatorname{span}\{x_1,x_2,x_3,\ldots\},
+\nonumber\\
+\mathcal F_2&=\operatorname{span}\{x_jx_k\mid j,k\geq1\},
+\nonumber\\
+\mathcal F_3&=\operatorname{span}\{x_ix_jx_k\mid i,j,k\geq1\}.
+\end{align}
+由于多项式的变量满足交换律 $x_jx_k=x_kx_j$，交换任意两个因子均不改变所得多项式，这恰好对应于 Bose 子多体波函数的交换对称性。
+
+取常数多项式 $1$ 为真空态，即 $\ket{\mathrm{vac}}=1$。定义产生算子为乘法算子
+\begin{equation}
+a_k^\dagger:f\longmapsto x_kf.
+\label{eq:fock-bose-creation}
+\end{equation}
+于是
+\begin{align}
+a_k^\dagger\ket{\mathrm{vac}}
+&=x_k,
+\nonumber\\
+a_j^\dagger a_k^\dagger\ket{\mathrm{vac}}
+&=x_jx_k,
+\nonumber\\
+a_i^\dagger a_j^\dagger a_k^\dagger\ket{\mathrm{vac}}
+&=x_ix_jx_k.
+\end{align}
+每作用一次产生算子，多项式的次数便增加一次，所对应的粒子数也增加一个。特别地，
+\begin{equation}
+(a_k^\dagger)^N\ket{\mathrm{vac}}=x_k^N,
+\end{equation}
+表示 $N$ 个 Bose 子可以同时占据同一个单粒子态 $e_k$。
+
+相应地，定义湮灭算子为偏微分算子
+\begin{equation}
+a_k:f\longmapsto\frac{\partial f}{\partial x_k}.
+\label{eq:fock-bose-annihilation}
+\end{equation}
+例如，当 $j\neq k$ 时，
+\begin{align}
+a_k(x_jx_k)
+&=\frac{\partial}{\partial x_k}(x_jx_k)=x_j,
+\nonumber\\
+a_k(x_k^2)
+&=\frac{\partial}{\partial x_k}x_k^2=2x_k,
+\nonumber\\
+a_k(x_j)
+&=\frac{\partial x_j}{\partial x_k}=0.
+\end{align}
+一般地，若单项式为 $f=x_1^{n_1}\cdots x_k^{n_k}\cdots x_r^{n_r}$，则
+\begin{equation}
+a_kf
+=n_kx_1^{n_1}\cdots x_k^{n_k-1}\cdots x_r^{n_r}.
+\end{equation}
+因此，变量 $x_k$ 的次数 $n_k$ 恰好表示单粒子态 $e_k$ 上的粒子占据数。
+
+为了使上述产生算子和湮灭算子互为伴随算子，要求多项式空间上的内积满足
+\begin{equation}
+\langle f,a_k^\dagger g\rangle
+=\langle a_kf,g\rangle,
+\qquad
+\langle 1,1\rangle=1.
+\label{eq:fock-bose-inner-product}
+\end{equation}
+例如，反复利用伴随关系，可以得到
+\begin{align}
+\langle x_k^N,x_k^N\rangle
+&=\langle x_k^N,a_k^\dagger x_k^{N-1}\rangle
+\nonumber\\
+&=\langle a_kx_k^N,x_k^{N-1}\rangle
+\nonumber\\
+&=N\langle x_k^{N-1},x_k^{N-1}\rangle
+\nonumber\\
+&=\cdots=N!\langle1,1\rangle=N!.
+\end{align}
+类似地，对于一般的单项式，有
+\begin{equation}
+\left\langle
+\prod_k x_k^{n_k},\prod_k x_k^{m_k}
+\right\rangle
+=\prod_k n_k!\,\delta_{n_km_k}.
+\end{equation}
+因此，归一化的多粒子态可以写成
+\begin{equation}
+\boxed{
+\ket{n_1,n_2,\ldots}
+=\prod_k\frac{x_k^{n_k}}{\sqrt{n_k!}}
+=\prod_k\frac{(a_k^\dagger)^{n_k}}{\sqrt{n_k!}}
+\ket{\mathrm{vac}}
+}.
+\label{eq:fock-bose-occupation}
+\end{equation}
+其中 $n_k=0,1,2,\ldots$，且 $\sum_k n_k=N$。在上述内积下将多项式空间完备化，即得到 Bose Fock 空间。
+
+\medskip
+\noindent\textbf{Fermi Fock 空间的例子：外积空间与费米海}\par\nopagebreak[4]
+
+对于 Fermi 子，由于多体波函数具有交换反对称性，可以利用外积来构造相应的多粒子态空间。
+
+设单粒子 Hilbert 空间 $\mathcal H_1$ 具有一组标准正交基 $\{e_j\}$。由于外积满足
+\begin{equation}
+e_j\wedge e_k=-e_k\wedge e_j,
+\qquad
+e_j\wedge e_j=0,
+\end{equation}
+两粒子和三粒子态空间分别为
+\begin{align}
+\mathcal H_2^-
+&=\overline{\operatorname{span}}
+\{e_j\wedge e_k\mid j<k\},
+\nonumber\\
+\mathcal H_3^-
+&=\overline{\operatorname{span}}
+\{e_i\wedge e_j\wedge e_k\mid i<j<k\}.
+\end{align}
+一般地，$N$ 个 Fermi 子所对应的态空间为 $\bigwedge^N\mathcal H_1$，因而
+\begin{equation}
+\boxed{
+\mathcal F_-(\mathcal H_1)
+=\bigoplus_{N=0}^{\infty}\bigwedge^N\mathcal H_1
+}.
+\label{eq:fock-fermi-exterior}
+\end{equation}
+
+在这一表示下，产生算子可以定义为左外乘算子
+\begin{equation}
+a_j^\dagger:
+e_{i_1}\wedge\cdots\wedge e_{i_N}
+\longmapsto
+e_j\wedge e_{i_1}\wedge\cdots\wedge e_{i_N}.
+\end{equation}
+若原来的多粒子态中已经包含 $e_j$，则由于外积的反对称性，所得结果为零。特别地，
+\begin{equation}
+(a_j^\dagger)^2\ket{\mathrm{vac}}
+=e_j\wedge e_j=0.
+\end{equation}
+这恰好体现了 Pauli 不相容原理，即每个单粒子态至多被一个 Fermi 子占据。
+
+相应的湮灭算子将外积中的 $e_j$ 消去。若 $j=i_r$，则
+\begin{align}
+a_j(e_{i_1}\wedge\cdots\wedge e_{i_N})
+&=(-1)^{r-1}
+e_{i_1}\wedge\cdots\wedge e_{i_{r-1}}
+\nonumber\\
+&\quad\wedge e_{i_{r+1}}\wedge\cdots\wedge e_{i_N}.
+\end{align}
+其中因子 $(-1)^{r-1}$ 来自将第 $r$ 个因子移至最前面所需要的 $r-1$ 次交换。若原来的外积中不包含 $e_j$，则湮灭算子的作用结果为零。
+
+为了直观地理解 Fermi 子的产生和湮灭，可以考虑一个由离散单粒子能级构成的模型。将单粒子态按照能量由低到高排列，每个单粒子态用一个格点表示，实心圆表示该态已被占据，空心圆表示该态尚未被占据。
+
+在零温下，考虑无相互作用的 Fermi 子系统。由于每个单粒子态至多容纳一个粒子，为了使系统总能量最低，粒子将从最低能级开始依次填充，直至费米能级附近。所有这些被占据的单粒子态构成的填充状态称为\textbf{费米海}（Fermi sea），记为 $\ket{\mathrm{FS}}$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    x=1.05cm,
+    y=1cm,
+    font=\small,
+    occupied/.style={
+        circle,
+        draw=black,
+        fill=black,
+        inner sep=0pt,
+        minimum size=7pt
+    },
+    empty/.style={
+        occupied,
+        fill=white
+    },
+    accent/.style={orange!80!black}
+]
+
+% 费米海区域
+\fill[blue!5] (-5.6,-0.36) rectangle (-0.5,2.55);
+
+% 费米面
+\draw[densely dashed,black!55]
+(-0.5,-0.36) -- (-0.5,2.55);
+
+\node at (-3.05,2.88) {费米面以下};
+\node at (2.05,2.88) {费米面以上};
+
+% 两行单粒子能级
+\foreach \h in {0,2.1}{
+    \draw[black!55,->] (-5.15,\h) -- (4.35,\h);
+    \node at (-5.38,\h) {$\cdots$};
+    \node at (4.62,\h) {$\cdots$};
+}
+
+% 状态标记
+\node[left] at (-5.75,2.1) {$\ket{\mathrm{FS}}$};
+\node[left] at (-5.75,0)
+{$a_1^\dagger a_{-2}\ket{\mathrm{FS}}$};
+
+% 基态
+\foreach \j in {-5,...,-1}
+    \node[occupied] at (\j,2.1) {};
+
+\foreach \j in {0,...,4}
+    \node[empty] at (\j,2.1) {};
+
+% 激发态
+\foreach \j in {-5,-4,-3,-1,1}
+    \node[occupied] at (\j,0) {};
+
+\foreach \j in {-2,0,2,3,4}
+    \node[empty] at (\j,0) {};
+
+% 单粒子态编号
+\foreach \j in {-5,...,4}
+    \node at (\j,-0.63) {$\j$};
+
+\node at (4.62,-0.63) {$j$};
+
+% 粒子激发过程
+\draw[accent,thick,->]
+(-2,0.2) to[out=65,in=115] (1,0.2);
+
+% 粒子与空穴
+\foreach \j/\txt in {-2/空穴,1/粒子}{
+    \draw[accent,thick] (\j,0) circle[radius=5pt];
+    \node[accent] at (\j,0.93) {\txt};
+}
+
+\end{tikzpicture}
+\caption{费米海及一次粒子--空穴激发。实心圆和空心圆分别表示已占据和未占据的单粒子态，虚线表示费米面。}
+\label{fig:fock-sea}
+\end{figure}
+
+如图 \ref{fig:fock-sea} 所示，将费米面附近的单粒子态重新编号，使得 $j<0$ 的单粒子态均已被占据，而 $j\geq0$ 的单粒子态均为空。于是
+\begin{equation}
+a_j^\dagger\ket{\mathrm{FS}}=0,\quad j<0,
+\qquad
+a_j\ket{\mathrm{FS}}=0,\quad j\geq0.
+\end{equation}
+若将费米面以下的一个电子激发至费米面以上，例如将处于 $e_{-2}$ 的电子激发至 $e_1$，则所得状态为
+\begin{equation}
+\ket{\Psi}=a_1^\dagger a_{-2}\ket{\mathrm{FS}}.
+\label{eq:fock-particle-hole}
+\end{equation}
+其中 $a_{-2}$ 湮灭了原来占据 $e_{-2}$ 的电子，在费米海中留下一个空穴（hole），而 $a_1^\dagger$ 在费米面以上产生一个电子。整个过程保持系统的电子总数不变，但相对于原来的费米海产生了一个粒子和一个空穴，这一过程称为粒子--空穴激发（particle--hole excitation）。
+
+反过来，若将费米面以上的电子重新填入原来的空穴，则有
+\begin{equation}
+a_{-2}^\dagger a_1\ket{\Psi}
+=\ket{\mathrm{FS}}.
+\end{equation}
+这一过程对应于一个粒子与一个空穴的同时湮灭。
+
+因此，还可以将费米海作为描述激发的参考真空。对于费米面以上的单粒子态，电子的产生与湮灭分别由 $a_j^\dagger$ 和 $a_j$ 描述。对于费米面以下的单粒子态，湮灭一个电子相当于产生一个空穴，而产生一个电子则相当于湮灭一个空穴。若记空穴的产生和湮灭算子分别为 $b_j^\dagger$ 和 $b_j$，则
+\begin{equation}
+\boxed{
+b_j^\dagger=a_j,\qquad
+b_j=a_j^\dagger,\qquad j<0.
+}
+\end{equation}
+从而式 \eqref{eq:fock-particle-hole} 也可以写成
+\begin{equation}
+\ket{\Psi}=a_1^\dagger b_{-2}^\dagger\ket{\mathrm{FS}}.
+\end{equation}
+
+这里的费米海 $\ket{\mathrm{FS}}$ 与零粒子真空态 $\ket{\mathrm{vac}}$ 具有不同的物理含义。前者已经包含大量电子，但相对于这一填充状态尚不存在任何粒子--空穴激发，后者则表示系统中不存在任何粒子。
+
+\begin{conclusion}[二次量子化的数学结构]
+二次量子化通过不同粒子数态空间的正交直和构造 Fock 空间，并利用产生算子和湮灭算子建立不同粒子数子空间之间的联系。
+
+对于 Bose 子，多体态可以用交换变量构成的多项式表示，每个单粒子态的占据数为 $n_k=0,1,2,\ldots$。对于 Fermi 子，多体态可以用反对称外积表示，每个单粒子态的占据数为 $n_k=0,1$。两类粒子的交换统计性质因而直接体现在相应态空间的代数结构之中。
 \end{conclusion}
 
 % ==========================================================
